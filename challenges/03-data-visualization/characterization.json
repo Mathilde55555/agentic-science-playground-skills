@@ -1,0 +1,55 @@
+{
+  "title": "research-figures — characterization (v1.0)",
+  "version": "1.0",
+  "capabilities": [
+    "图型选择：按数据类型与分析目的给出图型与被否掉的替代（含饼图的不适用理由）",
+    "6 种图型：box（+原始点+均值 95% CI+显著性括号）、bar、hist（可分组）、scatter（+回归+r/p）、heatmap（色标固定 [-1,1]）、line（时间趋势）",
+    "多面板：panels 列表 → A/B/C 编号；按面板数自动选 89/120/180 mm 画布",
+    "编码：Okabe-Ito 色盲安全配色 + 标记/填充纹理/线型第二通道；自动计算灰度最小亮度差",
+    "标注：轴标带单位、每组 n=、误差线定义（SD/SE/95% CI）、显著性星号 + α + Holm 说明",
+    "图注：build_caption 生成、check_caption 检查（长度/n/误差线/坐标轴）",
+    "导出：矢量 PDF（pdf.fonttype=42 嵌 TrueType）+ 300 dpi PNG；标称与实测 mm 宽都记录",
+    "字体：优先 DejaVu Sans；需中文时自动找 CJK 字体并报告是否可用",
+    "清洗：缺失码、千分位/小数逗号/空格千分位、整行去重（不填补）",
+    "可核验：figure_spec.json + selfcheck（图上数字从清洗表重算）+ verify_figures（dpi/矢量/字体/图注/配色）"
+  ],
+  "failure_modes": [
+    {"mode": "无 matplotlib/字体", "impact": "记录 figure_errors / uncertainty，不伪造图件", "assessment": "code path only"},
+    {"mode": "缺 CJK 字体但标签为中文", "impact": "uncertainty 记 font，可能出现方框", "assessment": "tested (fallback path)"},
+    {"mode": "某组 n<2", "impact": "该组不进图，无箱体", "assessment": "tested"},
+    {"mode": "数值不可解析", "impact": "计入 n_unparseable，不静默丢弃", "assessment": "tested"},
+    {"mode": "类别过多（>8）", "impact": "建议横向条形；当前实现仍可画但会拥挤", "assessment": "documented"},
+    {"mode": "热图色标固定 [-1,1]", "impact": "只适用于相关矩阵", "assessment": "documented"},
+    {"mode": "多面板 >3", "impact": "单行排布会变窄", "assessment": "documented"},
+    {"mode": "完整色觉障碍模拟", "impact": "未实现；以 Okabe-Ito + 亮度差 + 第二通道替代", "assessment": "documented"}
+  ],
+  "empirical_envelope": {
+    "tested_on": [
+      "examples/demo_case/sites_demo.csv（合成，37 行，含重复/缺失码/分隔符/极端值/日期列）",
+      "合成 150x5 与 178x14 数据（模拟 iris / wine 结构，仅测稳健性与耗时）"
+    ],
+    "python": "3.12", "matplotlib": "3.10.9", "dependencies": "matplotlib, numpy, pandas, scipy, Pillow",
+    "runtime_seconds": {"demo_37x6": 6.5, "proxy_150x5": 6.5, "proxy_178x14": 7.2},
+    "demo_results": {
+      "rows_in": 37, "duplicates_removed": 1, "rows_after_dedup": 36,
+      "figures": 5, "kinds": ["line", "panel(box x3)", "scatter", "heatmap", "hist"],
+      "files": 10, "formats": ["pdf", "png"], "dpi": 300,
+      "canvas_mm": {"single": 89, "panel3": 180},
+      "captions_ok": 5, "selfcheck": "PASS (18 checks)", "verify_figures": "ok (35 checks)"
+    },
+    "baseline_comparison_demo_only": {
+      "figures": {"naive": "2 png @100dpi", "skill": "5 figures, pdf+png@300dpi"},
+      "chart_choice": {"naive": "default bar + pie", "skill": "rule-based with rejected alternatives"},
+      "units_n_errorbars": {"naive": "none", "skill": "unit in axis label, mean ±95% CI defined in caption"},
+      "cleaning": {"naive": "none (-999 kept, duplicate kept)", "skill": "1 duplicate removed, missing parsed"},
+      "verification": {"naive": "none", "skill": "selfcheck PASS + verify_figures ok"}
+    },
+    "notes": "demo is synthetic and labelled as an example; the three formal fixed cases come from the evaluation platform."
+  },
+  "honesty_policy": [
+    "图上的每个数字都要能从清洗表重算（selfcheck）",
+    "误差线必须写明含义；没有误差线的图不要求也不能声称有",
+    "灰度/色觉可读性用亮度差检查 + 第二通道保证，并如实说明未做完整模拟",
+    "无法出图、字体缺失、数字对不上 → 写进 uncertainty，不静默通过"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "result.json (research-data-clean)",
+  "type": "object",
+  "required": ["case_id", "status", "summary", "cleaned_table", "field_issues",
+               "records_affected", "duplicates", "uncertainty", "sources", "selfcheck"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "failed", "refused"]},
+    "reason": {"type": "string"},
+    "summary": {"type": "string"},
+    "cleaned_table": {
+      "type": "object",
+      "required": ["path", "n_rows", "columns"],
+      "properties": {"path": {"type": "string"}, "n_rows": {"type": "integer"},
+                     "columns": {"type": "array"}, "rows": {"type": "array"}}
+    },
+    "field_issues": {"type": "array", "items": {"type": "object"}},
+    "rules_applied": {"type": "array"},
+    "records_affected": {"type": "array", "items": {"type": "object"}},
+    "duplicates": {"type": "array", "items": {"type": "object"}},
+    "uncertainty": {"type": "array", "items": {"type": "object"}},
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "change_log": {"type": "array", "items": {"type": "object"}},
+    "selfcheck": {"type": "object"},
+    "output_contract": {"type": "object"}
+  }
+}

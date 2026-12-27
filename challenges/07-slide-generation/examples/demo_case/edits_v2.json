@@ -1,0 +1,11 @@
+{"reason": "demo round 2: compress the figure slide, shorten slide 2, translate one title, fix a note",
+ "ops": [
+  {"slide": 4, "target": "title",
+   "old": "Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar",
+   "new": "Fe-BC: 87.3% vs 41.2% removal"},
+  {"slide": 4, "target": "body", "old": "First 30 days, three replicates", "new": "First 30 days, n = 3"},
+  {"slide": 2, "target": "title",
+   "old": "Conventional nitrate treatment produces a brine that is hard to dispose of",
+   "new": "常规脱硝工艺会产生难处置的浓盐水"},
+  {"slide": 5, "target": "notes", "new": "Two of three sites pass and one does not; point at the 14.2 mg/L effluent at site B and hand over to the sulfate table on the next slide."}
+ ]}

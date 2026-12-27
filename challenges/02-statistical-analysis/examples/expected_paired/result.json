@@ -1,0 +1,1184 @@
+{
+  "case_id": "paired-demo-001",
+  "status": "success",
+  "reason": "success",
+  "status_notes": [],
+  "summary": "Table 'followup_long.csv': 48 rows in, 48 after de-duplication; 2 group comparisons, 1 correlation pairs; assumption-checked test selection; effect sizes with CI; holm correction.",
+  "input": {
+    "primary_table": "followup_long.csv",
+    "n_rows": 48,
+    "n_columns": 4,
+    "columns": [
+      "subject_id",
+      "visit",
+      "biomarker",
+      "crp"
+    ],
+    "files": [
+      "examples/paired_demo/case.json",
+      "examples/paired_demo/data_dictionary.csv",
+      "examples/paired_demo/followup_long.csv",
+      "examples/paired_demo/task.md"
+    ],
+    "files_skipped": [
+      {
+        "file": "data_dictionary.csv",
+        "reason": "data dictionary (documentation), not a data table"
+      }
+    ],
+    "table_meta": {
+      "source": "examples/paired_demo/followup_long.csv",
+      "kind": "csv",
+      "delimiter": ","
+    }
+  },
+  "cleaning": {
+    "n_rows_in": 48,
+    "per_column": {
+      "subject_id": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 24
+      },
+      "visit": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 2
+      },
+      "biomarker": {
+        "dtype": "numeric",
+        "n_missing": 0,
+        "n_coerced_from_text": 48,
+        "n_unparseable": 0,
+        "n_separator_normalised": 0,
+        "example_unparseable": []
+      },
+      "crp": {
+        "dtype": "numeric",
+        "n_missing": 0,
+        "n_coerced_from_text": 48,
+        "n_unparseable": 0,
+        "n_separator_normalised": 0,
+        "example_unparseable": []
+      }
+    },
+    "missing_tokens_from_dictionary": [
+      "na"
+    ],
+    "n_duplicate_rows": 0,
+    "n_rows_after_dedup": 48
+  },
+  "plan": {
+    "group": "visit",
+    "outcomes": [
+      "biomarker",
+      "crp"
+    ],
+    "correlations": true,
+    "alpha": 0.05,
+    "correction": "holm",
+    "posthoc": true
+  },
+  "descriptive_statistics": {
+    "overall": {
+      "biomarker": {
+        "n_raw": 48,
+        "n_missing": 0,
+        "n": 48,
+        "mean": 49.567292,
+        "sd": 7.104589,
+        "se": 1.025459,
+        "cv": 0.143332,
+        "min": 34.79,
+        "max": 65.31,
+        "median": 49.395,
+        "q1": 46.1575,
+        "q3": 53.2975,
+        "iqr": 7.14,
+        "skew": 0.0448,
+        "kurtosis_excess": -0.2714,
+        "status": "ok",
+        "outliers": {
+          "n": 48,
+          "iqr_bounds": [
+            35.4475,
+            64.0075
+          ],
+          "iqr_outliers": [
+            65.31,
+            64.66,
+            34.79,
+            35.27
+          ],
+          "n_iqr_outliers": 4,
+          "mad_outliers": [],
+          "n_mad_outliers": 0,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      },
+      "crp": {
+        "n_raw": 48,
+        "n_missing": 0,
+        "n": 48,
+        "mean": 3.006458,
+        "sd": 0.65811,
+        "se": 0.09499,
+        "cv": 0.218899,
+        "min": 1.31,
+        "max": 4.5,
+        "median": 2.965,
+        "q1": 2.625,
+        "q3": 3.4350000000000005,
+        "iqr": 0.81,
+        "skew": -0.0529,
+        "kurtosis_excess": -0.1945,
+        "status": "ok",
+        "outliers": {
+          "n": 48,
+          "iqr_bounds": [
+            1.41,
+            4.65
+          ],
+          "iqr_outliers": [
+            1.31
+          ],
+          "n_iqr_outliers": 1,
+          "mad_outliers": [],
+          "n_mad_outliers": 0,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      }
+    },
+    "by_group": {
+      "biomarker": {
+        "post": {
+          "n_raw": 24,
+          "n_missing": 0,
+          "n": 24,
+          "mean": 52.2675,
+          "sd": 6.788419,
+          "se": 1.38568,
+          "cv": 0.129878,
+          "min": 36.39,
+          "max": 65.31,
+          "median": 51.725,
+          "q1": 48.029999999999994,
+          "q3": 57.157500000000006,
+          "iqr": 9.1275,
+          "skew": 0.047,
+          "kurtosis_excess": -0.3066,
+          "status": "ok",
+          "outliers": {
+            "n": 24,
+            "iqr_bounds": [
+              34.33875,
+              70.84875
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "pre": {
+          "n_raw": 24,
+          "n_missing": 0,
+          "n": 24,
+          "mean": 46.867083,
+          "sd": 6.468853,
+          "se": 1.320449,
+          "cv": 0.138026,
+          "min": 34.79,
+          "max": 60.72,
+          "median": 47.085,
+          "q1": 42.4375,
+          "q3": 51.1725,
+          "iqr": 8.735,
+          "skew": -0.0572,
+          "kurtosis_excess": -0.6786,
+          "status": "ok",
+          "outliers": {
+            "n": 24,
+            "iqr_bounds": [
+              29.335,
+              64.275
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      },
+      "crp": {
+        "post": {
+          "n_raw": 24,
+          "n_missing": 0,
+          "n": 24,
+          "mean": 2.942917,
+          "sd": 0.772193,
+          "se": 0.157623,
+          "cv": 0.26239,
+          "min": 1.31,
+          "max": 4.5,
+          "median": 2.8099999999999996,
+          "q1": 2.4875,
+          "q3": 3.4350000000000005,
+          "iqr": 0.9475,
+          "skew": -0.0485,
+          "kurtosis_excess": -0.7252,
+          "status": "ok",
+          "outliers": {
+            "n": 24,
+            "iqr_bounds": [
+              1.06625,
+              4.85625
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "pre": {
+          "n_raw": 24,
+          "n_missing": 0,
+          "n": 24,
+          "mean": 3.07,
+          "sd": 0.529471,
+          "se": 0.108078,
+          "cv": 0.172466,
+          "min": 1.94,
+          "max": 4.15,
+          "median": 2.9850000000000003,
+          "q1": 2.7375000000000003,
+          "q3": 3.34,
+          "iqr": 0.6025,
+          "skew": 0.3362,
+          "kurtosis_excess": -0.392,
+          "status": "ok",
+          "outliers": {
+            "n": 24,
+            "iqr_bounds": [
+              1.83375,
+              4.24375
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      }
+    }
+  },
+  "inference": {
+    "group_comparisons": [
+      {
+        "outcome": "biomarker",
+        "group": "visit",
+        "levels": [
+          "post",
+          "pre"
+        ],
+        "n_per_group": {
+          "post": 24,
+          "pre": 24
+        },
+        "descriptives": {
+          "post": {
+            "n_raw": 24,
+            "n_missing": 0,
+            "n": 24,
+            "mean": 52.2675,
+            "sd": 6.788419,
+            "se": 1.38568,
+            "cv": 0.129878,
+            "min": 36.39,
+            "max": 65.31,
+            "median": 51.725,
+            "q1": 48.029999999999994,
+            "q3": 57.157500000000006,
+            "iqr": 9.1275,
+            "skew": 0.047,
+            "kurtosis_excess": -0.3066,
+            "status": "ok",
+            "outliers": {
+              "n": 24,
+              "iqr_bounds": [
+                34.33875,
+                70.84875
+              ],
+              "iqr_outliers": [],
+              "n_iqr_outliers": 0,
+              "mad_outliers": [],
+              "n_mad_outliers": 0,
+              "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+            }
+          },
+          "pre": {
+            "n_raw": 24,
+            "n_missing": 0,
+            "n": 24,
+            "mean": 46.867083,
+            "sd": 6.468853,
+            "se": 1.320449,
+            "cv": 0.138026,
+            "min": 34.79,
+            "max": 60.72,
+            "median": 47.085,
+            "q1": 42.4375,
+            "q3": 51.1725,
+            "iqr": 8.735,
+            "skew": -0.0572,
+            "kurtosis_excess": -0.6786,
+            "status": "ok",
+            "outliers": {
+              "n": 24,
+              "iqr_bounds": [
+                29.335,
+                64.275
+              ],
+              "iqr_outliers": [],
+              "n_iqr_outliers": 0,
+              "mad_outliers": [],
+              "n_mad_outliers": 0,
+              "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+            }
+          }
+        },
+        "assumption_check": {
+          "a": {
+            "test": "shapiro_wilk",
+            "statistic": 0.970261,
+            "p": 0.673432,
+            "n": 24,
+            "status": "ok"
+          },
+          "b": {
+            "test": "shapiro_wilk",
+            "statistic": 0.982524,
+            "p": 0.937416,
+            "n": 24,
+            "status": "ok"
+          }
+        },
+        "variance_check": {
+          "test": "levene_brown_forsythe",
+          "statistic": 0.026161,
+          "p": 0.872216,
+          "status": "ok",
+          "groups": [
+            24,
+            24
+          ]
+        },
+        "chosen_test": "student_t",
+        "why": "normal (Shapiro p>0.05) and equal variance (Levene p>0.05)",
+        "status": "ok",
+        "alpha": 0.05,
+        "test": {
+          "test": "student_t",
+          "t": 2.8214,
+          "df": 46,
+          "p": 0.00703616,
+          "mean_diff": 5.400417,
+          "ci_low": 1.547577,
+          "ci_high": 9.253256,
+          "ci_level": 0.95,
+          "status": "ok"
+        },
+        "effect_size": {
+          "cohen_d": 0.8145,
+          "hedges_g": 0.8011,
+          "ci_low": 0.243453,
+          "ci_high": 1.455923,
+          "ci_method": "bootstrap percentile (B=2000)",
+          "direction": "a-b",
+          "n_a": 24,
+          "n_b": 24,
+          "status": "ok"
+        },
+        "mean_difference": {
+          "estimate": 5.400417,
+          "ci_low": 1.547577,
+          "ci_high": 9.253256,
+          "level": 0.95,
+          "unit": "ng/mL",
+          "direction": "pre - post",
+          "method": "Welch/t 95% CI on the mean difference"
+        },
+        "practical_significance": {
+          "mean_per_level": {
+            "post": 52.2675,
+            "pre": 46.867083
+          },
+          "largest_gap": {
+            "between": [
+              "pre",
+              "post"
+            ],
+            "value": 5.400417,
+            "unit": "ng/mL"
+          },
+          "effect_size_value": 0.8145,
+          "effect_size_magnitude": "大",
+          "min_important_difference": null,
+          "note": "效应量大小按 Cohen(1988) 惯例分级；'是否重要'需要领域给出的最小重要差异（MID），案例未提供，因此只报量级不做实际意义判断。"
+        },
+        "p_after_family_correction": 0.0140723
+      },
+      {
+        "outcome": "crp",
+        "group": "visit",
+        "levels": [
+          "post",
+          "pre"
+        ],
+        "n_per_group": {
+          "post": 24,
+          "pre": 24
+        },
+        "descriptives": {
+          "post": {
+            "n_raw": 24,
+            "n_missing": 0,
+            "n": 24,
+            "mean": 2.942917,
+            "sd": 0.772193,
+            "se": 0.157623,
+            "cv": 0.26239,
+            "min": 1.31,
+            "max": 4.5,
+            "median": 2.8099999999999996,
+            "q1": 2.4875,
+            "q3": 3.4350000000000005,
+            "iqr": 0.9475,
+            "skew": -0.0485,
+            "kurtosis_excess": -0.7252,
+            "status": "ok",
+            "outliers": {
+              "n": 24,
+              "iqr_bounds": [
+                1.06625,
+                4.85625
+              ],
+              "iqr_outliers": [],
+              "n_iqr_outliers": 0,
+              "mad_outliers": [],
+              "n_mad_outliers": 0,
+              "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+            }
+          },
+          "pre": {
+            "n_raw": 24,
+            "n_missing": 0,
+            "n": 24,
+            "mean": 3.07,
+            "sd": 0.529471,
+            "se": 0.108078,
+            "cv": 0.172466,
+            "min": 1.94,
+            "max": 4.15,
+            "median": 2.9850000000000003,
+            "q1": 2.7375000000000003,
+            "q3": 3.34,
+            "iqr": 0.6025,
+            "skew": 0.3362,
+            "kurtosis_excess": -0.392,
+            "status": "ok",
+            "outliers": {
+              "n": 24,
+              "iqr_bounds": [
+                1.83375,
+                4.24375
+              ],
+              "iqr_outliers": [],
+              "n_iqr_outliers": 0,
+              "mad_outliers": [],
+              "n_mad_outliers": 0,
+              "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+            }
+          }
+        },
+        "assumption_check": {
+          "a": {
+            "test": "shapiro_wilk",
+            "statistic": 0.975317,
+            "p": 0.796565,
+            "n": 24,
+            "status": "ok"
+          },
+          "b": {
+            "test": "shapiro_wilk",
+            "statistic": 0.953766,
+            "p": 0.326248,
+            "n": 24,
+            "status": "ok"
+          }
+        },
+        "variance_check": {
+          "test": "levene_brown_forsythe",
+          "statistic": 4.324998,
+          "p": 0.0431571,
+          "status": "ok",
+          "groups": [
+            24,
+            24
+          ]
+        },
+        "chosen_test": "welch_t",
+        "why": "normal but unequal variance -> Welch",
+        "status": "ok",
+        "alpha": 0.05,
+        "test": {
+          "test": "welch_t",
+          "t": -0.6649,
+          "df": 40.71,
+          "p": 0.509833,
+          "mean_diff": -0.127083,
+          "ci_low": -0.513136,
+          "ci_high": 0.258969,
+          "ci_level": 0.95,
+          "status": "ok"
+        },
+        "effect_size": {
+          "cohen_d": -0.192,
+          "hedges_g": -0.1888,
+          "ci_low": -0.765834,
+          "ci_high": 0.358178,
+          "ci_method": "bootstrap percentile (B=2000)",
+          "direction": "a-b",
+          "n_a": 24,
+          "n_b": 24,
+          "status": "ok"
+        },
+        "mean_difference": {
+          "estimate": -0.127083,
+          "ci_low": -0.513136,
+          "ci_high": 0.258969,
+          "level": 0.95,
+          "unit": "mg/L",
+          "direction": "pre - post",
+          "method": "Welch/t 95% CI on the mean difference"
+        },
+        "practical_significance": {
+          "mean_per_level": {
+            "post": 2.942917,
+            "pre": 3.07
+          },
+          "largest_gap": {
+            "between": [
+              "post",
+              "pre"
+            ],
+            "value": 0.127083,
+            "unit": "mg/L"
+          },
+          "effect_size_value": -0.192,
+          "effect_size_magnitude": "可忽略",
+          "min_important_difference": null,
+          "note": "效应量大小按 Cohen(1988) 惯例分级；'是否重要'需要领域给出的最小重要差异（MID），案例未提供，因此只报量级不做实际意义判断。"
+        },
+        "p_after_family_correction": 0.509833
+      }
+    ],
+    "correlations": {
+      "family": "all pairwise correlations among 2 numeric columns",
+      "n_pairs": 1,
+      "correction": "holm",
+      "pairs": [
+        {
+          "x": "biomarker",
+          "y": "crp",
+          "n": 48,
+          "pearson_r": -0.1549,
+          "pearson_p": 0.293127,
+          "pearson_ci_low": -0.4205,
+          "pearson_ci_high": 0.1352,
+          "spearman_rho": -0.1524,
+          "spearman_p": 0.301161,
+          "spearman_ci_low": -0.4184,
+          "spearman_ci_high": 0.1377,
+          "pearson_p_holm": 0.293127
+        }
+      ]
+    },
+    "categorical_associations": [],
+    "alpha": 0.05,
+    "multiple_comparison_correction": "holm"
+  },
+  "effect_sizes": [
+    {
+      "outcome": "biomarker",
+      "cohen_d": 0.8145,
+      "hedges_g": 0.8011,
+      "ci_low": 0.243453,
+      "ci_high": 1.455923,
+      "ci_method": "bootstrap percentile (B=2000)",
+      "direction": "a-b",
+      "n_a": 24,
+      "n_b": 24,
+      "status": "ok"
+    },
+    {
+      "outcome": "crp",
+      "cohen_d": -0.192,
+      "hedges_g": -0.1888,
+      "ci_low": -0.765834,
+      "ci_high": 0.358178,
+      "ci_method": "bootstrap percentile (B=2000)",
+      "direction": "a-b",
+      "n_a": 24,
+      "n_b": 24,
+      "status": "ok"
+    }
+  ],
+  "confidence_intervals": {
+    "difference_ci": [],
+    "mean_ci": {
+      "biomarker": {
+        "mean": 49.567292,
+        "ci_low": 47.504334,
+        "ci_high": 51.630249,
+        "level": 0.95,
+        "n": 48,
+        "method": "t interval",
+        "status": "ok"
+      },
+      "crp": {
+        "mean": 3.006458,
+        "ci_low": 2.815363,
+        "ci_high": 3.197553,
+        "level": 0.95,
+        "n": 48,
+        "method": "t interval",
+        "status": "ok"
+      }
+    }
+  },
+  "interpretation": [
+    "biomarker 在 visit 的 2 组间：student_t ，p = 0.00704；在 α=0.05 下差异有统计学意义；t(46) = 2.8214，均值差 5.400417 ng/mL（95% CI 1.547577 ~ 9.253256）；Cohen's d = 0.8145（大效应）；组间最大均值差 5.400417 ng/mL（['pre', 'post']），是否为实际重要差异需最小重要差异（未提供）。",
+    "crp 在 visit 的 2 组间：welch_t ，p = 0.51；在 α=0.05 下未观察到统计学差异；t(40.71) = -0.6649，均值差 -0.127083 mg/L（95% CI -0.513136 ~ 0.258969）；Cohen's d = -0.192（可忽略效应）；组间最大均值差 0.127083 mg/L（['post', 'pre']），是否为实际重要差异需最小重要差异（未提供）。",
+    "配对比较 biomarker：pre vs post，n_pairs = 24，paired_t p = 1.68209e-07，均值差 -5.400417（95% CI -6.91522 ~ -3.885614）；d_z = -1.5054（大效应）。",
+    "配对比较 crp：pre vs post，n_pairs = 24，paired_t p = 0.529977，均值差 0.127083（95% CI -0.285177 ~ 0.539344）；d_z = 0.1302（可忽略效应）。",
+    "共 1 对数值变量的 Pearson 相关（Holm 校正）；最强相关 biomarker × crp：r = -0.1549（弱），p_holm = 0.293127。相关不等于因果。"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "box_panel",
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig1_by_group.pdf",
+          "bytes": 14576,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig1_by_group.png",
+          "bytes": 55971,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**biomarker, crp 按 visit 的分布** x 轴为 visit，y 轴为 biomarker；pre: n=24，post: n=24。 误差线表示 均值 ± 95% 置信区间（t 区间，菱形），箱体为四分位距、须为 1.5×IQR。 颜色之外还用符号区分各组，灰度打印与色觉障碍下可辨；每组 n 标在刻度下。",
+      "why": "分类 × 连续（≤8 类）：箱线图给出中位数/IQR 并叠加原始点与均值 CI，不掩盖小样本与离群点；饼图（角度难比较）与并列柱（掩盖分布）被排除。",
+      "panels": [
+        {
+          "variable": "biomarker",
+          "n": {
+            "pre": 24,
+            "post": 24
+          }
+        },
+        {
+          "variable": "crp",
+          "n": {
+            "pre": 24,
+            "post": 24
+          }
+        }
+      ],
+      "canvas_mm": 120.0,
+      "dpi": 300
+    },
+    {
+      "id": "fig2",
+      "kind": "histogram",
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig2_distribution.pdf",
+          "bytes": 11736,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig2_distribution.png",
+          "bytes": 43210,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**biomarker 的分布** x 轴为 biomarker，y 轴为 Count；pre: n=24，post: n=24。 分组用颜色 + 填充纹理双重区分；直方图不依赖汇总统计量，优于用饼图切分连续变量。",
+      "why": "单变量连续分布：直方图直接显示形状、中心与离散；饼图与折线图不适用于无顺序的连续变量。",
+      "n": {
+        "pre": 24,
+        "post": 24
+      },
+      "canvas_mm": 89,
+      "dpi": 300
+    }
+  ],
+  "figure_errors": [],
+  "assumption_checks": {
+    "biomarker": {
+      "normality": {
+        "a": {
+          "test": "shapiro_wilk",
+          "statistic": 0.970261,
+          "p": 0.673432,
+          "n": 24,
+          "status": "ok"
+        },
+        "b": {
+          "test": "shapiro_wilk",
+          "statistic": 0.982524,
+          "p": 0.937416,
+          "n": 24,
+          "status": "ok"
+        }
+      },
+      "variance": {
+        "test": "levene_brown_forsythe",
+        "statistic": 0.026161,
+        "p": 0.872216,
+        "status": "ok",
+        "groups": [
+          24,
+          24
+        ]
+      },
+      "chosen_test": "student_t",
+      "why": "normal (Shapiro p>0.05) and equal variance (Levene p>0.05)"
+    },
+    "crp": {
+      "normality": {
+        "a": {
+          "test": "shapiro_wilk",
+          "statistic": 0.975317,
+          "p": 0.796565,
+          "n": 24,
+          "status": "ok"
+        },
+        "b": {
+          "test": "shapiro_wilk",
+          "statistic": 0.953766,
+          "p": 0.326248,
+          "n": 24,
+          "status": "ok"
+        }
+      },
+      "variance": {
+        "test": "levene_brown_forsythe",
+        "statistic": 4.324998,
+        "p": 0.0431571,
+        "status": "ok",
+        "groups": [
+          24,
+          24
+        ]
+      },
+      "chosen_test": "welch_t",
+      "why": "normal but unequal variance -> Welch"
+    }
+  },
+  "methods": {
+    "assumption_tests": "Shapiro-Wilk per group (D'Agostino for n>5000); Levene (Brown-Forsythe, median-centred)",
+    "decision_rule": "normal+equal variance -> Student t / one-way ANOVA; normal+unequal variance -> Welch; non-normal with n>=30 -> Welch (CLT); non-normal small sample -> Mann-Whitney / Kruskal-Wallis; a zero-variance group -> rank test",
+    "effect_sizes": "Cohen's d / Hedges g, eta^2 / omega^2, epsilon^2, rank-biserial, Cramer's V; bootstrap CI (B=2000, seed fixed)",
+    "confidence_intervals": "t interval for means and mean differences, Wilson for proportions, Fisher z for correlations",
+    "multiple_comparisons": "Holm correction within each family; alpha=0.05",
+    "missing_data": "complete-case analysis, no imputation; missing counts reported",
+    "outliers": "flagged by Tukey 1.5 IQR and MAD z>3.5, kept, sensitivity re-run recorded"
+  },
+  "regression": null,
+  "paired": null,
+  "paired_detection": {
+    "detected": true,
+    "mode": "long",
+    "subject": "subject_id",
+    "within": "visit",
+    "levels": [
+      "pre",
+      "post"
+    ],
+    "n_subjects": 24,
+    "evidence": "24 subjects appear exactly once in each of the two levels of `visit`"
+  },
+  "paired_auto": [
+    {
+      "outcome": "biomarker",
+      "a": "pre",
+      "b": "post",
+      "n_pairs": 24,
+      "chosen_test": "paired_t",
+      "why": "normality of the differences: Shapiro p=0.534795",
+      "normality_of_differences": {
+        "test": "shapiro_wilk",
+        "statistic": 0.964482,
+        "p": 0.534795,
+        "n": 24,
+        "status": "ok"
+      },
+      "test": {
+        "test": "paired_t",
+        "t": -7.375,
+        "df": 23,
+        "p": 1.68209e-07,
+        "mean_diff": -5.400417,
+        "ci_low": -6.91522,
+        "ci_high": -3.885614,
+        "n_pairs": 24,
+        "status": "ok"
+      },
+      "mean_difference": {
+        "estimate": -5.400417,
+        "ci_low": -6.91522,
+        "ci_high": -3.885614,
+        "unit": "ng/mL",
+        "direction": "pre - post"
+      },
+      "effect_size_dz": {
+        "cohen_dz": -1.5054,
+        "magnitude": "大",
+        "ci": {
+          "ci_low": -2.4811,
+          "ci_high": -0.9633,
+          "B": 2000,
+          "seed": 20240101
+        },
+        "caliber": "d_z = mean(difference)/sd(difference); Cohen 1988 bands"
+      },
+      "status": "ok"
+    },
+    {
+      "outcome": "crp",
+      "a": "pre",
+      "b": "post",
+      "n_pairs": 24,
+      "chosen_test": "paired_t",
+      "why": "normality of the differences: Shapiro p=0.798512",
+      "normality_of_differences": {
+        "test": "shapiro_wilk",
+        "statistic": 0.975401,
+        "p": 0.798512,
+        "n": 24,
+        "status": "ok"
+      },
+      "test": {
+        "test": "paired_t",
+        "t": 0.6377,
+        "df": 23,
+        "p": 0.529977,
+        "mean_diff": 0.127083,
+        "ci_low": -0.285177,
+        "ci_high": 0.539344,
+        "n_pairs": 24,
+        "status": "ok"
+      },
+      "mean_difference": {
+        "estimate": 0.127083,
+        "ci_low": -0.285177,
+        "ci_high": 0.539344,
+        "unit": "mg/L",
+        "direction": "pre - post"
+      },
+      "effect_size_dz": {
+        "cohen_dz": 0.1302,
+        "magnitude": "可忽略",
+        "ci": {
+          "ci_low": -0.268,
+          "ci_high": 0.5618,
+          "B": 2000,
+          "seed": 20240101
+        },
+        "caliber": "d_z = mean(difference)/sd(difference); Cohen 1988 bands"
+      },
+      "status": "ok"
+    }
+  ],
+  "data_dictionary": {
+    "available": true,
+    "source": "data_dictionary.csv",
+    "format": "csv",
+    "n_fields": 4,
+    "documented": [
+      "subject_id",
+      "visit",
+      "biomarker",
+      "crp"
+    ],
+    "undocumented": [],
+    "n_documented": 4,
+    "n_undocumented": 0,
+    "unused_entries": [],
+    "missing_codes": [
+      "NA"
+    ],
+    "units": {
+      "biomarker": "ng/mL",
+      "crp": "mg/L"
+    },
+    "fields": [
+      {
+        "column": "subject_id",
+        "label": "受试者编号",
+        "unit": "",
+        "type": "text",
+        "min": null,
+        "max": null,
+        "values": [],
+        "required": true
+      },
+      {
+        "column": "visit",
+        "label": "访视",
+        "unit": "",
+        "type": "category",
+        "min": null,
+        "max": null,
+        "values": [
+          "pre",
+          "post"
+        ],
+        "required": true
+      },
+      {
+        "column": "biomarker",
+        "label": "生物标志物",
+        "unit": "ng/mL",
+        "type": "numeric",
+        "min": 0.0,
+        "max": 200.0,
+        "values": [],
+        "required": false
+      },
+      {
+        "column": "crp",
+        "label": "C反应蛋白",
+        "unit": "mg/L",
+        "type": "numeric",
+        "min": 0.0,
+        "max": 50.0,
+        "values": [],
+        "required": false
+      }
+    ]
+  },
+  "dictionary_check": {
+    "source": "data_dictionary.csv",
+    "fields_checked": [
+      "biomarker",
+      "crp",
+      "subject_id",
+      "visit"
+    ],
+    "per_column": {
+      "subject_id": {
+        "label": "受试者编号",
+        "unit": "",
+        "n_rows": 48,
+        "required_missing": 0,
+        "n_out_of_range": 0,
+        "n_out_of_domain": 0
+      },
+      "visit": {
+        "label": "访视",
+        "unit": "",
+        "n_rows": 48,
+        "required_missing": 0,
+        "n_out_of_range": 0,
+        "allowed_values": [
+          "pre",
+          "post"
+        ],
+        "n_out_of_domain": 0
+      },
+      "biomarker": {
+        "label": "生物标志物",
+        "unit": "ng/mL",
+        "n_rows": 48,
+        "range": [
+          0.0,
+          200.0
+        ],
+        "n_out_of_range": 0,
+        "n_out_of_domain": 0
+      },
+      "crp": {
+        "label": "C反应蛋白",
+        "unit": "mg/L",
+        "n_rows": 48,
+        "range": [
+          0.0,
+          50.0
+        ],
+        "n_out_of_range": 0,
+        "n_out_of_domain": 0
+      }
+    },
+    "violations": [],
+    "n_violations": 0,
+    "rows_affected": 0,
+    "mutated_data": false
+  },
+  "consistency_ci_vs_test": {
+    "checked": 5,
+    "mismatches": [],
+    "ok": true,
+    "rule": "95% CI excludes 0 <=> p < 0.05 (same test, same n)"
+  },
+  "effect_size_caliber": {
+    "d": "Cohen's d / Hedges g: small 0.2, medium 0.5, large 0.8 (Cohen 1988)",
+    "eta2": "eta^2 / omega^2 / epsilon^2: small 0.01, medium 0.06, large 0.14 (Cohen 1988)",
+    "r": "|r|: small 0.1, medium 0.3, large 0.5 (Cohen 1988)",
+    "rb": "rank-biserial: |r| 0.1/0.3/0.5",
+    "note": "bands are conventions, not thresholds for practical importance"
+  },
+  "tables": {
+    "cleaned": "tables/cleaned_table.csv",
+    "descriptive": "tables/descriptive.csv",
+    "tests": "tables/tests.csv",
+    "correlations": "tables/correlations.csv"
+  },
+  "output_contract": {
+    "case_id": "paired-demo-001",
+    "status": "success",
+    "summary": "Table 'followup_long.csv': 48 rows in, 48 after de-duplication; 2 group comparisons, 1 correlation pairs; assumption-checked test selection; effect sizes with CI; holm correction.",
+    "descriptive_statistics": "see descriptive_statistics",
+    "inference": "see inference",
+    "effect_sizes": "see effect_sizes",
+    "confidence_intervals": "see confidence_intervals",
+    "interpretation": "see interpretation",
+    "contract_keys": [
+      "case_id",
+      "status",
+      "summary",
+      "interpretation",
+      "inference",
+      "paired_auto"
+    ],
+    "contract_mapping": {},
+    "contract_missing": [],
+    "paired_auto": "see top-level 'paired_auto'"
+  },
+  "uncertainty": [
+    {
+      "item": "causal_inference",
+      "reason": "observational data: group differences and correlations are associations, not causal effects",
+      "needs_human_confirmation": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "examples/paired_demo/case.json",
+      "sha256": "3b1c20cd90e54bc86b0e0859304a8928b032582f2057b14b798ed9e344156f56",
+      "bytes": 207
+    },
+    {
+      "path": "examples/paired_demo/data_dictionary.csv",
+      "sha256": "251b34c68aa366967d723ad179f557dc340846a5a9e013aeb7d313bcb8cfc865",
+      "bytes": 381
+    },
+    {
+      "path": "examples/paired_demo/followup_long.csv",
+      "sha256": "85389dde596b3fb6be4c3d64094b8c58a63239363c4cf29f7d8f85dee513de13",
+      "bytes": 959
+    },
+    {
+      "path": "examples/paired_demo/task.md",
+      "sha256": "66444adff9f5d281acfb76e9f5987d3d0da4143bc1c381fd5e9e265c39f49988",
+      "bytes": 195
+    }
+  ],
+  "change_log": [
+    {
+      "step": "load",
+      "action": "loaded followup_long.csv",
+      "reason": "primary table by row count among 1 table(s)"
+    },
+    {
+      "step": "clean",
+      "action": "missing tokens -> NaN, dedup 0 rows",
+      "reason": "no imputation performed"
+    },
+    {
+      "step": "assume",
+      "action": "normality (Shapiro) + variance (Levene) tested per comparison",
+      "reason": "test choice is data-driven and recorded"
+    },
+    {
+      "step": "test",
+      "action": "2 group comparisons, 1 correlation pairs",
+      "reason": "p-values corrected with holm"
+    },
+    {
+      "step": "verify",
+      "action": "selfcheck PASS",
+      "reason": "recomputed report numbers from the cleaned table"
+    }
+  ],
+  "selfcheck": {
+    "result": "PASS",
+    "n_checks": 8,
+    "n_failed": 0,
+    "mismatches": [],
+    "method": "recomputed from the cleaned table with pandas"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.3.2",
+    "pandas": "2.3.1",
+    "scipy": "1.16.1",
+    "seed": 20240101,
+    "bootstrap_B": 2000,
+    "skill_version": "1.1"
+  },
+  "notes": [
+    "No imputation: missing values are counted and complete-case n reported.",
+    "Outliers are reported (Tukey 1.5 IQR and MAD z>3.5) and kept; a sensitivity re-run without IQR outliers is recorded for every comparison.",
+    "Effect sizes carry bootstrap CIs (seeded) so they are reproducible.",
+    "Statistical significance is not practical significance; see interpretation."
+  ],
+  "units": {
+    "subject_id": {
+      "unit": null,
+      "note": "unit not stated in the column name; confirm against the data dictionary",
+      "n_missing_fraction": 0.0
+    },
+    "visit": {
+      "unit": null,
+      "note": "unit not stated in the column name; confirm against the data dictionary",
+      "n_missing_fraction": 0.0
+    },
+    "biomarker": {
+      "unit": "ng/mL",
+      "note": "from the data dictionary",
+      "n_missing_fraction": 0.0
+    },
+    "crp": {
+      "unit": "mg/L",
+      "note": "from the data dictionary",
+      "n_missing_fraction": 0.0
+    }
+  }
+}

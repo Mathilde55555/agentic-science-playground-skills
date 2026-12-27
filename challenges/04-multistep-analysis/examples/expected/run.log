@@ -1,0 +1,5 @@
+research-pipeline 2.0
+Python 3.12.4 · numpy 2.3.2 · pandas 2.3.1 · matplotlib 3.10.9 · seed 20240101
+steps: import=ok, dictionary=ok, align=ok, clean=ok, qc=ok, describe=ok, infer=ok, figures=ok, report=ok, contract=ok, verify=ok
+report numbers: 26
+selfcheck: True

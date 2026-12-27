@@ -1,0 +1,129 @@
+{
+  "status": "ok",
+  "ok": true,
+  "n_checks": 18,
+  "n_failed": 0,
+  "figures_checked": [
+    "fig1",
+    "fig2",
+    "fig3"
+  ],
+  "checks": [
+    {
+      "check": "style file is valid",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "every spec has a rendered SVG",
+      "ok": true,
+      "detail": "missing: []"
+    },
+    {
+      "check": "no stray SVG in the output",
+      "ok": true,
+      "detail": "extra: []"
+    },
+    {
+      "check": "colours come from the palette",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "font family is the style's stack",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "font sizes sit on the ladder",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "stroke widths come from the style",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "node boxes share one geometry",
+      "ok": true,
+      "detail": "[('168', '96', '12')]"
+    },
+    {
+      "check": "each asset is drawn identically in every figure",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "palette roles used are roles of the style",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "figure titles share one baseline",
+      "ok": true,
+      "detail": "[48.0]"
+    },
+    {
+      "check": "every label from the spec is in the SVG",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "node count and ids match the spec",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "edge count matches the spec",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "flow follows the declared orientation",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "every SVG has a non-empty PNG preview",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "PNG pixel size matches the canvas at the chosen scale",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "check": "asset map covers every asset used in the series",
+      "ok": true,
+      "detail": "{'unmapped': []}"
+    }
+  ],
+  "style": {
+    "name": "journal-clean",
+    "family": "'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif",
+    "roles_used": [
+      "data",
+      "energy",
+      "material",
+      "neutral",
+      "product",
+      "stage",
+      "water"
+    ],
+    "assets_used": [
+      "catalyst",
+      "chart",
+      "drop",
+      "electrode",
+      "magnet",
+      "membrane",
+      "molecule",
+      "reactor",
+      "sensor",
+      "storage",
+      "tank"
+    ]
+  }
+}

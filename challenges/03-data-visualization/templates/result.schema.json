@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-figures result.json",
+  "type": "object",
+  "required": ["case_id", "status", "summary", "figures", "chart_selection",
+               "selfcheck", "uncertainty", "sources"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "failed"]},
+    "summary": {"type": "string"},
+    "cleaning": {"type": "object"},
+    "plan": {"type": "object"},
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "files", "caption", "canvas", "axis_labels"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"type": "string"},
+          "files": {"type": "array"},
+          "caption": {"type": "string"},
+          "caption_check": {"type": "object"},
+          "canvas": {"type": "object"},
+          "axis_labels": {"type": "object"},
+          "palette": {"type": "array"},
+          "palette_check": {"type": "object"},
+          "spec": {"type": "object", "properties": {
+            "n": {"type": "object"},
+            "error_bar": {"type": ["string", "null"]},
+            "stats_sentence": {"type": ["string", "null"]},
+            "data_summary": {"type": "object"}
+          }}
+        }
+      }
+    },
+    "chart_selection": {"type": "object"},
+    "style": {"type": "object"},
+    "uncertainty": {"type": "array", "items": {"type": "object"}},
+    "change_log": {"type": "array"},
+    "selfcheck": {"type": "object"},
+    "environment": {"type": "object"},
+    "sources": {"type": "array"}
+  }
+}

@@ -1,0 +1,59 @@
+name: research-figures
+version: "1.0"
+runtime:
+  python: ">=3.9"
+  packages:
+    - name: matplotlib
+      version: ">=3.7"
+      required: true
+      note: "pdf.fonttype=42 so PDF fonts are embedded as TrueType"
+    - name: numpy
+      version: ">=1.24"
+      required: true
+    - name: pandas
+      version: ">=1.5"
+      required: true
+    - name: scipy
+      version: ">=1.9"
+      required: true
+    - name: Pillow
+      version: ">=9"
+      required: true
+      note: used to read PNG dpi in verify_figures.py
+  stdlib: [sqlite3, json, csv, math, re, argparse, unicodedata]
+fonts:
+  default: DejaVu Sans
+  cjk_candidates: [Noto Sans CJK SC, Noto Sans CJK JP, Source Han Sans SC, WenQuanYi Zen Hei, SimHei, Microsoft YaHei, AR PL UMing CN]
+  fallback_note: if no CJK font is found the run records it in uncertainty
+network: none
+randomness:
+  seed: 20240101
+entrypoint: scripts/make_figures.py
+verify: scripts/verify_figures.py
+tests: tests/test_figcore.py
+inputs:
+  - /input/case.json
+  - /input/task.md
+  - /input/*.csv | *.tsv | *.sqlite | *.db
+  - /input/plan.json (optional)
+outputs:
+  - /app/output/result.json
+  - /app/output/plan.json
+  - /app/output/selfcheck.json
+  - /app/output/run.log
+  - /app/output/figures/figure_spec.json
+  - /app/output/figures/*.pdf
+  - /app/output/figures/*.png
+  - /app/output/tables/cleaned_table.csv
+export_spec:
+  column_width_mm: {single: 89, two_panel: 120, three_panel: 180}
+  height_mm: {single: 65, panel: 62}
+  raster_dpi: 300
+  vector: pdf (fonts embedded, pdf.fonttype=42)
+  palette: Okabe-Ito
+  min_font_pt: 7
+limits:
+  files: 50
+  file_size_kb: 500
+  total_size_mb: 2
+  encoding: utf-8

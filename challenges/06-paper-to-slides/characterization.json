@@ -1,0 +1,71 @@
+{
+  "name": "paper-to-academic-slides",
+  "version": "1.0",
+  "challenge": "ppt-c7b80f0d 论文转学术 PPT",
+  "capabilities": [
+    "论文 → 分页文本 + 章节/图/表/公式/数字索引（页码以 PDF 页为准）",
+    "按图注 bbox 从 PDF 裁出图件 PNG，失败逐条记录原因",
+    "大纲规则检查：页数上限、claim≤95、要点≤5×70、全页≤420、首尾页、结果页必须有证据",
+    "证据指针核对：Fig./Table 编号必须存在于索引，页码必须与索引一致",
+    "数字溯源：verified / rounded / unverified，并核对 Fig. 引用是否真实存在",
+    "讲稿检查：必须有备注、不得逐字复制要点、与页面词面重合 >60% 报警",
+    "可编辑 pptx 生成：python-pptx 优先（模板母版/版式），无依赖写入器兜底",
+    "渲染检查：soffice 导出 PDF+PNG，页数核对，未嵌入字体报告",
+    "result.json：slides、evidence_map（页级）、checks、renders、uncertainty、output_contract 映射"
+  ],
+  "not_in_scope": [
+    "重新分析数据或补实验",
+    "重画论文插图（只裁剪原图）",
+    "论文翻译与写作润色",
+    "替代人对 claim 学理的判断"
+  ],
+  "verification": {
+    "unit_tests": {
+      "file": "tests/test_paper_to_ppt.py",
+      "assertions": 48,
+      "status": "pass"
+    },
+    "demo_case": {
+      "path": "examples/demo_case",
+      "kind": "synthetic, not an official case",
+      "outline_lint": {
+        "ok": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "number_check": {
+        "verified": 27,
+        "rounded": 0,
+        "unverified": 0,
+        "bad_refs": 0
+      },
+      "deck": {
+        "slides": 8,
+        "engine": "pptx_min",
+        "render_pages": 8,
+        "fonts_not_embedded": 0
+      }
+    },
+    "pdf_path": {
+      "note": "matplotlib-generated 2-page PDF: 6 sections, 1 figure, 20 numbers, fig1.png cropped 1217x862 px"
+    },
+    "baseline": {
+      "file": "examples/baseline_naive.py",
+      "result": {
+        "slides": 8,
+        "with_evidence": 0,
+        "with_notes": 0,
+        "lint_errors": 41,
+        "lint_warnings": 3
+      }
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "no case data available in this environment"
+    },
+    "baseline_agent_comparison": {
+      "status": "not run",
+      "note": "the baseline above is a local paragraph-to-slides script, not the platform whiteboard"
+    }
+  }
+}

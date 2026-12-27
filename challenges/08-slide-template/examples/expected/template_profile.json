@@ -1,0 +1,765 @@
+{
+  "engine": "python-pptx",
+  "path": "/tmp/t8/template.pptx",
+  "slide_size_in": [
+    13.333,
+    7.5
+  ],
+  "masters": [
+    {
+      "name": "",
+      "n_layouts": 11,
+      "n_shapes": 5
+    }
+  ],
+  "layouts": [
+    {
+      "index": 0,
+      "name": "Title Slide",
+      "type": "",
+      "n_placeholders": 5,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "CENTER_TITLE (3)",
+          "name": "Title 1",
+          "geom": [
+            0.75,
+            2.33,
+            8.5,
+            1.61
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "SUBTITLE (4)",
+          "name": "Subtitle 2",
+          "geom": [
+            1.5,
+            4.25,
+            7.0,
+            1.92
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Title and Content",
+      "type": "",
+      "n_placeholders": 5,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            9.0,
+            1.25
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "geom": [
+            0.5,
+            1.75,
+            9.0,
+            4.95
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Section Header",
+      "type": "",
+      "n_placeholders": 5,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.79,
+            4.82,
+            8.5,
+            1.49
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 2",
+          "geom": [
+            0.79,
+            3.18,
+            8.5,
+            1.64
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Two Content",
+      "type": "",
+      "n_placeholders": 6,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            9.0,
+            1.25
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "geom": [
+            0.5,
+            1.75,
+            4.42,
+            4.95
+          ]
+        },
+        {
+          "idx": 2,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 3",
+          "geom": [
+            5.08,
+            1.75,
+            4.42,
+            4.95
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Comparison",
+      "type": "",
+      "n_placeholders": 8,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            9.0,
+            1.25
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 2",
+          "geom": [
+            0.5,
+            1.68,
+            4.42,
+            0.7
+          ]
+        },
+        {
+          "idx": 2,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 3",
+          "geom": [
+            0.5,
+            2.38,
+            4.42,
+            4.32
+          ]
+        },
+        {
+          "idx": 3,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 4",
+          "geom": [
+            5.08,
+            1.68,
+            4.42,
+            0.7
+          ]
+        },
+        {
+          "idx": 4,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 5",
+          "geom": [
+            5.08,
+            2.38,
+            4.42,
+            4.32
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 6",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 7",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 8",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Title Only",
+      "type": "",
+      "n_placeholders": 4,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            9.0,
+            1.25
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Blank",
+      "type": "",
+      "n_placeholders": 3,
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 1",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 2",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 3",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Content with Caption",
+      "type": "",
+      "n_placeholders": 6,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            3.29,
+            1.27
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "geom": [
+            3.91,
+            0.3,
+            5.59,
+            6.4
+          ]
+        },
+        {
+          "idx": 2,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 3",
+          "geom": [
+            0.5,
+            1.57,
+            3.29,
+            5.13
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Picture with Caption",
+      "type": "",
+      "n_placeholders": 6,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            1.96,
+            5.25,
+            6.0,
+            0.62
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "PICTURE (18)",
+          "name": "Picture Placeholder 2",
+          "geom": [
+            1.96,
+            0.67,
+            6.0,
+            4.5
+          ]
+        },
+        {
+          "idx": 2,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 3",
+          "geom": [
+            1.96,
+            5.87,
+            6.0,
+            0.88
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Title and Vertical Text",
+      "type": "",
+      "n_placeholders": 5,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "geom": [
+            0.5,
+            0.3,
+            9.0,
+            1.25
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Vertical Text Placeholder 2",
+          "geom": [
+            0.5,
+            1.75,
+            9.0,
+            4.95
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Vertical Title and Text",
+      "type": "",
+      "n_placeholders": 5,
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Vertical Title 1",
+          "geom": [
+            7.25,
+            0.3,
+            2.25,
+            6.4
+          ]
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Vertical Text Placeholder 2",
+          "geom": [
+            0.5,
+            0.3,
+            6.58,
+            6.4
+          ]
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "geom": [
+            0.5,
+            6.95,
+            2.33,
+            0.4
+          ]
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "geom": [
+            3.42,
+            6.95,
+            3.17,
+            0.4
+          ]
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "geom": [
+            7.17,
+            6.95,
+            2.33,
+            0.4
+          ]
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "colors": {
+      "dk2": "1F497D",
+      "lt2": "EEECE1",
+      "accent1": "4F81BD",
+      "accent2": "C0504D",
+      "accent3": "9BBB59",
+      "accent4": "8064A2",
+      "accent5": "4BACC6",
+      "accent6": "F79646",
+      "hlink": "0000FF"
+    },
+    "fonts": {
+      "major_latin": "Calibri",
+      "major_ea": "",
+      "minor_latin": "Calibri",
+      "minor_ea": ""
+    }
+  },
+  "n_layouts": 11,
+  "n_placeholders": 58,
+  "status": "ok"
+}

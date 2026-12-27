@@ -1,0 +1,1335 @@
+{
+  "case_id": "demo-001",
+  "status": "partial",
+  "reason": "uncertain_items",
+  "summary": "Cleaned 14 input rows to 12 rows (2 duplicate group(s) collapsed, 65 cell(s) changed); no imputation, no population statistics.",
+  "input": {
+    "table": "examples/demo_case/aggregate_table.csv",
+    "n_rows": 14,
+    "n_columns": 8,
+    "columns": [
+      "sample_id",
+      "site",
+      "sampling_date",
+      "pH",
+      "NO3_N_mg_L",
+      "NH4_N_mg_L",
+      "TP_ug_L",
+      "TOC_mg_L"
+    ],
+    "rows": [
+      {
+        "sample_id": "S-01",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-04",
+        "pH": "7,2",
+        "NO3_N_mg_L": "12,4",
+        "NH4_N_mg_L": "0,85",
+        "TP_ug_L": "ND",
+        "TOC_mg_L": "3,4"
+      },
+      {
+        "sample_id": "S-02",
+        "site": "Río Bravo",
+        "sampling_date": "04/03/2021",
+        "pH": "7,5",
+        "NO3_N_mg_L": "-999",
+        "NH4_N_mg_L": "-999",
+        "TP_ug_L": "<0,5",
+        "TOC_mg_L": "2,9"
+      },
+      {
+        "sample_id": "s-01 ",
+        "site": "Río Bravo ",
+        "sampling_date": "2021-03-04",
+        "pH": "7,2",
+        "NO3_N_mg_L": "12,4",
+        "NH4_N_mg_L": "0,85",
+        "TP_ug_L": "ND",
+        "TOC_mg_L": "3,4"
+      },
+      {
+        "sample_id": "S-03",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-05",
+        "pH": "１３.６",
+        "NO3_N_mg_L": "0,38",
+        "NH4_N_mg_L": "0,12",
+        "TP_ug_L": "n.d.",
+        "TOC_mg_L": "1,2E+01"
+      },
+      {
+        "sample_id": "S-04",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-05",
+        "pH": "14,7",
+        "NO3_N_mg_L": "0,52",
+        "NH4_N_mg_L": "NA",
+        "TP_ug_L": "8,1",
+        "TOC_mg_L": "2,2"
+      },
+      {
+        "sample_id": "S-05",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-06",
+        "pH": "",
+        "NO3_N_mg_L": "0,44",
+        "NH4_N_mg_L": "0,07",
+        "TP_ug_L": "1,2 mg/L",
+        "TOC_mg_L": "3,1"
+      },
+      {
+        "sample_id": "S-06",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-06",
+        "pH": "6,9",
+        "NO3_N_mg_L": "-0,32",
+        "NH4_N_mg_L": "0,05",
+        "TP_ug_L": "1,250",
+        "TOC_mg_L": "2,8"
+      },
+      {
+        "sample_id": "S-07",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-07",
+        "pH": "7,1",
+        "NO3_N_mg_L": "未检测",
+        "NH4_N_mg_L": "0,09",
+        "TP_ug_L": "ND",
+        "TOC_mg_L": "3,0"
+      },
+      {
+        "sample_id": "S-08",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-07",
+        "pH": "7,8",
+        "NO3_N_mg_L": "15,2",
+        "NH4_N_mg_L": "0,14 ppm",
+        "TP_ug_L": " 42,5",
+        "TOC_mg_L": "3,6"
+      },
+      {
+        "sample_id": "S-09",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-08",
+        "pH": "7,3",
+        "NO3_N_mg_L": "11,9",
+        "NH4_N_mg_L": "0,11",
+        "TP_ug_L": "22,0",
+        "TOC_mg_L": "2,7"
+      },
+      {
+        "sample_id": "S-10",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-08",
+        "pH": "8,1",
+        "NO3_N_mg_L": "0,31",
+        "NH4_N_mg_L": "<0,02",
+        "TP_ug_L": "18,4",
+        "TOC_mg_L": "2,5"
+      },
+      {
+        "sample_id": "S-11",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-09",
+        "pH": "7,0",
+        "NO3_N_mg_L": "13,7",
+        "NH4_N_mg_L": "0,96",
+        "TP_ug_L": "30,1",
+        "TOC_mg_L": "3,3"
+      },
+      {
+        "sample_id": "S-12",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-09",
+        "pH": "7,4",
+        "NO3_N_mg_L": "9,8",
+        "NH4_N_mg_L": "0,08",
+        "TP_ug_L": "25,6",
+        "TOC_mg_L": "2,6"
+      },
+      {
+        "sample_id": "S-12 ",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-09",
+        "pH": "7,4",
+        "NO3_N_mg_L": "9,8",
+        "NH4_N_mg_L": "0,08",
+        "TP_ug_L": "25,6",
+        "TOC_mg_L": "2,6"
+      }
+    ],
+    "has_more_rows": false,
+    "delimiter": ";",
+    "encoding_used": "utf-8",
+    "encoding_repairs": [
+      "strip:utf-8-bom",
+      "repair:mojibake-cells:7"
+    ]
+  },
+  "cleaned_table": {
+    "path": "/tmp/demo_out/cleaned_table.csv",
+    "n_rows": 12,
+    "columns": [
+      "sample_id",
+      "site",
+      "sampling_date",
+      "pH",
+      "NO3_N_mg_L",
+      "NH4_N_mg_L",
+      "TP_ug_L",
+      "TOC_mg_L",
+      "__row__",
+      "__flags__"
+    ],
+    "rows": [
+      {
+        "sample_id": "S-01",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-04",
+        "pH": "7.2",
+        "NO3_N_mg_L": "12.4",
+        "NH4_N_mg_L": "0.85",
+        "TP_ug_L": "",
+        "TOC_mg_L": "3.4",
+        "__row__": 2,
+        "__flags__": "TP_ug_L:not_detected"
+      },
+      {
+        "sample_id": "S-02",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-04",
+        "pH": "7.5",
+        "NO3_N_mg_L": "",
+        "NH4_N_mg_L": "",
+        "TP_ug_L": "<0.5",
+        "TOC_mg_L": "2.9",
+        "__row__": 3,
+        "__flags__": "NO3_N_mg_L:missing; NH4_N_mg_L:missing; TP_ug_L:censored"
+      },
+      {
+        "sample_id": "S-03",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-05",
+        "pH": "13.6",
+        "NO3_N_mg_L": "0.38",
+        "NH4_N_mg_L": "0.12",
+        "TP_ug_L": "",
+        "TOC_mg_L": "12",
+        "__row__": 5,
+        "__flags__": "pH:out_of_range; TP_ug_L:not_detected"
+      },
+      {
+        "sample_id": "S-04",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-05",
+        "pH": "",
+        "NO3_N_mg_L": "0.52",
+        "NH4_N_mg_L": "",
+        "TP_ug_L": "8.1",
+        "TOC_mg_L": "2.2",
+        "__row__": 6,
+        "__flags__": "pH:invalid_physical; NH4_N_mg_L:missing"
+      },
+      {
+        "sample_id": "S-05",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-06",
+        "pH": "",
+        "NO3_N_mg_L": "0.44",
+        "NH4_N_mg_L": "0.07",
+        "TP_ug_L": "1200",
+        "TOC_mg_L": "3.1",
+        "__row__": 7,
+        "__flags__": "pH:empty"
+      },
+      {
+        "sample_id": "S-06",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-06",
+        "pH": "6.9",
+        "NO3_N_mg_L": "",
+        "NH4_N_mg_L": "0.05",
+        "TP_ug_L": "",
+        "TOC_mg_L": "2.8",
+        "__row__": 8,
+        "__flags__": "NO3_N_mg_L:invalid_physical; TP_ug_L:invalid"
+      },
+      {
+        "sample_id": "S-07",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-07",
+        "pH": "7.1",
+        "NO3_N_mg_L": "",
+        "NH4_N_mg_L": "0.09",
+        "TP_ug_L": "",
+        "TOC_mg_L": "3",
+        "__row__": 9,
+        "__flags__": "NO3_N_mg_L:missing; TP_ug_L:not_detected"
+      },
+      {
+        "sample_id": "S-08",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-07",
+        "pH": "7.8",
+        "NO3_N_mg_L": "15.2",
+        "NH4_N_mg_L": "0.14",
+        "TP_ug_L": "42.5",
+        "TOC_mg_L": "3.6",
+        "__row__": 10,
+        "__flags__": "NH4_N_mg_L:unit_unknown"
+      },
+      {
+        "sample_id": "S-09",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-08",
+        "pH": "7.3",
+        "NO3_N_mg_L": "11.9",
+        "NH4_N_mg_L": "0.11",
+        "TP_ug_L": "22",
+        "TOC_mg_L": "2.7",
+        "__row__": 11,
+        "__flags__": ""
+      },
+      {
+        "sample_id": "S-10",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-08",
+        "pH": "8.1",
+        "NO3_N_mg_L": "0.31",
+        "NH4_N_mg_L": "<0.02",
+        "TP_ug_L": "18.4",
+        "TOC_mg_L": "2.5",
+        "__row__": 12,
+        "__flags__": "NH4_N_mg_L:censored"
+      },
+      {
+        "sample_id": "S-11",
+        "site": "Río Bravo",
+        "sampling_date": "2021-03-09",
+        "pH": "7",
+        "NO3_N_mg_L": "13.7",
+        "NH4_N_mg_L": "0.96",
+        "TP_ug_L": "30.1",
+        "TOC_mg_L": "3.3",
+        "__row__": 13,
+        "__flags__": ""
+      },
+      {
+        "sample_id": "S-12",
+        "site": "Lago Sur",
+        "sampling_date": "2021-03-09",
+        "pH": "7.4",
+        "NO3_N_mg_L": "9.8",
+        "NH4_N_mg_L": "0.08",
+        "TP_ug_L": "25.6",
+        "TOC_mg_L": "2.6",
+        "__row__": 14,
+        "__flags__": ""
+      }
+    ]
+  },
+  "field_issues": [
+    {
+      "field": "sample_id",
+      "raw_header": "sample_id",
+      "unit": "",
+      "n_rows": 12,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 0,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 0
+    },
+    {
+      "field": "site",
+      "raw_header": "site",
+      "unit": "",
+      "n_rows": 12,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 0,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 6
+    },
+    {
+      "field": "sampling_date",
+      "raw_header": "sampling_date",
+      "unit": "",
+      "n_rows": 12,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 0,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 1
+    },
+    {
+      "field": "pH",
+      "raw_header": "pH",
+      "unit": "pH",
+      "n_rows": 12,
+      "missing": 1,
+      "missing_rate": 0.0833,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 1,
+      "out_of_ref_range": 1,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 9
+    },
+    {
+      "field": "NO3_N_mg_L",
+      "raw_header": "NO3_N_mg_L",
+      "unit": "mg/L",
+      "n_rows": 12,
+      "missing": 2,
+      "missing_rate": 0.1667,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 1,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 9
+    },
+    {
+      "field": "NH4_N_mg_L",
+      "raw_header": "NH4_N_mg_L",
+      "unit": "mg/L",
+      "n_rows": 12,
+      "missing": 2,
+      "missing_rate": 0.1667,
+      "not_detected": 0,
+      "censored": 1,
+      "invalid": 0,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 1,
+      "format_normalised": 9
+    },
+    {
+      "field": "TP_ug_L",
+      "raw_header": "TP_ug_L",
+      "unit": "ug/L",
+      "n_rows": 12,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "not_detected": 3,
+      "censored": 1,
+      "invalid": 1,
+      "out_of_ref_range": 0,
+      "unit_converted": 1,
+      "unit_unknown": 0,
+      "format_normalised": 6
+    },
+    {
+      "field": "TOC_mg_L",
+      "raw_header": "TOC_mg_L",
+      "unit": "mg/L",
+      "n_rows": 12,
+      "missing": 0,
+      "missing_rate": 0.0,
+      "not_detected": 0,
+      "censored": 0,
+      "invalid": 0,
+      "out_of_ref_range": 0,
+      "unit_converted": 0,
+      "unit_unknown": 0,
+      "format_normalised": 12
+    }
+  ],
+  "duplicates": [
+    {
+      "key_fields": [
+        "sample_id"
+      ],
+      "key": [
+        "s-01"
+      ],
+      "rows": [
+        2,
+        4
+      ],
+      "kept_row": 2,
+      "dropped_rows": [
+        4
+      ],
+      "rule": "keep the most complete record; ties -> earliest row"
+    },
+    {
+      "key_fields": [
+        "sample_id"
+      ],
+      "key": [
+        "s-12"
+      ],
+      "rows": [
+        14,
+        15
+      ],
+      "kept_row": 14,
+      "dropped_rows": [
+        15
+      ],
+      "rule": "keep the most complete record; ties -> earliest row"
+    }
+  ],
+  "records_affected": [
+    {
+      "row": 2,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 3,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 4,
+      "field": "site",
+      "original": "RÃ­o Bravo ",
+      "new": "Río Bravo ",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 7,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 9,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 11,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 13,
+      "field": "site",
+      "original": "RÃ­o Bravo",
+      "new": "Río Bravo",
+      "rule_id": "R-encoding",
+      "action": "mojibake_repaired",
+      "reason": "utf-8 read as latin-1; re-decoded"
+    },
+    {
+      "row": 3,
+      "field": "sampling_date",
+      "original": "04/03/2021",
+      "new": "2021-03-04",
+      "rule_id": "R-sampling_date",
+      "action": "date_normalised",
+      "reason": "date_normalised:day-first(ambiguous-dmy-assumed-day-first)"
+    },
+    {
+      "row": 2,
+      "field": "pH",
+      "original": "7,2",
+      "new": "7.2",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 3,
+      "field": "pH",
+      "original": "7,5",
+      "new": "7.5",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 4,
+      "field": "pH",
+      "original": "7,2",
+      "new": "7.2",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 6,
+      "field": "pH",
+      "original": "14,7",
+      "new": "",
+      "rule_id": "R-pH",
+      "action": "invalid_physical",
+      "reason": "hard bounds [0, 14]"
+    },
+    {
+      "row": 8,
+      "field": "pH",
+      "original": "6,9",
+      "new": "6.9",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 9,
+      "field": "pH",
+      "original": "7,1",
+      "new": "7.1",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 10,
+      "field": "pH",
+      "original": "7,8",
+      "new": "7.8",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 11,
+      "field": "pH",
+      "original": "7,3",
+      "new": "7.3",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 12,
+      "field": "pH",
+      "original": "8,1",
+      "new": "8.1",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 13,
+      "field": "pH",
+      "original": "7,0",
+      "new": "7",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 14,
+      "field": "pH",
+      "original": "7,4",
+      "new": "7.4",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 15,
+      "field": "pH",
+      "original": "7,4",
+      "new": "7.4",
+      "rule_id": "R-pH",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 2,
+      "field": "NO3_N_mg_L",
+      "original": "12,4",
+      "new": "12.4",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 4,
+      "field": "NO3_N_mg_L",
+      "original": "12,4",
+      "new": "12.4",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 5,
+      "field": "NO3_N_mg_L",
+      "original": "0,38",
+      "new": "0.38",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 6,
+      "field": "NO3_N_mg_L",
+      "original": "0,52",
+      "new": "0.52",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 7,
+      "field": "NO3_N_mg_L",
+      "original": "0,44",
+      "new": "0.44",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 8,
+      "field": "NO3_N_mg_L",
+      "original": "-0,32",
+      "new": "",
+      "rule_id": "R-NO3",
+      "action": "invalid_physical",
+      "reason": "hard bounds [0, 200]"
+    },
+    {
+      "row": 10,
+      "field": "NO3_N_mg_L",
+      "original": "15,2",
+      "new": "15.2",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 11,
+      "field": "NO3_N_mg_L",
+      "original": "11,9",
+      "new": "11.9",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 12,
+      "field": "NO3_N_mg_L",
+      "original": "0,31",
+      "new": "0.31",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 13,
+      "field": "NO3_N_mg_L",
+      "original": "13,7",
+      "new": "13.7",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 14,
+      "field": "NO3_N_mg_L",
+      "original": "9,8",
+      "new": "9.8",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 15,
+      "field": "NO3_N_mg_L",
+      "original": "9,8",
+      "new": "9.8",
+      "rule_id": "R-NO3",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 2,
+      "field": "NH4_N_mg_L",
+      "original": "0,85",
+      "new": "0.85",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 4,
+      "field": "NH4_N_mg_L",
+      "original": "0,85",
+      "new": "0.85",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 5,
+      "field": "NH4_N_mg_L",
+      "original": "0,12",
+      "new": "0.12",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 7,
+      "field": "NH4_N_mg_L",
+      "original": "0,07",
+      "new": "0.07",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 8,
+      "field": "NH4_N_mg_L",
+      "original": "0,05",
+      "new": "0.05",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 9,
+      "field": "NH4_N_mg_L",
+      "original": "0,09",
+      "new": "0.09",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 10,
+      "field": "NH4_N_mg_L",
+      "original": "0,14 ppm",
+      "new": "0.14",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 11,
+      "field": "NH4_N_mg_L",
+      "original": "0,11",
+      "new": "0.11",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 13,
+      "field": "NH4_N_mg_L",
+      "original": "0,96",
+      "new": "0.96",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 14,
+      "field": "NH4_N_mg_L",
+      "original": "0,08",
+      "new": "0.08",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 15,
+      "field": "NH4_N_mg_L",
+      "original": "0,08",
+      "new": "0.08",
+      "rule_id": "R-NH4",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 6,
+      "field": "TP_ug_L",
+      "original": "8,1",
+      "new": "8.1",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 7,
+      "field": "TP_ug_L",
+      "original": "1,2 mg/L",
+      "new": "1200",
+      "rule_id": "R-TP",
+      "action": "unit_converted",
+      "reason": "mg/L -> ug/L x1000"
+    },
+    {
+      "row": 10,
+      "field": "TP_ug_L",
+      "original": " 42,5",
+      "new": "42.5",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 11,
+      "field": "TP_ug_L",
+      "original": "22,0",
+      "new": "22",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 12,
+      "field": "TP_ug_L",
+      "original": "18,4",
+      "new": "18.4",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 13,
+      "field": "TP_ug_L",
+      "original": "30,1",
+      "new": "30.1",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 14,
+      "field": "TP_ug_L",
+      "original": "25,6",
+      "new": "25.6",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 15,
+      "field": "TP_ug_L",
+      "original": "25,6",
+      "new": "25.6",
+      "rule_id": "R-TP",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 2,
+      "field": "TOC_mg_L",
+      "original": "3,4",
+      "new": "3.4",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 3,
+      "field": "TOC_mg_L",
+      "original": "2,9",
+      "new": "2.9",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 4,
+      "field": "TOC_mg_L",
+      "original": "3,4",
+      "new": "3.4",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 5,
+      "field": "TOC_mg_L",
+      "original": "1,2E+01",
+      "new": "12",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 6,
+      "field": "TOC_mg_L",
+      "original": "2,2",
+      "new": "2.2",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 7,
+      "field": "TOC_mg_L",
+      "original": "3,1",
+      "new": "3.1",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 8,
+      "field": "TOC_mg_L",
+      "original": "2,8",
+      "new": "2.8",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 9,
+      "field": "TOC_mg_L",
+      "original": "3,0",
+      "new": "3",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 10,
+      "field": "TOC_mg_L",
+      "original": "3,6",
+      "new": "3.6",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 11,
+      "field": "TOC_mg_L",
+      "original": "2,7",
+      "new": "2.7",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 12,
+      "field": "TOC_mg_L",
+      "original": "2,5",
+      "new": "2.5",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 13,
+      "field": "TOC_mg_L",
+      "original": "3,3",
+      "new": "3.3",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 14,
+      "field": "TOC_mg_L",
+      "original": "2,6",
+      "new": "2.6",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    },
+    {
+      "row": 15,
+      "field": "TOC_mg_L",
+      "original": "2,6",
+      "new": "2.6",
+      "rule_id": "R-TOC",
+      "action": "format_normalised",
+      "reason": "numeric token normalized (decimal comma / fullwidth / whitespace)"
+    }
+  ],
+  "rules_applied": [
+    {
+      "field": "pH",
+      "canonical_unit": "pH",
+      "valid_min": "4.0",
+      "valid_max": "9.5",
+      "hard_min": "0",
+      "hard_max": "14",
+      "rule_id": "R-pH",
+      "rule_text": "pH 物理上下限 0-14，超出置 invalid；4.0-9.5 为地表水参考范围，超出保留并标 out_of_range"
+    },
+    {
+      "field": "NO3_N_mg_L",
+      "canonical_unit": "mg/L",
+      "valid_min": "0",
+      "valid_max": "50",
+      "hard_min": "0",
+      "hard_max": "200",
+      "rule_id": "R-NO3",
+      "rule_text": "浓度不得为负（hard_min 0）；>50 mg/L 标 out_of_range"
+    },
+    {
+      "field": "NH4_N_mg_L",
+      "canonical_unit": "mg/L",
+      "valid_min": "0",
+      "valid_max": "10",
+      "hard_min": "0",
+      "hard_max": "100",
+      "rule_id": "R-NH4",
+      "rule_text": "hard_min 0；>10 mg/L 标 out_of_range"
+    },
+    {
+      "field": "TP_ug_L",
+      "canonical_unit": "ug/L",
+      "valid_min": "0",
+      "valid_max": "2000",
+      "hard_min": "0",
+      "hard_max": "10000",
+      "rule_id": "R-TP",
+      "rule_text": "hard_min 0；>2000 ug/L 标 out_of_range；单位统一到 ug/L"
+    },
+    {
+      "field": "TOC_mg_L",
+      "canonical_unit": "mg/L",
+      "valid_min": "0",
+      "valid_max": "50",
+      "hard_min": "0",
+      "hard_max": "200",
+      "rule_id": "R-TOC",
+      "rule_text": "hard_min 0；>50 mg/L 标 out_of_range"
+    }
+  ],
+  "quality_report_path": "/tmp/demo_out/quality_report.json",
+  "conversion_map_path": "/tmp/demo_out/conversion_map.csv",
+  "selfcheck": {
+    "result": "PASS",
+    "method": "recomputed from cleaned_table.csv",
+    "n_checks": 18,
+    "n_failed": 0,
+    "mismatches": [],
+    "checks": [
+      {
+        "check": "n_rows_output",
+        "report": 12,
+        "table": 12,
+        "ok": true
+      },
+      {
+        "check": "blank_count:sample_id",
+        "report": 0,
+        "table": 0,
+        "ok": true
+      },
+      {
+        "check": "filled_count:sample_id",
+        "report": 12,
+        "table": 12,
+        "ok": true
+      },
+      {
+        "check": "blank_count:site",
+        "report": 0,
+        "table": 0,
+        "ok": true
+      },
+      {
+        "check": "filled_count:site",
+        "report": 12,
+        "table": 12,
+        "ok": true
+      },
+      {
+        "check": "blank_count:sampling_date",
+        "report": 0,
+        "table": 0,
+        "ok": true
+      },
+      {
+        "check": "filled_count:sampling_date",
+        "report": 12,
+        "table": 12,
+        "ok": true
+      },
+      {
+        "check": "blank_count:pH",
+        "report": 2,
+        "table": 2,
+        "ok": true
+      },
+      {
+        "check": "filled_count:pH",
+        "report": 10,
+        "table": 10,
+        "ok": true
+      },
+      {
+        "check": "blank_count:NO3_N_mg_L",
+        "report": 3,
+        "table": 3,
+        "ok": true
+      },
+      {
+        "check": "filled_count:NO3_N_mg_L",
+        "report": 9,
+        "table": 9,
+        "ok": true
+      },
+      {
+        "check": "blank_count:NH4_N_mg_L",
+        "report": 2,
+        "table": 2,
+        "ok": true
+      },
+      {
+        "check": "filled_count:NH4_N_mg_L",
+        "report": 10,
+        "table": 10,
+        "ok": true
+      },
+      {
+        "check": "blank_count:TP_ug_L",
+        "report": 4,
+        "table": 4,
+        "ok": true
+      },
+      {
+        "check": "filled_count:TP_ug_L",
+        "report": 8,
+        "table": 8,
+        "ok": true
+      },
+      {
+        "check": "blank_count:TOC_mg_L",
+        "report": 0,
+        "table": 0,
+        "ok": true
+      },
+      {
+        "check": "filled_count:TOC_mg_L",
+        "report": 12,
+        "table": 12,
+        "ok": true
+      },
+      {
+        "check": "imputation",
+        "report": 0,
+        "table": 0,
+        "ok": true
+      }
+    ]
+  },
+  "uncertainty": [
+    {
+      "item": "row 6 field pH",
+      "value": "14,7",
+      "reason": "out_of_physical_range"
+    },
+    {
+      "item": "row 8 field NO3_N_mg_L",
+      "value": "-0,32",
+      "reason": "out_of_physical_range"
+    },
+    {
+      "item": "row 10 field NH4_N_mg_L",
+      "value": "0,14 ppm",
+      "reason": "unit_unknown:ppm-requires-density-assumption"
+    },
+    {
+      "item": "row 8 field TP_ug_L",
+      "value": "1,250",
+      "reason": "ambiguous-comma-group:1,250"
+    }
+  ],
+  "sources": [
+    {
+      "path": "examples/demo_case/aggregate_table.csv",
+      "sha256": "f2b533a88c801f41816180cba36d4183182538dfd3654dd0dc943accd6f5e097",
+      "bytes": 795
+    },
+    {
+      "path": "examples/demo_case/data_dictionary.csv",
+      "sha256": "be9857d7654bba1f8675349427071692530effebecb0ee55a76052c2e3d94e9b",
+      "bytes": 833
+    },
+    {
+      "path": "examples/demo_case/qc_rules.csv",
+      "sha256": "e7146df7928644b505d52ab74cdd478917c46c3222456ffe87ac1bf10cb9e662",
+      "bytes": 559
+    },
+    {
+      "path": "examples/demo_case/workorder.md",
+      "sha256": "d494dfa17d0c927d9865d3f83b5342558f348b3213be5357f7e959c5030086fb",
+      "bytes": 1478
+    }
+  ],
+  "change_log": [
+    {
+      "step": "read",
+      "action": "read aggregate_table.csv with delimiter ';' and encoding utf-8",
+      "reason": "detect storage faults"
+    },
+    {
+      "step": "classify",
+      "action": "classified every cell (numeric/missing/not_detected/censored/invalid)",
+      "reason": "dictionary missing_codes + nd_codes"
+    },
+    {
+      "step": "units",
+      "action": "1 unit conversions",
+      "reason": "canonical unit per qc_rules"
+    },
+    {
+      "step": "dedupe",
+      "action": "2 duplicate group(s), 2 row(s) dropped",
+      "reason": "primary key ['sample_id']"
+    },
+    {
+      "step": "verify",
+      "action": "selfcheck PASS",
+      "reason": "report numbers must match the cleaned table"
+    }
+  ],
+  "notes": [
+    "No imputation and no population statistics were performed (cleaning workorder).",
+    "Every changed cell is recorded in conversion_map.csv with its rule_id.",
+    "Blank in cleaned_table.csv means missing / not_detected / invalid; see __flags__."
+  ],
+  "output_contract": {
+    "case_id": "demo-001",
+    "status": "partial",
+    "summary": "Cleaned 14 input rows to 12 rows (2 duplicate group(s) collapsed, 65 cell(s) changed); no imputation, no population statistics.",
+    "cleaned_table": "/tmp/demo_out/cleaned_table.csv",
+    "field_issues": "see field_issues[]",
+    "rules_applied": "see rules_applied[]",
+    "records_affected": "see records_affected[]",
+    "duplicates": "see duplicates[]",
+    "uncertainty": "see uncertainty[]"
+  }
+}

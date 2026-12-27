@@ -1,0 +1,123 @@
+{
+  "deck_title": "Nitrate removal from groundwater by iron-modified biochar: a column study of",
+  "slide_budget": 8,
+  "slides": [
+    {
+      "id": "S1",
+      "type": "claim",
+      "section": "Results",
+      "claim": "Nitrate removal from groundwater by iron-modified biochar: a column study of",
+      "bullets": [
+        "Groundwater nitrate pollution threatens drinking water in agricultural regions.",
+        "iron-modified biochar (Fe-BC) for nitrate removal in continuous-flow columns fed with",
+        "Across 48 days of operation Fe-BC removed 87.3% of the",
+        "influent nitrate at a hydraulic residence time of 2 h, compared with 41.2% for the",
+        "Effluent nitrate stayed below the 10 mg/L drinking-water limit in"
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S2",
+      "type": "claim",
+      "section": "Results",
+      "claim": "The removal capacity declined by 18.6% after regeneration,",
+      "bullets": [
+        "which defines the practical limit of the material in its current form.",
+        "Nitrate is the most common contaminant of shallow aquifers in intensive farming areas.",
+        "Conventional treatments such as ion exchange produce a concentrated brine that must be",
+        "Biochar is cheap and widely available, but its native nitrate adsorption",
+        "Chemical modification with iron oxides adds positively charged sites"
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S3",
+      "type": "claim",
+      "section": "Results",
+      "claim": "and is expected to increase anion retention.",
+      "bullets": [
+        "Whether the same material keeps working in",
+        "real groundwater, with competing ions and natural organic matter, is not known.",
+        "Biochar was produced from rice straw at 600 °C and modified with FeCl3 at a Fe:C mass",
+        "Columns (2.5 cm inner diameter, 30 cm bed height) were packed with 120 g",
+        "of material and fed with groundwater from sites A, B and C at 1.5 mL/min."
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S4",
+      "type": "claim",
+      "section": "Results",
+      "claim": "effluent nitrate was measured by ion chromatography every 24 h.",
+      "bullets": [
+        "calculated as the difference between influent and effluent concentration divided by the",
+        "Regeneration was performed with 0.1 M NaCl at pH 11.",
+        "Fe-BC removed 87.3% of the influent nitrate over the first 30 days, against 41.2% for",
+        "Removal fell to 68.7% by day 48 at site B, where the",
+        "sulfate concentration was the highest (Table 1)."
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S5",
+      "type": "claim",
+      "section": "Results",
+      "claim": "10 mg/L for sites A and C, but reached 14.2 mg/L at site B.",
+      "bullets": [
+        "Nitrate removal efficiency of iron-modified biochar (Fe-BC) and unmodified",
+        "biochar over 48 days of column operation.",
+        "Effluent nitrate concentration (mg/L) against",
+        "bed volumes, with the 10 mg/L drinking-water limit shown as a dashed line.",
+        "Groundwater quality at the three field sites (mean of three sampling days)."
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S6",
+      "type": "claim",
+      "section": "Results",
+      "claim": "Sulfate 42 mg/L (site A), 96 mg/L (site B), 148 mg/L (site C).",
+      "bullets": [
+        "After regeneration with 0.1 M NaCl, the removal efficiency dropped from 87.3% to 71.0%,",
+        "Surface area fell from 312 m2/g to 247 m2/g after regeneration.",
+        "further cycles reduced removal to 63.4%, which suggests that reuse is limited to two",
+        "The higher removal of Fe-BC compared with the unmodified biochar is consistent with the",
+        "The lower efficiency at site B coincides with the sulfate"
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S7",
+      "type": "claim",
+      "section": "Results",
+      "claim": "concentration of 148 mg/L, which competes for the same adsorption sites.",
+      "bullets": [
+        "restores only part of the capacity because the surface area itself is lost, not because",
+        "the adsorbed nitrate stays on the surface.",
+        "A side-by-side comparison of the three sites",
+        "Our results apply to groundwater with sulfate below",
+        "Iron-modified biochar removed 87.3% of nitrate from real groundwater in a column"
+      ],
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "id": "S8",
+      "type": "claim",
+      "section": "Results",
+      "claim": "experiment and kept effluent nitrate below 10 mg/L at two of three sites.",
+      "bullets": [
+        "decreases with sulfate and with each regeneration cycle, so the material is best suited",
+        "to low-sulfate groundwater and should be evaluated over more than two cycles before"
+      ],
+      "evidence": [],
+      "notes": ""
+    }
+  ]
+}

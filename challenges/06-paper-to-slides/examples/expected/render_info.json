@@ -1,0 +1,44 @@
+{
+  "deck": "/tmp/ppt2/deck.pptx",
+  "deck_bytes": 29242,
+  "out_dir": "/tmp/ppt2/renders",
+  "png": [
+    "slide-1.png",
+    "slide-2.png",
+    "slide-3.png",
+    "slide-4.png",
+    "slide-5.png",
+    "slide-6.png",
+    "slide-7.png",
+    "slide-8.png"
+  ],
+  "warnings": [],
+  "ok": true,
+  "converter": "soffice",
+  "convert_rc": 0,
+  "pdf": {
+    "file": "/tmp/ppt2/renders/deck.pdf",
+    "bytes": 55338
+  },
+  "pages": 8,
+  "page_size_pt": [
+    959.981,
+    540.0
+  ],
+  "fonts": [
+    {
+      "name": "BAAAAA+Carlito-Bold",
+      "embedded": true
+    },
+    {
+      "name": "CAAAAA+ArialMT",
+      "embedded": true
+    },
+    {
+      "name": "DAAAAA+Carlito-Regular",
+      "embedded": true
+    }
+  ],
+  "fonts_not_embedded": [],
+  "next_human_check": "open the PNG previews and confirm: no overlap, font sizes legible, figure crop shows the right panels, notes are in the notes pane"
+}

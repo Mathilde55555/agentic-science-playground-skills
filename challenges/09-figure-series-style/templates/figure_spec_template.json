@@ -1,0 +1,58 @@
+{
+  "_comment": "一张图的规格：只写内容，不写颜色/字号/几何。节点按阅读顺序排列；orientation 声明流向。",
+  "figure_id": "fig1",
+  "title": "图1 · 标题（可省）",
+  "orientation": "left-to-right",
+  "panel_cols": null,
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "对象原文标签",
+      "asset": "tank",
+      "role": "water",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "n2",
+      "label": "第二个对象\n可换行",
+      "asset": "reactor",
+      "role": "stage",
+      "col": 1,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "条件或数值（可省）",
+      "dashed": false,
+      "arrow": true
+    }
+  ],
+  "annotations": [
+    {
+      "text": "补充说明（可省）",
+      "at": "n1",
+      "position": "below"
+    }
+  ],
+  "legend": [
+    {
+      "role": "water",
+      "label": "图例文字"
+    }
+  ],
+  "_panels_example": {
+    "panels": [
+      {
+        "letter": "a",
+        "title": "面板标题",
+        "nodes": [],
+        "edges": []
+      }
+    ],
+    "panel_cols": 2
+  }
+}

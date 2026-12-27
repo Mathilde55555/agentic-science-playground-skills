@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-001",
+  "title": "地表水水质汇总表 —— 清洗 demo（合成样例）",
+  "is_demo": true,
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "cleaned_table",
+    "field_issues",
+    "rules_applied",
+    "records_affected",
+    "duplicates",
+    "uncertainty"
+  ],
+  "files": [
+    "aggregate_table.csv",
+    "data_dictionary.csv",
+    "qc_rules.csv",
+    "workorder.md"
+  ]
+}

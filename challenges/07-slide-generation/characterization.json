@@ -1,0 +1,102 @@
+{
+  "name": "academic-slides-studio",
+  "version": "1.0",
+  "challenge": "ppt-6ad93034 学术 PPT 生成与编辑",
+  "capabilities": [
+    "论文 → 分页文本 + 章节/图/表/公式/数字索引（页码以 PDF 页为准）",
+    "按图注 bbox 从 PDF 裁图件 PNG，失败逐条记录",
+    "从论文数据表重绘图表（数值逐格抄表，标注 Redrawn from …，记录画进去的值）",
+    "大纲规则检查：页数、claim/要点长度、证据编号与页码、结果页必须有证据、备注不复读",
+    "数字溯源：verified / rounded / unverified，并核对 Fig./Table 引用是否存在",
+    "可编辑 pptx 生成：python-pptx 优先（模板母版/版式），无依赖 OOXML 写入器兜底",
+    "读已有 pptx 并按 title/body/notes/shape:N 定位改文本，保留原 run 字号字体",
+    "编辑锚定：old 找不到即报错且不改动该页",
+    "版本管理：versions/vN.pptx + versions.json（sha256、reason、逐 op before/after）",
+    "逐页 diff（before/after、字符数变化）与回滚（登记为新版本，历史不丢）",
+    "渲染检查：soffice 导出 PDF+PNG，页数核对、未嵌入字体报告",
+    "result.json：slides、evidence_map、versions、checks、renders、uncertainty、契约映射"
+  ],
+  "not_in_scope": [
+    "补做分析或改数据",
+    "从图像估读数值",
+    "重画论文插图（数据表有数才重绘，否则用原图裁剪）",
+    "整篇翻译与写作润色",
+    "判断 claim 的学理对错"
+  ],
+  "verification": {
+    "unit_tests": [
+      {
+        "file": "tests/test_paper_to_ppt.py",
+        "assertions": 48,
+        "status": "pass"
+      },
+      {
+        "file": "tests/test_edit_and_chart.py",
+        "assertions": 39,
+        "status": "pass"
+      }
+    ],
+    "demo": {
+      "kind": "synthetic, self-made (official cases were not provided)",
+      "paper_extract": {
+        "sections": 6,
+        "figures": 2,
+        "tables": 1,
+        "numbers": 55
+      },
+      "outline": {
+        "slides": 8,
+        "lint_errors": 0,
+        "lint_warnings": 0,
+        "numbers_verified": 27,
+        "numbers_unverified": 0,
+        "bad_refs": 0
+      },
+      "deck": {
+        "slides": 8,
+        "render_pages": 8,
+        "fonts_not_embedded": 0
+      },
+      "edit_round": {
+        "ops": 4,
+        "changed": 4,
+        "diff_slides": [
+          2,
+          4,
+          5
+        ],
+        "wrong_anchor": "error reported, slide unchanged",
+        "rollback": "v1 restored and recorded as a new version"
+      },
+      "rechart": {
+        "table_rows": 3,
+        "chart": "bar",
+        "redrawn": true,
+        "values_recorded": [
+          87.3,
+          68.7,
+          63.4
+        ]
+      },
+      "masters_unchanged_after_edit": true
+    },
+    "baseline": {
+      "file": "examples/baseline_naive.py",
+      "result": {
+        "slides": 8,
+        "with_evidence": 0,
+        "with_notes": 0,
+        "lint_errors": 41,
+        "lint_warnings": 3
+      }
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "datasets were not included in this environment"
+    },
+    "baseline_agent_comparison": {
+      "status": "not run",
+      "note": "the baseline is a local paragraph-to-slides script, not the platform whiteboard"
+    }
+  }
+}

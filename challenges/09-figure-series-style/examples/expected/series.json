@@ -1,0 +1,79 @@
+{
+  "style_name": "journal-clean",
+  "n_figures": 3,
+  "status": "ok",
+  "warnings": [],
+  "figures": [
+    {
+      "figure_id": "fig1",
+      "sha256": "70156333f1da6ff2",
+      "canvas": {
+        "w": 896.0,
+        "h": 267.5
+      },
+      "n_nodes": 4,
+      "n_edges": 3,
+      "assets": [
+        "membrane",
+        "reactor",
+        "storage",
+        "tank"
+      ],
+      "roles": [
+        "product",
+        "stage",
+        "water"
+      ],
+      "label_sizes": [
+        12.0
+      ]
+    },
+    {
+      "figure_id": "fig2",
+      "sha256": "dd9582c8a20fca7c",
+      "canvas": {
+        "w": 1326.0,
+        "h": 251.0
+      },
+      "n_nodes": 5,
+      "n_edges": 3,
+      "assets": [
+        "catalyst",
+        "drop",
+        "magnet",
+        "molecule"
+      ],
+      "roles": [
+        "material",
+        "neutral",
+        "product",
+        "stage"
+      ],
+      "label_sizes": [
+        12.0
+      ]
+    },
+    {
+      "figure_id": "fig3",
+      "sha256": "4b710f1ddd42d7ec",
+      "canvas": {
+        "w": 672.0,
+        "h": 251.0
+      },
+      "n_nodes": 3,
+      "n_edges": 2,
+      "assets": [
+        "chart",
+        "electrode",
+        "sensor"
+      ],
+      "roles": [
+        "data",
+        "energy"
+      ],
+      "label_sizes": [
+        12.0
+      ]
+    }
+  ]
+}

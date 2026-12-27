@@ -1,0 +1,12 @@
+{
+  "group": "site",
+  "outcomes": [
+    "pH",
+    "hardness_mg_L",
+    "nitrate_mg_L"
+  ],
+  "correlations": true,
+  "alpha": 0.05,
+  "correction": "holm",
+  "posthoc": true
+}

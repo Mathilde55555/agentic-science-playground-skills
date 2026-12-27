@@ -1,0 +1,116 @@
+{
+  "case_id": "demo-g04-001",
+  "language": "zh-en",
+  "source_image": "demo_figure.svg",
+  "font": {
+    "family": "DejaVu Sans",
+    "size_px": 16,
+    "min_px": 12
+  },
+  "n_labels": 4,
+  "labels": [
+    {
+      "id": "L1",
+      "old": "Temprature (degC)",
+      "new": "Temperature (°C)",
+      "zh": "温度（°C）",
+      "en": "Temperature (°C)",
+      "side": "bottom axis",
+      "bbox": [
+        180,
+        370,
+        480,
+        30
+      ],
+      "fit": {
+        "font_px": 16.0,
+        "lines": [
+          "Temperature (°C)"
+        ],
+        "n_lines": 1,
+        "fits": null,
+        "note": "no bbox given: keep the original font size as the start value"
+      }
+    },
+    {
+      "id": "L2",
+      "old": "Rate (umol/min)",
+      "new": "Rate (µmol/min)",
+      "zh": "速率（µmol/min）",
+      "en": "Rate (µmol/min)",
+      "side": "left axis",
+      "bbox": [
+        30,
+        120,
+        300,
+        26
+      ],
+      "fit": {
+        "font_px": 16.0,
+        "lines": [
+          "Rate (µmol/min)"
+        ],
+        "n_lines": 1,
+        "fits": null,
+        "note": "no bbox given: keep the original font size as the start value"
+      }
+    },
+    {
+      "id": "L3",
+      "old": "k = 0.42 +/- 0.03 /min",
+      "new": "k = 0.42 ± 0.03 min⁻¹",
+      "zh": "k = 0.42 ± 0.03 min⁻¹",
+      "en": "k = 0.42 ± 0.03 min⁻¹",
+      "side": "inside top-left",
+      "bbox": [
+        100,
+        100,
+        260,
+        24
+      ],
+      "fit": {
+        "font_px": 16.0,
+        "lines": [
+          "k = 0.42 ± 0.03 min⁻¹"
+        ],
+        "n_lines": 1,
+        "fits": null,
+        "note": "no bbox given: keep the original font size as the start value"
+      }
+    },
+    {
+      "id": "L4",
+      "old": "n=12, p<0.05",
+      "new": "n = 12, p < 0.05",
+      "zh": "n = 12，p < 0.05",
+      "en": "n = 12, p < 0.05",
+      "side": "inside top-right",
+      "bbox": [
+        400,
+        55,
+        180,
+        24
+      ],
+      "fit": {
+        "font_px": 16.0,
+        "lines": [
+          "n = 12, p < 0.05"
+        ],
+        "n_lines": 1,
+        "fits": null,
+        "note": "no bbox given: keep the original font size as the start value"
+      }
+    }
+  ],
+  "lint": {
+    "n_warnings": 0,
+    "warnings": []
+  },
+  "language_check": {
+    "language": "zh-en",
+    "ok": true,
+    "problems": []
+  },
+  "overflow": [],
+  "status": "ok"
+}

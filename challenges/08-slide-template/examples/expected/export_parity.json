@@ -1,0 +1,80 @@
+{
+  "deck": "/tmp/t8/deck.pptx",
+  "warnings": [],
+  "pdf": {
+    "file": "/tmp/t8/renders/deck.pdf",
+    "bytes": 116420
+  },
+  "pdf_pages": 8,
+  "n_slides": 8,
+  "pages": [
+    {
+      "page": 1,
+      "n_words": 24,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 2,
+      "n_words": 29,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 3,
+      "n_words": 31,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 4,
+      "n_words": 25,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 5,
+      "n_words": 20,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 6,
+      "n_words": 25,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 7,
+      "n_words": 29,
+      "recall": 1.0,
+      "missing_words": []
+    },
+    {
+      "page": 8,
+      "n_words": 24,
+      "recall": 1.0,
+      "missing_words": []
+    }
+  ],
+  "min_recall": 1.0,
+  "fonts": [
+    {
+      "name": "BAAAAA+Carlito-Regular",
+      "type": "TrueType",
+      "embedded": true
+    },
+    {
+      "name": "CAAAAA+ArialMT",
+      "type": "TrueType",
+      "embedded": true
+    }
+  ],
+  "fonts_not_embedded": [],
+  "images_per_page": {
+    "6": 2
+  },
+  "notes_check": "not checked: notes are not rendered into the slide PDF",
+  "status": "ok",
+  "ok": true
+}

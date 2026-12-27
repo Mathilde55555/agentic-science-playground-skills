@@ -1,0 +1,52 @@
+{
+  "deck": "/tmp/p6g/work/deck_v2.pptx",
+  "deck_bytes": 95082,
+  "out_dir": "/tmp/p6g/renders",
+  "png": [
+    "slide-1.png",
+    "slide-2.png",
+    "slide-3.png",
+    "slide-4.png",
+    "slide-5.png",
+    "slide-6.png",
+    "slide-7.png",
+    "slide-8.png"
+  ],
+  "warnings": [],
+  "ok": true,
+  "converter": "soffice",
+  "convert_rc": 0,
+  "pdf": {
+    "file": "/tmp/p6g/renders/deck_v2.pdf",
+    "bytes": 138607
+  },
+  "pages": 8,
+  "page_size_pt": [
+    959.981,
+    540.0
+  ],
+  "fonts": [
+    {
+      "name": "BAAAAA+Carlito-Bold",
+      "embedded": true
+    },
+    {
+      "name": "CAAAAA+Carlito-Regular",
+      "embedded": true
+    },
+    {
+      "name": "DAAAAA+NotoSansCJKsc-Bold",
+      "embedded": true
+    },
+    {
+      "name": "EAAAAA+ArialMT",
+      "embedded": true
+    },
+    {
+      "name": "FAAAAA+Carlito-Italic",
+      "embedded": true
+    }
+  ],
+  "fonts_not_embedded": [],
+  "next_human_check": "open the PNG previews and confirm: no overlap, font sizes legible, figure crop shows the right panels, notes are in the notes pane"
+}

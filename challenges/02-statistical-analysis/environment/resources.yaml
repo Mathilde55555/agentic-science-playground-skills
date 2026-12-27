@@ -1,0 +1,59 @@
+name: research-stats
+version: "2.0"
+runtime:
+  python: ">=3.9"
+  packages:
+    - name: numpy
+      version: ">=1.24"
+      required: true
+    - name: pandas
+      version: ">=1.5"
+      required: true
+    - name: scipy
+      version: ">=1.9"
+      required: true
+    - name: matplotlib
+      version: ">=3.7"
+      required: false
+      note: figures only; when missing the run records figure_errors and skips figures/
+    - name: Pillow
+      version: ">=9"
+      required: false
+      note: PNG export and dpi checks
+  stdlib:
+    - sqlite3
+    - json
+    - csv
+    - math
+    - re
+    - hashlib
+network: none
+randomness:
+  seed: 20240101
+  bootstrap_resamples: 2000
+entrypoint: scripts/run_analysis.py
+verify: scripts/verify_contract.py
+tests: tests/test_stats_core.py, tests/test_analysis_extra.py, tests/test_v2_blocks.py
+inputs:
+  - /input/case.json
+  - /input/task.md
+  - /input/*.csv | *.tsv | *.sqlite | *.db
+  - /input/plan.json (optional)
+  - /input/data_dictionary.csv|json, fields.*, codebook.* (optional; inline via case.json too)
+outputs:
+  - /app/output/result.json
+  - /app/output/plan.json
+  - /app/output/run.log
+  - /app/output/selfcheck.json
+  - /app/output/tables/cleaned_table.csv
+  - /app/output/tables/descriptive.csv
+  - /app/output/tables/tests.csv
+  - /app/output/tables/correlations.csv
+  - /app/output/figures/*.png
+  - /app/output/figures/*.pdf
+  - /app/output/figures/captions.md
+limits:
+  files: 50
+  file_size_kb: 500
+  total_size_mb: 2
+  encoding: utf-8

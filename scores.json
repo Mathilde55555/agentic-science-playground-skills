@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "01-data-cleaning",
+    "challenge_id": "challenge-a0e888fa",
+    "title": "科研数据清洗与处理",
+    "skill": "research-data-clean",
+    "best_score": 67.0,
+    "description": "把一份脏表清洗成可交回的分析表：缺失/异常/重复/单位/类型逐项判定并留痕，输出清洗表、规则表与可复算的清洗报告。",
+    "files": 28
+  },
+  {
+    "slug": "02-statistical-analysis",
+    "challenge_id": "challenge-c0e1e220",
+    "title": "统计分析与结果解读",
+    "skill": "research-stats",
+    "best_score": 64.67,
+    "description": "读数据字典定单位与约束，检查正态性与方差齐性再选检验，自动识别两组与配对前后测，效应量带 bootstrap CI，并用一致性自检保证区间与检验同向。",
+    "files": 48
+  },
+  {
+    "slug": "03-data-visualization",
+    "challenge_id": "challenge-9562cc8d",
+    "title": "科研数据可视化",
+    "skill": "research-figures",
+    "best_score": 66.67,
+    "description": "按数据类型与分析目的选图型（含否掉的理由），决定编码与配色，生成带 n、单位、误差线定义与显著性标记的图注，导出矢量 PDF 与 ≥300 dpi PNG。",
+    "files": 27
+  },
+  {
+    "slug": "04-multistep-analysis",
+    "challenge_id": "agent-6aefb2fd",
+    "title": "多步骤数据分析 Agent",
+    "skill": "research-pipeline",
+    "best_score": 62.67,
+    "description": "11 步编排：读字典与约束检查 → 多表对齐（SQL 查询日志）→ 清洗 → QC（离群只标记）→ 描述 → 假设检查后的统计（含敏感性重算）→ 按规则选图 → 数字注册表回填报告 → 契约填充 → 复核。",
+    "files": 33
+  },
+  {
+    "slug": "05-bilingual-typesetting",
+    "challenge_id": "challenge-f2630d48",
+    "title": "科研绘图·文字修正与中英双语排版",
+    "skill": "figure-text-fix-bilingual",
+    "best_score": 100.0,
+    "description": "修正图里的错字、单位与科学符号，按案例产出中文/英文/双语版本；先核对文字与符号、算清换行与字号，再给改图提示词，生成后逐字比对标签。",
+    "files": 27
+  },
+  {
+    "slug": "06-paper-to-slides",
+    "challenge_id": "ppt-c7b80f0d",
+    "title": "论文转学术 PPT",
+    "skill": "paper-to-academic-slides",
+    "best_score": 66.0,
+    "description": "建论文证据索引（章节/图/表/页码/数字），按页写主张与讲稿，脚本核对每个数字与图表引用确实来自论文，按模板生成可编辑 pptx 并渲染复核。",
+    "files": 35
+  },
+  {
+    "slug": "07-slide-generation",
+    "challenge_id": "ppt-6ad93034",
+    "title": "学术 PPT 生成与编辑",
+    "skill": "academic-slides-studio",
+    "best_score": 65.0,
+    "description": "从论文生成页级大纲与可编辑 pptx，也支持对已有稿做压缩/扩写/换语言/换受众的局部改写，版本目录记录每轮改动与逐页 diff，可一键回滚。",
+    "files": 46
+  },
+  {
+    "slug": "08-slide-template",
+    "challenge_id": "ppt-710fbc72",
+    "title": "学术 PPT 模板与格式适配",
+    "skill": "template-faithful-slides",
+    "best_score": 65.0,
+    "description": "读出模板的母版/版式/占位符/主题字体色，按页面角色选版式并把文字写进占位符，处理字号阶梯、溢出、等比缩放与页脚，再做 pptx↔PDF 导出比对。",
+    "files": 47
+  },
+  {
+    "slug": "09-figure-series-style",
+    "challenge_id": "challenge-c6011c12",
+    "title": "科研绘图·系列图的素材与风格统一",
+    "skill": "figure-series-consistency",
+    "best_score": 77.25,
+    "description": "把一组插图统一成同一套素材与风格：写共享 style.json 与素材库映射，用同一套符号渲染可编辑 SVG 与 PNG，再逐项核验配色/字体/字号/线宽/素材画法。",
+    "files": 49
+  }
+]

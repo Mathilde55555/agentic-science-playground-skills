@@ -1,0 +1,4 @@
+column,label,unit,type,range,values,missing_codes,required,description
+sample_id,样品编号,,text,,,NA,是,唯一编号
+site_code,样点代码,,category,,N;S;W,NA,是,分组因子（查表键）
+pH,酸碱度,SU,numeric,0-14,,NA;-999,否,现场测定值

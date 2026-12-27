@@ -1,0 +1,301 @@
+{
+  "case_id": "demo-fe-bc-series",
+  "status": "success",
+  "figures": [
+    {
+      "figure_id": "fig1",
+      "svg": "/tmp/g3/out/fig1.svg",
+      "png": "/tmp/g3/out/fig1.png",
+      "canvas": {
+        "w": 896.0,
+        "h": 267.5
+      },
+      "n_nodes": 4,
+      "n_edges": 3,
+      "assets": [
+        "membrane",
+        "reactor",
+        "storage",
+        "tank"
+      ],
+      "roles": [
+        "product",
+        "stage",
+        "water"
+      ],
+      "label_sizes": [
+        12.0
+      ],
+      "sha256": "70156333f1da6ff2",
+      "png_engine": "cairosvg",
+      "spec": "examples/demo_case/figures/fig1.json"
+    },
+    {
+      "figure_id": "fig2",
+      "svg": "/tmp/g3/out/fig2.svg",
+      "png": "/tmp/g3/out/fig2.png",
+      "canvas": {
+        "w": 1326.0,
+        "h": 251.0
+      },
+      "n_nodes": 5,
+      "n_edges": 3,
+      "assets": [
+        "catalyst",
+        "drop",
+        "magnet",
+        "molecule"
+      ],
+      "roles": [
+        "material",
+        "neutral",
+        "product",
+        "stage"
+      ],
+      "label_sizes": [
+        12.0
+      ],
+      "sha256": "dd9582c8a20fca7c",
+      "png_engine": "cairosvg",
+      "spec": "examples/demo_case/figures/fig2.json"
+    },
+    {
+      "figure_id": "fig3",
+      "svg": "/tmp/g3/out/fig3.svg",
+      "png": "/tmp/g3/out/fig3.png",
+      "canvas": {
+        "w": 672.0,
+        "h": 251.0
+      },
+      "n_nodes": 3,
+      "n_edges": 2,
+      "assets": [
+        "chart",
+        "electrode",
+        "sensor"
+      ],
+      "roles": [
+        "data",
+        "energy"
+      ],
+      "label_sizes": [
+        12.0
+      ],
+      "sha256": "4b710f1ddd42d7ec",
+      "png_engine": "cairosvg",
+      "spec": "examples/demo_case/figures/fig3.json"
+    }
+  ],
+  "style_config": {
+    "path": "/tmp/g3/style.json",
+    "name": "journal-clean",
+    "version": "1.0",
+    "palette_roles": [
+      "data",
+      "energy",
+      "material",
+      "neutral",
+      "product",
+      "stage",
+      "warning",
+      "water"
+    ],
+    "typography": {
+      "title": 20,
+      "panel": 15,
+      "label": 12,
+      "annotation": 10.5,
+      "legend": 11,
+      "micro": 9
+    },
+    "font_family": [
+      "Noto Sans CJK SC",
+      "Source Sans Pro",
+      "DejaVu Sans",
+      "Arial",
+      "sans-serif"
+    ]
+  },
+  "asset_mapping": {
+    "path": "/tmp/g3/asset_map.json",
+    "n_assets": 11,
+    "assets": {
+      "tank": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "reactor": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "membrane": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "storage": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "catalyst": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "molecule": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "drop": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "magnet": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "sensor": {
+        "source": "built-in",
+        "figures": [
+          "fig3"
+        ]
+      },
+      "electrode": {
+        "source": "provided:electrode.svg",
+        "figures": [
+          "fig3"
+        ]
+      },
+      "chart": {
+        "source": "built-in",
+        "figures": [
+          "fig3"
+        ]
+      }
+    },
+    "reuse_rule": "a figure added later refers to these asset ids and role names; it must not introduce a new colour, font or icon size"
+  },
+  "series": {
+    "manifest": "/tmp/g3/series.json",
+    "n_figures": 3,
+    "style_name": "journal-clean"
+  },
+  "checks": {
+    "style_check": {
+      "ok": true,
+      "n_checks": 18,
+      "n_failed": 0,
+      "failed": []
+    },
+    "series": {
+      "n_figures": 3,
+      "warnings": []
+    }
+  },
+  "uncertainty": [
+    {
+      "item": "raster_assets",
+      "reason": "artworks supplied as bitmaps cannot be recoloured to the palette; they are placed in the same frame and recorded as kind=raster in the asset map"
+    },
+    {
+      "item": "scientific_content",
+      "reason": "the pipeline draws what the spec says and checks that every label and count survives; it does not verify the science"
+    }
+  ],
+  "asset_map": {
+    "path": "/tmp/g3/asset_map.json",
+    "n_assets": 11,
+    "assets": {
+      "tank": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "reactor": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "membrane": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "storage": {
+        "source": "built-in",
+        "figures": [
+          "fig1"
+        ]
+      },
+      "catalyst": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "molecule": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "drop": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "magnet": {
+        "source": "built-in",
+        "figures": [
+          "fig2"
+        ]
+      },
+      "sensor": {
+        "source": "built-in",
+        "figures": [
+          "fig3"
+        ]
+      },
+      "electrode": {
+        "source": "provided:electrode.svg",
+        "figures": [
+          "fig3"
+        ]
+      },
+      "chart": {
+        "source": "built-in",
+        "figures": [
+          "fig3"
+        ]
+      }
+    },
+    "reuse_rule": "a figure added later refers to these asset ids and role names; it must not introduce a new colour, font or icon size"
+  },
+  "contract_missing": [],
+  "output_contract": [
+    "case_id",
+    "figures",
+    "style_config",
+    "asset_map",
+    "checks",
+    "uncertainty"
+  ]
+}

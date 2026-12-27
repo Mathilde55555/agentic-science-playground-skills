@@ -1,0 +1,6 @@
+research-figures 1.0
+python 3.12.4 | matplotlib 3.10.9
+font DejaVu Sans cjk=True
+table sites_demo.csv rows=37 -> 36
+figures [('fig1', 'line'), ('fig2', 'panel'), ('fig3', 'scatter'), ('fig4', 'heatmap'), ('fig5', 'hist')]
+selfcheck PASS

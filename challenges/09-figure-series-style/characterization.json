@@ -1,0 +1,75 @@
+{
+  "name": "figure-series-consistency",
+  "version": "1.0",
+  "challenge": "challenge-c6011c12 科研绘图 G01 系列图的素材与风格统一",
+  "capabilities": [
+    "共享 style.json：命名配色角色、字体栈、字号阶梯、节点几何、线宽档位、最小字号与缩字步长",
+    "素材库：17 个内置线条符号（currentColor）+ --pick 文字→符号 + --register 案例素材入库（SVG 归一，位图记 raster）",
+    "图规格 → SVG：栅格/多面板布局、节点框+图标+标签自动换行与阶梯内缩字、边（直/折、虚线、箭头、标签）、注释、图例折行",
+    "批量渲染 + series.json（画布、节点/边数、实际字号、素材、sha256、PNG 引擎）；--only 支持新增/替换单张图并入系列",
+    "SVG→PNG 转换链（cairosvg → rsvg-convert → inkscape → ImageMagick），记录引擎与近似标记",
+    "style_check：18 项检查，读数来自 SVG 文件（配色/字体/字号/线宽/几何/素材画法哈希/角色/标题基线/标签/节点数与id/边数/流向/PNG/asset_map）",
+    "asset_map：素材→图→节点 的可复用映射（来源、所在图与节点、复用规则）",
+    "result.json：case_id、status、figures(svg+png)、style_config、asset_mapping、checks、uncertainty、output_contract 映射"
+  ],
+  "not_in_scope": [
+    "编造或改动科学内容与标签含义",
+    "把示意图改成写实插画",
+    "判断是否顶刊风格/去AI味"
+  ],
+  "verification": {
+    "unit_tests": [
+      {
+        "file": "tests/test_figkit.py",
+        "assertions": 74,
+        "status": "pass"
+      }
+    ],
+    "demo": {
+      "kind": "synthetic, self-made (official case-0101..0104 inputs were not downloadable)",
+      "figures": 3,
+      "figure_kinds": [
+        "流程（4 节点 3 边 图例）",
+        "两面板机理（a 3 节点 / b 2 节点）",
+        "监测（3 节点 + 注释 + 案例给定素材）"
+      ],
+      "canvases": [
+        [
+          896.0,
+          267.5
+        ],
+        [
+          1326.0,
+          251.0
+        ],
+        [
+          672.0,
+          251.0
+        ]
+      ],
+      "assets_in_map": 11,
+      "style_checks": {
+        "total": 18,
+        "failed": 0
+      },
+      "result_status": "success",
+      "png_engine": "cairosvg"
+    },
+    "defect_injection": [
+      "off-palette colour",
+      "deleted label",
+      "node box resized",
+      "off-ladder font size",
+      "missing PNG preview",
+      "reversed flow"
+    ],
+    "official_cases": {
+      "status": "not run",
+      "reason": "task download returned datasets: [] and `playground data list` fails with no SDK Vouch session"
+    },
+    "baseline_comparison": {
+      "status": "not run",
+      "note": "no platform whiteboard was reachable"
+    }
+  }
+}

@@ -1,0 +1,1104 @@
+{
+  "case_id": "demo-fig-001",
+  "status": "partial",
+  "reason": "cleaning_applied",
+  "summary": "sites_demo.csv: 37 rows -> 36; 5 figure(s) (line, panel, scatter, heatmap, hist); vector PDF + 300 dpi PNG; captions with n and error-bar definition; selfcheck PASS.",
+  "input": {
+    "primary_table": "sites_demo.csv",
+    "n_rows": 37,
+    "columns": [
+      "sample_id",
+      "site",
+      "sampling_date",
+      "pH",
+      "hardness_mg_L",
+      "nitrate_mg_L"
+    ],
+    "files": [
+      "examples/demo_case/case.json",
+      "examples/demo_case/sites_demo.csv",
+      "examples/demo_case/task.md"
+    ]
+  },
+  "cleaning": {
+    "n_rows_in": 37,
+    "per_column": {
+      "sample_id": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 36
+      },
+      "site": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 3
+      },
+      "sampling_date": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 4
+      },
+      "pH": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0
+      },
+      "hardness_mg_L": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0
+      },
+      "nitrate_mg_L": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0
+      }
+    },
+    "n_duplicate_rows": 1,
+    "n_rows_after_dedup": 36
+  },
+  "plan": {
+    "figures": [
+      {
+        "id": "fig1",
+        "kind": "line",
+        "x": "sampling_date",
+        "y": "pH",
+        "group": "site"
+      },
+      {
+        "id": "fig2",
+        "kind": "box",
+        "x": "site",
+        "panels": [
+          {
+            "kind": "box",
+            "x": "site",
+            "y": "pH"
+          },
+          {
+            "kind": "box",
+            "x": "site",
+            "y": "hardness_mg_L"
+          },
+          {
+            "kind": "box",
+            "x": "site",
+            "y": "nitrate_mg_L"
+          }
+        ]
+      },
+      {
+        "id": "fig3",
+        "kind": "scatter",
+        "x": "pH",
+        "y": "hardness_mg_L",
+        "group": "site"
+      },
+      {
+        "id": "fig4",
+        "kind": "heatmap",
+        "cols": [
+          "pH",
+          "hardness_mg_L",
+          "nitrate_mg_L"
+        ]
+      },
+      {
+        "id": "fig5",
+        "kind": "hist",
+        "x": "pH",
+        "group": "site"
+      }
+    ],
+    "style": {
+      "width_mm": 89.0,
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    }
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "line",
+      "panels": null,
+      "spec": {
+        "kind": "line",
+        "x": "sampling_date",
+        "y": "pH",
+        "group": "site",
+        "n": {
+          "all": 35
+        },
+        "x_label": "sampling_date",
+        "y_label": "pH",
+        "title": "pH over sampling_date",
+        "error_bar": null,
+        "stats_sentence": null,
+        "data_summary": {
+          "n": 35
+        },
+        "panel": "A"
+      },
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig1.pdf",
+          "bytes": 13248,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig1.png",
+          "bytes": 75885,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**pH over sampling_date** x 轴为 sampling_date，y 轴为 pH；all: n=35。",
+      "caption_check": {
+        "ok": true,
+        "problems": [],
+        "length": 63,
+        "requires_error_bar": false
+      },
+      "palette": [
+        "#0072B2"
+      ],
+      "palette_check": {
+        "colorblind_safe": "Okabe-Ito",
+        "grayscale": {
+          "min_gap": null,
+          "needs_secondary_channel": false,
+          "pairs": []
+        },
+        "secondary_channel": "marker / hatch / linestyle per series"
+      },
+      "canvas": {
+        "width_mm": 89.0,
+        "height_mm": 65.0,
+        "actual_width_mm": 83.9,
+        "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+        "dpi": 300,
+        "formats": [
+          "pdf",
+          "png"
+        ]
+      },
+      "axis_labels": {
+        "x": "sampling_date",
+        "y": "pH"
+      },
+      "n": {
+        "all": 35
+      }
+    },
+    {
+      "id": "fig2",
+      "kind": "panel",
+      "panels": [
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "pH",
+          "n": {
+            "North": 12,
+            "South": 12,
+            "West": 11
+          },
+          "x_label": "site",
+          "y_label": "pH",
+          "title": "pH by site",
+          "error_bar": "均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR",
+          "stats_sentence": "3 组比较（单因素 ANOVA，F(2,32)=38.6524，p=2.91e-09；η²=0.7072）。",
+          "data_summary": {
+            "North": {
+              "n": 12,
+              "median": 7.23,
+              "q1": 7.0025,
+              "q3": 7.3525,
+              "mean": 7.166667
+            },
+            "South": {
+              "n": 12,
+              "median": 7.83,
+              "q1": 7.6,
+              "q3": 8.0425,
+              "mean": 7.9025
+            },
+            "West": {
+              "n": 11,
+              "median": 6.68,
+              "q1": 6.5,
+              "q3": 6.925,
+              "mean": 6.706364
+            }
+          },
+          "posthoc": [
+            {
+              "a": "North",
+              "b": "South",
+              "test": "welch_t",
+              "p": 6.61287e-05,
+              "t": -5.1899,
+              "df": 17.6,
+              "mean_diff": -0.735833,
+              "ci_low": -3.228027,
+              "ci_high": -1.629815,
+              "cohen_d": -2.1188,
+              "hedges_g": -2.0457,
+              "p_holm": 0.000132,
+              "significant_after_correction": true
+            },
+            {
+              "a": "North",
+              "b": "West",
+              "test": "welch_t",
+              "p": 0.000567763,
+              "t": 4.1005,
+              "df": 19.77,
+              "mean_diff": 0.460303,
+              "ci_low": 0.97803,
+              "ci_high": 2.959545,
+              "cohen_d": 1.7242,
+              "hedges_g": 1.6619,
+              "p_holm": 0.000568,
+              "significant_after_correction": true
+            },
+            {
+              "a": "South",
+              "b": "West",
+              "test": "welch_t",
+              "p": 1.57619e-07,
+              "t": 7.9482,
+              "df": 19.43,
+              "mean_diff": 1.196136,
+              "ci_low": 2.580708,
+              "ci_high": 4.917521,
+              "cohen_d": 3.2625,
+              "hedges_g": 3.1445,
+              "p_holm": 0.0,
+              "significant_after_correction": true
+            }
+          ],
+          "significance_marker": "* p<0.05, ** p<0.01, *** p<0.001 (Holm 校正后)",
+          "panel": "A"
+        },
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "hardness_mg_L",
+          "n": {
+            "North": 12,
+            "South": 11,
+            "West": 12
+          },
+          "x_label": "site",
+          "y_label": "hardness_mg_L (mg/L)",
+          "title": "hardness_mg_L by site",
+          "error_bar": "均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR",
+          "stats_sentence": "3 组比较（Kruskal–Wallis，H=19.6657，df=2，p=5.37e-05；ε²=0.5521）。",
+          "data_summary": {
+            "North": {
+              "n": 12,
+              "median": 120.1,
+              "q1": 109.275,
+              "q3": 128.9,
+              "mean": 120.758333
+            },
+            "South": {
+              "n": 11,
+              "median": 103.3,
+              "q1": 93.8,
+              "q3": 108.0,
+              "mean": 227.018182
+            },
+            "West": {
+              "n": 12,
+              "median": 171.05,
+              "q1": 159.2,
+              "q3": 176.625,
+              "mean": 168.091667
+            }
+          },
+          "posthoc": [
+            {
+              "a": "North",
+              "b": "South",
+              "test": "mann_whitney_u",
+              "p": 0.0604982,
+              "U": 97.0,
+              "rank_biserial": 0.4697,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.060498,
+              "significant_after_correction": false
+            },
+            {
+              "a": "North",
+              "b": "West",
+              "test": "mann_whitney_u",
+              "p": 6.00576e-05,
+              "U": 2.0,
+              "rank_biserial": -0.9722,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.00018,
+              "significant_after_correction": true
+            },
+            {
+              "a": "South",
+              "b": "West",
+              "test": "mann_whitney_u",
+              "p": 0.000992312,
+              "U": 12.0,
+              "rank_biserial": -0.8182,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.001985,
+              "significant_after_correction": true
+            }
+          ],
+          "significance_marker": "* p<0.05, ** p<0.01, *** p<0.001 (Holm 校正后)",
+          "panel": "B"
+        },
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "nitrate_mg_L",
+          "n": {
+            "North": 11,
+            "South": 12,
+            "West": 12
+          },
+          "x_label": "site",
+          "y_label": "nitrate_mg_L (mg/L)",
+          "title": "nitrate_mg_L by site",
+          "error_bar": "均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR",
+          "stats_sentence": "3 组比较（单因素 ANOVA，F(2,32)=119.6003，p=1.41e-15；η²=0.882）。",
+          "data_summary": {
+            "North": {
+              "n": 11,
+              "median": 3.62,
+              "q1": 3.145,
+              "q3": 3.975,
+              "mean": 3.502727
+            },
+            "South": {
+              "n": 12,
+              "median": 5.495,
+              "q1": 5.415,
+              "q3": 5.685,
+              "mean": 5.5275
+            },
+            "West": {
+              "n": 12,
+              "median": 2.565,
+              "q1": 2.08,
+              "q3": 2.7075,
+              "mean": 2.37
+            }
+          },
+          "posthoc": [
+            {
+              "a": "North",
+              "b": "South",
+              "test": "welch_t",
+              "p": 2.28271e-07,
+              "t": -10.1783,
+              "df": 12.36,
+              "mean_diff": -2.024773,
+              "ci_low": -6.764856,
+              "ci_high": -3.622537,
+              "cohen_d": -4.4007,
+              "hedges_g": -4.2416,
+              "p_holm": 0.0,
+              "significant_after_correction": true
+            },
+            {
+              "a": "North",
+              "b": "West",
+              "test": "welch_t",
+              "p": 0.000215432,
+              "t": 4.4834,
+              "df": 20.5,
+              "mean_diff": 1.132727,
+              "ci_low": 1.155096,
+              "ci_high": 3.283322,
+              "cohen_d": 1.877,
+              "hedges_g": 1.8092,
+              "p_holm": 0.000215,
+              "significant_after_correction": true
+            },
+            {
+              "a": "South",
+              "b": "West",
+              "test": "welch_t",
+              "p": 5.44625e-11,
+              "t": 17.4674,
+              "df": 14.18,
+              "mean_diff": 3.1575,
+              "ci_low": 5.742213,
+              "ci_high": 11.611051,
+              "cohen_d": 7.1311,
+              "hedges_g": 6.8852,
+              "p_holm": 0.0,
+              "significant_after_correction": true
+            }
+          ],
+          "significance_marker": "* p<0.05, ** p<0.01, *** p<0.001 (Holm 校正后)",
+          "panel": "C"
+        }
+      ],
+      "spec": {
+        "kind": "box",
+        "x": "site",
+        "y": "pH",
+        "n": {
+          "North": 12,
+          "South": 12,
+          "West": 11
+        },
+        "x_label": "site",
+        "y_label": "pH",
+        "title": "pH by site",
+        "error_bar": "均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR",
+        "stats_sentence": "3 组比较（单因素 ANOVA，F(2,32)=38.6524，p=2.91e-09；η²=0.7072）。",
+        "data_summary": {
+          "North": {
+            "n": 12,
+            "median": 7.23,
+            "q1": 7.0025,
+            "q3": 7.3525,
+            "mean": 7.166667
+          },
+          "South": {
+            "n": 12,
+            "median": 7.83,
+            "q1": 7.6,
+            "q3": 8.0425,
+            "mean": 7.9025
+          },
+          "West": {
+            "n": 11,
+            "median": 6.68,
+            "q1": 6.5,
+            "q3": 6.925,
+            "mean": 6.706364
+          }
+        },
+        "posthoc": [
+          {
+            "a": "North",
+            "b": "South",
+            "test": "welch_t",
+            "p": 6.61287e-05,
+            "t": -5.1899,
+            "df": 17.6,
+            "mean_diff": -0.735833,
+            "ci_low": -3.228027,
+            "ci_high": -1.629815,
+            "cohen_d": -2.1188,
+            "hedges_g": -2.0457,
+            "p_holm": 0.000132,
+            "significant_after_correction": true
+          },
+          {
+            "a": "North",
+            "b": "West",
+            "test": "welch_t",
+            "p": 0.000567763,
+            "t": 4.1005,
+            "df": 19.77,
+            "mean_diff": 0.460303,
+            "ci_low": 0.97803,
+            "ci_high": 2.959545,
+            "cohen_d": 1.7242,
+            "hedges_g": 1.6619,
+            "p_holm": 0.000568,
+            "significant_after_correction": true
+          },
+          {
+            "a": "South",
+            "b": "West",
+            "test": "welch_t",
+            "p": 1.57619e-07,
+            "t": 7.9482,
+            "df": 19.43,
+            "mean_diff": 1.196136,
+            "ci_low": 2.580708,
+            "ci_high": 4.917521,
+            "cohen_d": 3.2625,
+            "hedges_g": 3.1445,
+            "p_holm": 0.0,
+            "significant_after_correction": true
+          }
+        ],
+        "significance_marker": "* p<0.05, ** p<0.01, *** p<0.001 (Holm 校正后)",
+        "panel": "A"
+      },
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig2.pdf",
+          "bytes": 19323,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig2.png",
+          "bytes": 89235,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**pH 等 3 个结果按 site 的比较** x 轴为 site，y 轴为 pH；North: n=12，South: n=12，West: n=11。 (A) pH by site：pH 按 site 分组，n=12/12/11；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（单因素 ANOVA，F(2,32)=38.6524，p=2.91e-09；η²=0.7072）。 (B) hardness_mg_L by site：hardness_mg_L (mg/L) 按 site 分组，n=12/11/12；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（Kruskal–Wallis，H=19.6657，df=2，p=5.37e-05；ε²=0.5521）。 (C) nitrate_mg_L by site：nitrate_mg_L (mg/L) 按 site 分组，n=11/12/12；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（单因素 ANOVA，F(2,32)=119.6003，p=1.41e-15；η²=0.882）。",
+      "caption_check": {
+        "ok": true,
+        "problems": [],
+        "length": 570,
+        "requires_error_bar": true
+      },
+      "palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "palette_check": {
+        "colorblind_safe": "Okabe-Ito",
+        "grayscale": {
+          "min_gap": 0.0354,
+          "worst_pair": [
+            "#D55E00",
+            "#009E73"
+          ],
+          "needs_secondary_channel": true,
+          "pairs": [
+            {
+              "a": "#0072B2",
+              "b": "#D55E00",
+              "gap": 0.069
+            },
+            {
+              "a": "#0072B2",
+              "b": "#009E73",
+              "gap": 0.1044
+            },
+            {
+              "a": "#D55E00",
+              "b": "#009E73",
+              "gap": 0.0354
+            }
+          ]
+        },
+        "secondary_channel": "marker / hatch / linestyle per series"
+      },
+      "canvas": {
+        "width_mm": 180.0,
+        "height_mm": 62.0,
+        "actual_width_mm": 172.6,
+        "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+        "dpi": 300,
+        "formats": [
+          "pdf",
+          "png"
+        ]
+      },
+      "axis_labels": {
+        "x": "site",
+        "y": "pH"
+      },
+      "n": {
+        "North": 12,
+        "South": 12,
+        "West": 11
+      }
+    },
+    {
+      "id": "fig3",
+      "kind": "scatter",
+      "panels": null,
+      "spec": {
+        "kind": "scatter",
+        "x": "pH",
+        "y": "hardness_mg_L",
+        "group": "site",
+        "n": {
+          "all": 34
+        },
+        "x_label": "pH",
+        "y_label": "hardness_mg_L (mg/L)",
+        "title": "hardness_mg_L vs pH",
+        "error_bar": null,
+        "stats_sentence": "Pearson r=0.1168（p=0.511，n=34），Spearman ρ=-0.6124。",
+        "data_summary": {
+          "n": 34,
+          "x_min": 6.3,
+          "x_max": 8.89,
+          "y_min": 79.8,
+          "y_max": 1480.0
+        },
+        "panel": "A"
+      },
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig3.pdf",
+          "bytes": 14388,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig3.png",
+          "bytes": 65562,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**hardness_mg_L vs pH** x 轴为 pH，y 轴为 hardness_mg_L (mg/L)；all: n=34。 Pearson r=0.1168（p=0.511，n=34），Spearman ρ=-0.6124。",
+      "caption_check": {
+        "ok": true,
+        "problems": [],
+        "length": 119,
+        "requires_error_bar": false
+      },
+      "palette": [
+        "#0072B2"
+      ],
+      "palette_check": {
+        "colorblind_safe": "Okabe-Ito",
+        "grayscale": {
+          "min_gap": null,
+          "needs_secondary_channel": false,
+          "pairs": []
+        },
+        "secondary_channel": "marker / hatch / linestyle per series"
+      },
+      "canvas": {
+        "width_mm": 89.0,
+        "height_mm": 65.0,
+        "actual_width_mm": 84.0,
+        "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+        "dpi": 300,
+        "formats": [
+          "pdf",
+          "png"
+        ]
+      },
+      "axis_labels": {
+        "x": "pH",
+        "y": "hardness_mg_L (mg/L)"
+      },
+      "n": {
+        "all": 34
+      }
+    },
+    {
+      "id": "fig4",
+      "kind": "heatmap",
+      "panels": null,
+      "spec": {
+        "kind": "heatmap",
+        "cols": [
+          "pH",
+          "hardness_mg_L",
+          "nitrate_mg_L"
+        ],
+        "n": {
+          "columns": 3,
+          "rows": 33
+        },
+        "x_label": "variable",
+        "y_label": "variable",
+        "title": "Correlation matrix",
+        "error_bar": null,
+        "stats_sentence": null,
+        "data_summary": {
+          "n_pairs": 3,
+          "r_min": 0.11681797050755119,
+          "r_max": 1.0
+        },
+        "color_scale": {
+          "vmin": -1,
+          "vmax": 1,
+          "cmap": "RdBu_r",
+          "note": "fixed [-1,1] so colours are comparable across figures"
+        },
+        "panel": "A"
+      },
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig4.pdf",
+          "bytes": 11906,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig4.png",
+          "bytes": 63720,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**Correlation matrix** x 轴为 variable，y 轴为 variable；columns: n=3，rows: n=33。 颜色之外还使用符号/填充纹理区分类别，灰度打印与色觉障碍下仍可辨。",
+      "caption_check": {
+        "ok": true,
+        "problems": [],
+        "length": 109,
+        "requires_error_bar": false
+      },
+      "palette": [
+        "#0072B2",
+        "#D55E00"
+      ],
+      "palette_check": {
+        "colorblind_safe": "Okabe-Ito",
+        "grayscale": {
+          "min_gap": 0.069,
+          "worst_pair": [
+            "#0072B2",
+            "#D55E00"
+          ],
+          "needs_secondary_channel": false,
+          "pairs": [
+            {
+              "a": "#0072B2",
+              "b": "#D55E00",
+              "gap": 0.069
+            }
+          ]
+        },
+        "secondary_channel": "marker / hatch / linestyle per series"
+      },
+      "canvas": {
+        "width_mm": 89.0,
+        "height_mm": 65.0,
+        "actual_width_mm": 75.2,
+        "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+        "dpi": 300,
+        "formats": [
+          "pdf",
+          "png"
+        ]
+      },
+      "axis_labels": {
+        "x": "variable",
+        "y": "variable"
+      },
+      "n": {
+        "columns": 3,
+        "rows": 33
+      }
+    },
+    {
+      "id": "fig5",
+      "kind": "hist",
+      "panels": null,
+      "spec": {
+        "kind": "hist",
+        "x": "pH",
+        "y": null,
+        "group": "site",
+        "n": {
+          "North": 12,
+          "South": 12,
+          "West": 11
+        },
+        "x_label": "pH",
+        "y_label": "Count",
+        "title": "Distribution of pH",
+        "error_bar": null,
+        "stats_sentence": null,
+        "data_summary": {
+          "n_total": 35,
+          "n_North": 12,
+          "n_South": 12,
+          "n_West": 11
+        },
+        "panel": "A"
+      },
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig5.pdf",
+          "bytes": 24118,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig5.png",
+          "bytes": 52132,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**Distribution of pH** x 轴为 pH，y 轴为 Count；North: n=12，South: n=12，West: n=11。 颜色之外还使用符号/填充纹理区分类别，灰度打印与色觉障碍下仍可辨。",
+      "caption_check": {
+        "ok": true,
+        "problems": [],
+        "length": 111,
+        "requires_error_bar": false
+      },
+      "palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "palette_check": {
+        "colorblind_safe": "Okabe-Ito",
+        "grayscale": {
+          "min_gap": 0.0354,
+          "worst_pair": [
+            "#D55E00",
+            "#009E73"
+          ],
+          "needs_secondary_channel": true,
+          "pairs": [
+            {
+              "a": "#0072B2",
+              "b": "#D55E00",
+              "gap": 0.069
+            },
+            {
+              "a": "#0072B2",
+              "b": "#009E73",
+              "gap": 0.1044
+            },
+            {
+              "a": "#D55E00",
+              "b": "#009E73",
+              "gap": 0.0354
+            }
+          ]
+        },
+        "secondary_channel": "marker / hatch / linestyle per series"
+      },
+      "canvas": {
+        "width_mm": 89.0,
+        "height_mm": 65.0,
+        "actual_width_mm": 83.8,
+        "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+        "dpi": 300,
+        "formats": [
+          "pdf",
+          "png"
+        ]
+      },
+      "axis_labels": {
+        "x": "pH",
+        "y": "Count"
+      },
+      "n": {
+        "North": 12,
+        "South": 12,
+        "West": 11
+      }
+    }
+  ],
+  "chart_selection": {
+    "fig1": {
+      "chart": "line",
+      "why": "时间序列：折线保留顺序与连续性，标记每个观测点。",
+      "rejected": [
+        "柱状图（时间被切成离散块）",
+        "饼图（无时间维度）"
+      ]
+    },
+    "fig2": {
+      "chart": "box",
+      "why": "3 个类别比较连续变量：箱线图同时给出中位数、IQR、离群点，叠加原始点与均值 CI 后不掩盖小样本。",
+      "rejected": [
+        "饼图（比较大小用长度/位置，不用角度）",
+        "并列柱（掩盖分布与样本量）"
+      ]
+    },
+    "fig3": {
+      "chart": "scatter",
+      "why": "两个连续变量的关系：散点 + 回归线与相关系数，可看出线性趋势、离群点和子群结构。",
+      "rejected": [
+        "折线图（x 不是有序时间轴）",
+        "双轴组合（量纲不同易误读）"
+      ]
+    },
+    "fig4": {
+      "chart": "heatmap",
+      "why": "多变量相关矩阵：热图给出一眼可扫的强弱与方向，色标固定为 [-1,1] 避免夸大。",
+      "rejected": [
+        "散点矩阵（变量多于 4 个时不可读）"
+      ]
+    },
+    "fig5": {
+      "chart": "hist",
+      "why": "单变量连续分布：直方图（可分组叠加）最直接地显示形状、中心与离散，不依赖汇总统计量。",
+      "rejected": [
+        "饼图（连续变量无法分块）",
+        "折线图（无顺序变量）"
+      ]
+    }
+  },
+  "style": {
+    "theme": {
+      "base_size_pt": 8.0,
+      "min_font_pt": 7.0,
+      "spines": "top/right removed",
+      "grid": "dotted, alpha 0.35"
+    },
+    "font": {
+      "family": "DejaVu Sans",
+      "cjk_font": "Noto Sans CJK JP",
+      "cjk_available": true,
+      "need_cjk": false,
+      "ok": true
+    },
+    "canvas": {
+      "width_mm": 89.0,
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "palette": {
+      "name": "Okabe-Ito",
+      "colorblind_safe": true,
+      "grayscale_gap": {
+        "min_gap": 0.0354,
+        "worst_pair": [
+          "#D55E00",
+          "#009E73"
+        ],
+        "needs_secondary_channel": true,
+        "pairs": [
+          {
+            "a": "#0072B2",
+            "b": "#D55E00",
+            "gap": 0.069
+          },
+          {
+            "a": "#0072B2",
+            "b": "#009E73",
+            "gap": 0.1044
+          },
+          {
+            "a": "#0072B2",
+            "b": "#CC79A7",
+            "gap": 0.1405
+          },
+          {
+            "a": "#D55E00",
+            "b": "#009E73",
+            "gap": 0.0354
+          },
+          {
+            "a": "#D55E00",
+            "b": "#CC79A7",
+            "gap": 0.0715
+          },
+          {
+            "a": "#009E73",
+            "b": "#CC79A7",
+            "gap": 0.0361
+          }
+        ]
+      },
+      "secondary_channel": "marker / hatch / linestyle"
+    }
+  },
+  "uncertainty": [
+    {
+      "item": "duplicates",
+      "reason": "1 identical rows removed"
+    },
+    {
+      "item": "missing:pH",
+      "reason": "1 missing values; rows dropped per panel, n shown on the figure"
+    },
+    {
+      "item": "missing:hardness_mg_L",
+      "reason": "1 missing values; rows dropped per panel, n shown on the figure"
+    },
+    {
+      "item": "missing:nitrate_mg_L",
+      "reason": "1 missing values; rows dropped per panel, n shown on the figure"
+    },
+    {
+      "item": "grayscale:fig2",
+      "reason": "two series are close in luminance; markers/hatches added as a second channel"
+    },
+    {
+      "item": "grayscale:fig5",
+      "reason": "two series are close in luminance; markers/hatches added as a second channel"
+    },
+    {
+      "item": "units",
+      "reason": "units are parsed from column names only; confirm against the data dictionary"
+    }
+  ],
+  "change_log": [
+    {
+      "step": "load",
+      "action": "loaded sites_demo.csv",
+      "reason": "primary table by row count"
+    },
+    {
+      "step": "clean",
+      "action": "missing tokens -> NaN, dedup 1",
+      "reason": "no imputation; n per panel written on the figure"
+    },
+    {
+      "step": "select",
+      "action": "chart type from data type + purpose",
+      "reason": "rejected alternatives recorded in chart_selection"
+    },
+    {
+      "step": "render",
+      "action": "5 figure(s), PDF + PNG 300 dpi",
+      "reason": "canvas 89.0 mm (journal column width)"
+    },
+    {
+      "step": "verify",
+      "action": "selfcheck PASS",
+      "reason": "numbers on the figure recomputed from the cleaned table"
+    }
+  ],
+  "selfcheck": {
+    "result": "PASS",
+    "n_checks": 18,
+    "n_failed": 0,
+    "mismatches": [],
+    "method": "each number printed on a figure is recomputed from the cleaned table"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "matplotlib": "3.10.9",
+    "numpy": "2.3.2",
+    "pandas": "2.3.1",
+    "seed": 20240101,
+    "skill_version": "1.0"
+  },
+  "sources": [
+    {
+      "path": "examples/demo_case/case.json",
+      "bytes": 178
+    },
+    {
+      "path": "examples/demo_case/sites_demo.csv",
+      "bytes": 1437
+    },
+    {
+      "path": "examples/demo_case/task.md",
+      "bytes": 338
+    }
+  ],
+  "output_contract": {
+    "case_id": "demo-fig-001",
+    "status": "see status",
+    "summary": "see summary"
+  }
+}

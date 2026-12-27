@@ -1,0 +1,9 @@
+field,unit,dtype,description,valid_min,valid_max,missing_codes,nd_codes,is_key,notes
+sample_id,,string,Sample identifier,,,,,yes,"primary key; compare case-insensitively, trim whitespace"
+site,,categorical,Sampling site,,,,,no,
+sampling_date,,date,Sampling date (ISO 8601 preferred; day-first when ambiguous),,,,,no,
+pH,pH,float,pH value (unitless),4.0,9.5,"-999,NA,未检测","ND,未检出,n.d.",no,"reference range 4.0-9.5 for surface water"
+NO3_N_mg_L,mg/L,float,Nitrate-N concentration,0,50,"-999,NA,未检测","ND,未检出,n.d.",no,
+NH4_N_mg_L,mg/L,float,Ammonium-N concentration,0,10,"-999,NA,未检测","ND,未检出,n.d.",no,
+TP_ug_L,ug/L,float,Total phosphorus,0,2000,"-999,NA,未检测","ND,未检出,n.d.",no,"canonical unit ug/L"
+TOC_mg_L,mg/L,float,Total organic carbon,0,50,"-999,NA,未检测","ND,未检出,n.d.",no,

@@ -1,0 +1,117 @@
+{
+  "result": "PASS",
+  "method": "recomputed from cleaned_table.csv",
+  "n_checks": 18,
+  "n_failed": 0,
+  "mismatches": [],
+  "checks": [
+    {
+      "check": "n_rows_output",
+      "report": 12,
+      "table": 12,
+      "ok": true
+    },
+    {
+      "check": "blank_count:sample_id",
+      "report": 0,
+      "table": 0,
+      "ok": true
+    },
+    {
+      "check": "filled_count:sample_id",
+      "report": 12,
+      "table": 12,
+      "ok": true
+    },
+    {
+      "check": "blank_count:site",
+      "report": 0,
+      "table": 0,
+      "ok": true
+    },
+    {
+      "check": "filled_count:site",
+      "report": 12,
+      "table": 12,
+      "ok": true
+    },
+    {
+      "check": "blank_count:sampling_date",
+      "report": 0,
+      "table": 0,
+      "ok": true
+    },
+    {
+      "check": "filled_count:sampling_date",
+      "report": 12,
+      "table": 12,
+      "ok": true
+    },
+    {
+      "check": "blank_count:pH",
+      "report": 2,
+      "table": 2,
+      "ok": true
+    },
+    {
+      "check": "filled_count:pH",
+      "report": 10,
+      "table": 10,
+      "ok": true
+    },
+    {
+      "check": "blank_count:NO3_N_mg_L",
+      "report": 3,
+      "table": 3,
+      "ok": true
+    },
+    {
+      "check": "filled_count:NO3_N_mg_L",
+      "report": 9,
+      "table": 9,
+      "ok": true
+    },
+    {
+      "check": "blank_count:NH4_N_mg_L",
+      "report": 2,
+      "table": 2,
+      "ok": true
+    },
+    {
+      "check": "filled_count:NH4_N_mg_L",
+      "report": 10,
+      "table": 10,
+      "ok": true
+    },
+    {
+      "check": "blank_count:TP_ug_L",
+      "report": 4,
+      "table": 4,
+      "ok": true
+    },
+    {
+      "check": "filled_count:TP_ug_L",
+      "report": 8,
+      "table": 8,
+      "ok": true
+    },
+    {
+      "check": "blank_count:TOC_mg_L",
+      "report": 0,
+      "table": 0,
+      "ok": true
+    },
+    {
+      "check": "filled_count:TOC_mg_L",
+      "report": 12,
+      "table": 12,
+      "ok": true
+    },
+    {
+      "check": "imputation",
+      "report": 0,
+      "table": 0,
+      "ok": true
+    }
+  ]
+}

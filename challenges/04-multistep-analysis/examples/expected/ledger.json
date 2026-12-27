@@ -1,0 +1,139 @@
+[
+  {
+    "step": "import",
+    "status": "ok",
+    "rows_in": null,
+    "rows_out": 38,
+    "rows_dropped": null,
+    "rules": [
+      "read ['measurements.csv', 'site_lookup.csv'] table(s)"
+    ],
+    "seconds": 0.257,
+    "error": null
+  },
+  {
+    "step": "dictionary",
+    "status": "ok",
+    "rows_in": 38,
+    "rows_out": null,
+    "rows_dropped": null,
+    "rules": [
+      "6 field definition(s) read",
+      "6 of 6 columns documented"
+    ],
+    "seconds": 0.013,
+    "error": null
+  },
+  {
+    "step": "align",
+    "status": "ok",
+    "rows_in": null,
+    "rows_out": 38,
+    "rows_dropped": null,
+    "rules": [
+      "1 join(s)",
+      "0 unmapped table(s)"
+    ],
+    "seconds": 0.003,
+    "error": null
+  },
+  {
+    "step": "clean",
+    "status": "ok",
+    "rows_in": 38,
+    "rows_out": 37,
+    "rows_dropped": 1,
+    "rules": [
+      "missing tokens -> NaN (1 duplicate rows dropped)",
+      "separator conventions resolved explicitly",
+      "3 missing code(s) from the dictionary"
+    ],
+    "seconds": 0.013,
+    "error": null
+  },
+  {
+    "step": "qc",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "1 constraint violation(s) (flag only)",
+      "2 row(s) flagged as outliers (kept)"
+    ],
+    "seconds": 0.005,
+    "error": null
+  },
+  {
+    "step": "describe",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "descriptive statistics, no imputation"
+    ],
+    "seconds": 0.01,
+    "error": null
+  },
+  {
+    "step": "infer",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "Shapiro + Levene decide the test",
+      "Holm correction across the family"
+    ],
+    "seconds": 0.155,
+    "error": null
+  },
+  {
+    "step": "figures",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "chart types chosen by rules: box_panel, scatter",
+      "vector PDF + 300 dpi PNG"
+    ],
+    "seconds": 0.786,
+    "error": null
+  },
+  {
+    "step": "report",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "numbers injected from the registry, not typed"
+    ],
+    "seconds": 0.0,
+    "error": null
+  },
+  {
+    "step": "contract",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [],
+    "seconds": 0.063,
+    "error": null
+  },
+  {
+    "step": "verify",
+    "status": "ok",
+    "rows_in": 37,
+    "rows_out": 37,
+    "rows_dropped": 0,
+    "rules": [
+      "ledger arithmetic, report numbers, recomputation"
+    ],
+    "seconds": 0.001,
+    "error": null
+  }
+]

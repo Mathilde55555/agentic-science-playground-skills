@@ -1,0 +1,63 @@
+{
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "line",
+      "x": "sampling_date",
+      "y": "pH",
+      "group": "site"
+    },
+    {
+      "id": "fig2",
+      "kind": "box",
+      "x": "site",
+      "panels": [
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "pH"
+        },
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "hardness_mg_L"
+        },
+        {
+          "kind": "box",
+          "x": "site",
+          "y": "nitrate_mg_L"
+        }
+      ]
+    },
+    {
+      "id": "fig3",
+      "kind": "scatter",
+      "x": "pH",
+      "y": "hardness_mg_L",
+      "group": "site"
+    },
+    {
+      "id": "fig4",
+      "kind": "heatmap",
+      "cols": [
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L"
+      ]
+    },
+    {
+      "id": "fig5",
+      "kind": "hist",
+      "x": "pH",
+      "group": "site"
+    }
+  ],
+  "style": {
+    "width_mm": 89.0,
+    "dpi": 300,
+    "formats": [
+      "pdf",
+      "png"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "One round of edits to an existing deck. Every op is anchored with the current text in `old`; if that text is not found the op fails loudly and that slide is left alone.",
+  "reason": "compressed for a 10-minute slot; slides 2-3 translated to Chinese",
+  "ops": [
+    {"slide": 4, "target": "title",
+     "old": "exact title text currently on slide 4",
+     "new": "the shorter title"},
+    {"slide": 4, "target": "body",
+     "old": "exact bullet text to replace",
+     "new": "the new bullet text"},
+    {"slide": 5, "target": "notes",
+     "new": "a completely rewritten speaker note for slide 5"},
+    {"slide": 6, "target": "shape:3", "old": "partial text", "new": "replaced text"}
+  ]
+}

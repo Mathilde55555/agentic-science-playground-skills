@@ -1,0 +1,6 @@
+research-stats 1.1
+python 3.12.4 | numpy 2.3.2 | pandas 2.3.1
+scipy 1.16.1 | seed 20240101
+table followup_long.csv rows=48 after_dedup=48
+plan {"group": "visit", "outcomes": ["biomarker", "crp"], "correlations": true, "alpha": 0.05, "correction": "holm", "posthoc": true}
+selfcheck PASS

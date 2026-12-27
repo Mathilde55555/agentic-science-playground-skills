@@ -1,0 +1,2990 @@
+{
+  "case_id": "demo-pipeline-001",
+  "status": "success",
+  "summary": "measurements.csv: 38 rows -> 37; 4 comparisons; 2 figures; report with 26 traceable numbers",
+  "steps": [
+    {
+      "step": "import",
+      "status": "ok",
+      "rows_in": null,
+      "rows_out": 38,
+      "rows_dropped": null,
+      "rules": [
+        "read ['measurements.csv', 'site_lookup.csv'] table(s)"
+      ],
+      "seconds": 0.257,
+      "error": null
+    },
+    {
+      "step": "dictionary",
+      "status": "ok",
+      "rows_in": 38,
+      "rows_out": null,
+      "rows_dropped": null,
+      "rules": [
+        "6 field definition(s) read",
+        "6 of 6 columns documented"
+      ],
+      "seconds": 0.013,
+      "error": null
+    },
+    {
+      "step": "align",
+      "status": "ok",
+      "rows_in": null,
+      "rows_out": 38,
+      "rows_dropped": null,
+      "rules": [
+        "1 join(s)",
+        "0 unmapped table(s)"
+      ],
+      "seconds": 0.003,
+      "error": null
+    },
+    {
+      "step": "clean",
+      "status": "ok",
+      "rows_in": 38,
+      "rows_out": 37,
+      "rows_dropped": 1,
+      "rules": [
+        "missing tokens -> NaN (1 duplicate rows dropped)",
+        "separator conventions resolved explicitly",
+        "3 missing code(s) from the dictionary"
+      ],
+      "seconds": 0.013,
+      "error": null
+    },
+    {
+      "step": "qc",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "1 constraint violation(s) (flag only)",
+        "2 row(s) flagged as outliers (kept)"
+      ],
+      "seconds": 0.005,
+      "error": null
+    },
+    {
+      "step": "describe",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "descriptive statistics, no imputation"
+      ],
+      "seconds": 0.01,
+      "error": null
+    },
+    {
+      "step": "infer",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "Shapiro + Levene decide the test",
+        "Holm correction across the family"
+      ],
+      "seconds": 0.155,
+      "error": null
+    },
+    {
+      "step": "figures",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "chart types chosen by rules: box_panel, scatter",
+        "vector PDF + 300 dpi PNG"
+      ],
+      "seconds": 0.786,
+      "error": null
+    },
+    {
+      "step": "report",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "numbers injected from the registry, not typed"
+      ],
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "step": "contract",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [],
+      "seconds": 0.063,
+      "error": null
+    },
+    {
+      "step": "verify",
+      "status": "ok",
+      "rows_in": 37,
+      "rows_out": 37,
+      "rows_dropped": 0,
+      "rules": [
+        "ledger arithmetic, report numbers, recomputation"
+      ],
+      "seconds": 0.001,
+      "error": null
+    }
+  ],
+  "resumed_steps": [],
+  "import": {
+    "table": "measurements.csv",
+    "n_rows": 38,
+    "n_columns": 6,
+    "tables_found": [
+      "measurements.csv",
+      "site_lookup.csv"
+    ],
+    "schema": {
+      "sample_id": {
+        "unit": null,
+        "n_unique": 37,
+        "example": "S01"
+      },
+      "site_code": {
+        "unit": null,
+        "n_unique": 3,
+        "example": "N"
+      },
+      "sampling_date": {
+        "unit": null,
+        "n_unique": 4,
+        "example": "2021-03-01"
+      },
+      "pH": {
+        "unit": null,
+        "n_unique": 35,
+        "example": "7.43"
+      },
+      "hardness_mg_L": {
+        "unit": "mg/L",
+        "n_unique": 37,
+        "example": "138.4"
+      },
+      "nitrate_mg_L": {
+        "unit": "mg/L",
+        "n_unique": 37,
+        "example": "2.65"
+      }
+    },
+    "declared_types": null,
+    "declared_types_all": {},
+    "sql_queries": [],
+    "sources_kind": {
+      "measurements.csv": "csv",
+      "site_lookup.csv": "csv"
+    },
+    "files_skipped": [
+      {
+        "file": "data_dictionary.csv",
+        "reason": "data dictionary (documentation), not a data table"
+      }
+    ],
+    "inventory": [
+      {
+        "file": "case.json",
+        "bytes": 365,
+        "kind": "json"
+      },
+      {
+        "file": "data_dictionary.csv",
+        "bytes": 477,
+        "kind": "delimited"
+      },
+      {
+        "file": "measurements.csv",
+        "bytes": 1303,
+        "kind": "delimited"
+      },
+      {
+        "file": "site_lookup.csv",
+        "bytes": 93,
+        "kind": "delimited"
+      },
+      {
+        "file": "task.md",
+        "bytes": 331,
+        "kind": "document"
+      }
+    ],
+    "task": {
+      "n_characters": 165,
+      "columns_mentioned": [],
+      "group_columns_mentioned": [],
+      "n_sentences": 15,
+      "n_asks": 2,
+      "asks": [
+        "csv 走完整分析链（demo）：",
+        "描述统计与分组比较（先检查假设）"
+      ],
+      "outputs_mentioned": [
+        "report"
+      ],
+      "first_line": "对 measurements.csv 与 site_lookup.csv 走完整分析链（demo）：",
+      "source": "task.md"
+    },
+    "contract_keys_requested": [
+      "case_id",
+      "status",
+      "summary",
+      "report",
+      "figures",
+      "steps",
+      "data_dictionary",
+      "quality_control",
+      "chart_selection",
+      "uncertainty",
+      "answer",
+      "conclusions",
+      "questions",
+      "methods"
+    ]
+  },
+  "data_dictionary": {
+    "available": true,
+    "source": "data_dictionary.csv",
+    "format": "csv",
+    "n_fields": 6,
+    "fields": [
+      {
+        "column": "sample_id",
+        "label": "样品编号",
+        "unit": "",
+        "type": "text",
+        "min": null,
+        "max": null,
+        "values": [],
+        "missing_codes": [
+          "NA",
+          "空"
+        ],
+        "required": true,
+        "description": "唯一采样编号"
+      },
+      {
+        "column": "site_code",
+        "label": "样点代码",
+        "unit": "",
+        "type": "text",
+        "min": null,
+        "max": null,
+        "values": [
+          "N",
+          "S",
+          "W"
+        ],
+        "missing_codes": [
+          "NA"
+        ],
+        "required": true,
+        "description": "野外样点代码（查表键）"
+      },
+      {
+        "column": "sampling_date",
+        "label": "采样日期",
+        "unit": "",
+        "type": "date",
+        "min": null,
+        "max": null,
+        "values": [],
+        "missing_codes": [
+          "NA"
+        ],
+        "required": true,
+        "description": "YYYY-MM-DD"
+      },
+      {
+        "column": "pH",
+        "label": "酸碱度",
+        "unit": "SU",
+        "type": "numeric",
+        "min": 0.0,
+        "max": 14.0,
+        "values": [],
+        "missing_codes": [
+          "NA",
+          "-999"
+        ],
+        "required": false,
+        "description": "水样 pH 现场测定"
+      },
+      {
+        "column": "hardness_mg_L",
+        "label": "总硬度",
+        "unit": "mg/L",
+        "type": "numeric",
+        "min": 0.0,
+        "max": 2000.0,
+        "values": [],
+        "missing_codes": [
+          "NA",
+          "-999"
+        ],
+        "required": false,
+        "description": "EDTA 滴定法"
+      },
+      {
+        "column": "nitrate_mg_L",
+        "label": "硝酸盐浓度",
+        "unit": "mg/L",
+        "type": "numeric",
+        "min": 0.0,
+        "max": 500.0,
+        "values": [],
+        "missing_codes": [
+          "NA",
+          "-999"
+        ],
+        "required": false,
+        "description": "离子色谱法"
+      }
+    ],
+    "documented": [
+      "sample_id",
+      "site_code",
+      "sampling_date",
+      "pH",
+      "hardness_mg_L",
+      "nitrate_mg_L"
+    ],
+    "undocumented": [],
+    "n_documented": 6,
+    "n_undocumented": 0,
+    "unused_entries": [],
+    "missing_codes": [
+      "-999",
+      "NA",
+      "空"
+    ],
+    "units": {
+      "pH": "SU",
+      "hardness_mg_L": "mg/L",
+      "nitrate_mg_L": "mg/L"
+    },
+    "unit_conflicts": []
+  },
+  "alignment": {
+    "join_key_mapping": [
+      {
+        "table": "site_lookup.csv",
+        "shared_columns": [
+          "site_code"
+        ],
+        "only_in_primary": [
+          "hardness_mg_l",
+          "nitrate_mg_l",
+          "ph",
+          "sample_id",
+          "sampling_date"
+        ],
+        "only_in_other": [
+          "climate",
+          "elevation_m",
+          "site_name"
+        ]
+      }
+    ],
+    "joins": [
+      {
+        "table": "site_lookup.csv",
+        "key": "site_code",
+        "added_columns": [
+          "site_name",
+          "climate",
+          "elevation_m"
+        ],
+        "rows_before": 38,
+        "rows_after": 38,
+        "unmatched": 0
+      }
+    ],
+    "conflicts": [],
+    "n_rows": 38,
+    "n_columns": 9,
+    "columns": [
+      "sample_id",
+      "site_code",
+      "sampling_date",
+      "pH",
+      "hardness_mg_L",
+      "nitrate_mg_L",
+      "site_name",
+      "climate",
+      "elevation_m"
+    ]
+  },
+  "cleaning": {
+    "per_column": {
+      "sample_id": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 37
+      },
+      "site_code": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 3
+      },
+      "sampling_date": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 4
+      },
+      "pH": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0,
+        "n_separator_normalised": 1
+      },
+      "hardness_mg_L": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0,
+        "n_separator_normalised": 1
+      },
+      "nitrate_mg_L": {
+        "dtype": "numeric",
+        "n_missing": 1,
+        "n_unparseable": 0,
+        "n_separator_normalised": 0
+      },
+      "site_name": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 3
+      },
+      "climate": {
+        "dtype": "categorical",
+        "n_missing": 0,
+        "n_unique": 3
+      },
+      "elevation_m": {
+        "dtype": "numeric",
+        "n_missing": 0,
+        "n_unparseable": 0,
+        "n_separator_normalised": 0
+      }
+    },
+    "missing_tokens": [
+      "",
+      "-",
+      "--",
+      "-999",
+      "-9999",
+      "9999",
+      "?",
+      "missing",
+      "n.d.",
+      "n/a",
+      "na",
+      "nan",
+      "nd",
+      "none",
+      "null",
+      "—",
+      "未检出",
+      "未检测",
+      "空"
+    ],
+    "missing_tokens_from_dictionary": [
+      "-999",
+      "na",
+      "空"
+    ],
+    "n_duplicate_rows": 1,
+    "n_rows_in": 38,
+    "n_rows_after_dedup": 37
+  },
+  "quality_control": {
+    "dictionary_check": {
+      "fields_checked": [
+        "hardness_mg_L",
+        "nitrate_mg_L",
+        "pH",
+        "sample_id",
+        "sampling_date",
+        "site_code"
+      ],
+      "per_column": {
+        "sample_id": {
+          "label": "样品编号",
+          "unit": "",
+          "role": "text",
+          "n_rows": 37,
+          "required_missing": 0,
+          "n_out_of_range": 0,
+          "n_out_of_domain": 0
+        },
+        "site_code": {
+          "label": "样点代码",
+          "unit": "",
+          "role": "text",
+          "n_rows": 37,
+          "required_missing": 0,
+          "n_out_of_range": 0,
+          "allowed_values": [
+            "N",
+            "S",
+            "W"
+          ],
+          "n_out_of_domain": 0
+        },
+        "sampling_date": {
+          "label": "采样日期",
+          "unit": "",
+          "role": "date",
+          "n_rows": 37,
+          "required_missing": 0,
+          "n_out_of_range": 0,
+          "n_out_of_domain": 0
+        },
+        "pH": {
+          "label": "酸碱度",
+          "unit": "SU",
+          "role": "numeric",
+          "n_rows": 37,
+          "range": [
+            0.0,
+            14.0
+          ],
+          "n_out_of_range": 1,
+          "n_out_of_domain": 0
+        },
+        "hardness_mg_L": {
+          "label": "总硬度",
+          "unit": "mg/L",
+          "role": "numeric",
+          "n_rows": 37,
+          "range": [
+            0.0,
+            2000.0
+          ],
+          "n_out_of_range": 0,
+          "n_out_of_domain": 0
+        },
+        "nitrate_mg_L": {
+          "label": "硝酸盐浓度",
+          "unit": "mg/L",
+          "role": "numeric",
+          "n_rows": 37,
+          "range": [
+            0.0,
+            500.0
+          ],
+          "n_out_of_range": 0,
+          "n_out_of_domain": 0
+        }
+      },
+      "violations": [
+        {
+          "column": "pH",
+          "rule": "out_of_range",
+          "n": 1,
+          "range": [
+            0.0,
+            14.0
+          ],
+          "examples": [
+            15.4
+          ],
+          "detail": "1 value(s) outside [0.0, 14.0]"
+        }
+      ],
+      "n_violations": 1,
+      "rows_affected": 1,
+      "rules": [
+        "required_missing",
+        "out_of_range",
+        "out_of_domain",
+        "unit_conflict"
+      ],
+      "mutated_data": false
+    },
+    "outlier_flag": {
+      "rule": {
+        "method": "tukey_iqr",
+        "k": 1.5,
+        "formula": "value < Q1 - 1.5*IQR or value > Q3 + 1.5*IQR (per column)",
+        "policy": "flag_not_remove"
+      },
+      "per_column": {
+        "pH": {
+          "n": 36,
+          "n_flagged": 1,
+          "bounds": [
+            5.5,
+            8.98
+          ],
+          "q1": 6.805,
+          "q3": 7.675,
+          "iqr": 0.87,
+          "examples": [
+            15.4
+          ]
+        },
+        "hardness_mg_L": {
+          "n": 36,
+          "n_flagged": 1,
+          "bounds": [
+            24.7625,
+            235.4625
+          ],
+          "q1": 103.775,
+          "q3": 156.45,
+          "iqr": 52.675,
+          "examples": [
+            1480.0
+          ]
+        },
+        "nitrate_mg_L": {
+          "n": 36,
+          "n_flagged": 0,
+          "bounds": [
+            -1.8875,
+            9.7925
+          ],
+          "q1": 2.4925,
+          "q3": 5.4125,
+          "iqr": 2.92,
+          "examples": []
+        },
+        "elevation_m": {
+          "n": 37,
+          "n_flagged": 0,
+          "bounds": [
+            10.0,
+            250.0
+          ],
+          "q1": 100.0,
+          "q3": 160.0,
+          "iqr": 60.0,
+          "examples": []
+        }
+      },
+      "n_flagged_cells": 2,
+      "n_flagged_rows": 2,
+      "flagged_row_index": [
+        20,
+        36
+      ],
+      "note": "outliers are flagged, not removed; the sensitivity re-test in the inference step shows whether excluding them changes the conclusion"
+    },
+    "coverage_final": {
+      "n_documented": 6,
+      "n_undocumented": 3,
+      "undocumented": [
+        "site_name",
+        "climate",
+        "elevation_m"
+      ],
+      "documented": [
+        "sample_id",
+        "site_code",
+        "sampling_date",
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L"
+      ]
+    },
+    "n_rows_in": 38,
+    "n_rows_after": 37,
+    "accounting": {
+      "rows_in": 38,
+      "duplicates_dropped": 1,
+      "rows_out": 37,
+      "rows_with_violations": 1,
+      "rows_with_outliers": 2,
+      "rows_removed_by_qc": 0
+    }
+  },
+  "descriptive_statistics": {
+    "overall": {
+      "pH": {
+        "n_raw": 37,
+        "n_missing": 1,
+        "n": 36,
+        "mean": 7.426944,
+        "sd": 1.4787,
+        "se": 0.24645,
+        "cv": 0.199099,
+        "min": 5.68,
+        "max": 15.4,
+        "median": 7.255000000000001,
+        "q1": 6.805000000000001,
+        "q3": 7.675,
+        "iqr": 0.87,
+        "skew": 4.2644,
+        "kurtosis_excess": 20.5748,
+        "status": "ok",
+        "outliers": {
+          "n": 36,
+          "iqr_bounds": [
+            5.5,
+            8.98
+          ],
+          "iqr_outliers": [
+            15.4
+          ],
+          "n_iqr_outliers": 1,
+          "mad_outliers": [
+            15.4
+          ],
+          "n_mad_outliers": 1,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      },
+      "hardness_mg_L": {
+        "n_raw": 37,
+        "n_missing": 1,
+        "n": 36,
+        "mean": 162.566667,
+        "sd": 227.871281,
+        "se": 37.978547,
+        "cv": 1.40171,
+        "min": 59.9,
+        "max": 1480.0,
+        "median": 122.94999999999999,
+        "q1": 103.77499999999999,
+        "q3": 156.45,
+        "iqr": 52.675,
+        "skew": 5.3554,
+        "kurtosis_excess": 28.0392,
+        "status": "ok",
+        "outliers": {
+          "n": 36,
+          "iqr_bounds": [
+            24.7625,
+            235.4625
+          ],
+          "iqr_outliers": [
+            1480.0
+          ],
+          "n_iqr_outliers": 1,
+          "mad_outliers": [
+            1480.0
+          ],
+          "n_mad_outliers": 1,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      },
+      "nitrate_mg_L": {
+        "n_raw": 37,
+        "n_missing": 1,
+        "n": 36,
+        "mean": 3.704444,
+        "sd": 1.553708,
+        "se": 0.258951,
+        "cv": 0.419417,
+        "min": 1.47,
+        "max": 6.62,
+        "median": 3.1550000000000002,
+        "q1": 2.4924999999999997,
+        "q3": 5.4125,
+        "iqr": 2.92,
+        "skew": 0.3806,
+        "kurtosis_excess": -1.3296,
+        "status": "ok",
+        "outliers": {
+          "n": 36,
+          "iqr_bounds": [
+            -1.8875,
+            9.7925
+          ],
+          "iqr_outliers": [],
+          "n_iqr_outliers": 0,
+          "mad_outliers": [],
+          "n_mad_outliers": 0,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      },
+      "elevation_m": {
+        "n_raw": 37,
+        "n_missing": 0,
+        "n": 37,
+        "mean": 130.810811,
+        "sd": 24.986483,
+        "se": 4.107752,
+        "cv": 0.191012,
+        "min": 100.0,
+        "max": 160.0,
+        "median": 130.0,
+        "q1": 100.0,
+        "q3": 160.0,
+        "iqr": 60.0,
+        "skew": -0.048,
+        "kurtosis_excess": -1.5958,
+        "status": "ok",
+        "outliers": {
+          "n": 37,
+          "iqr_bounds": [
+            10.0,
+            250.0
+          ],
+          "iqr_outliers": [],
+          "n_iqr_outliers": 0,
+          "mad_outliers": [],
+          "n_mad_outliers": 0,
+          "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+        }
+      }
+    },
+    "by_group": {
+      "pH": {
+        "N": {
+          "n_raw": 12,
+          "n_missing": 1,
+          "n": 11,
+          "mean": 7.223636,
+          "sd": 0.280866,
+          "se": 0.084684,
+          "cv": 0.038881,
+          "min": 6.69,
+          "max": 7.76,
+          "median": 7.23,
+          "q1": 7.095000000000001,
+          "q3": 7.375,
+          "iqr": 0.28,
+          "skew": -0.0384,
+          "kurtosis_excess": -0.4444,
+          "status": "ok",
+          "outliers": {
+            "n": 11,
+            "iqr_bounds": [
+              6.675,
+              7.795
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "S": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 7.7625,
+          "sd": 0.263167,
+          "se": 0.07597,
+          "cv": 0.033902,
+          "min": 7.4,
+          "max": 8.29,
+          "median": 7.705,
+          "q1": 7.6475,
+          "q3": 7.8475,
+          "iqr": 0.2,
+          "skew": 0.6067,
+          "kurtosis_excess": -0.7376,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              7.3475,
+              8.1475
+            ],
+            "iqr_outliers": [
+              8.15,
+              8.29
+            ],
+            "n_iqr_outliers": 2,
+            "mad_outliers": [
+              8.29
+            ],
+            "n_mad_outliers": 1,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "W": {
+          "n_raw": 13,
+          "n_missing": 0,
+          "n": 13,
+          "mean": 7.289231,
+          "sd": 2.465196,
+          "se": 0.683722,
+          "cv": 0.338197,
+          "min": 5.68,
+          "max": 15.4,
+          "median": 6.73,
+          "q1": 6.51,
+          "q3": 6.85,
+          "iqr": 0.34,
+          "skew": 2.6995,
+          "kurtosis_excess": 6.0343,
+          "status": "ok",
+          "outliers": {
+            "n": 13,
+            "iqr_bounds": [
+              6.0,
+              7.36
+            ],
+            "iqr_outliers": [
+              5.68,
+              15.4
+            ],
+            "n_iqr_outliers": 2,
+            "mad_outliers": [
+              15.4
+            ],
+            "n_mad_outliers": 1,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      },
+      "hardness_mg_L": {
+        "N": {
+          "n_raw": 12,
+          "n_missing": 1,
+          "n": 11,
+          "mean": 119.381818,
+          "sd": 11.27296,
+          "se": 3.398925,
+          "cv": 0.094428,
+          "min": 100.2,
+          "max": 138.4,
+          "median": 122.3,
+          "q1": 111.7,
+          "q3": 125.69999999999999,
+          "iqr": 14.0,
+          "skew": -0.2274,
+          "kurtosis_excess": -1.0966,
+          "status": "ok",
+          "outliers": {
+            "n": 11,
+            "iqr_bounds": [
+              90.7,
+              146.7
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "S": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 95.1,
+          "sd": 16.152062,
+          "se": 4.662699,
+          "cv": 0.169843,
+          "min": 59.9,
+          "max": 120.9,
+          "median": 95.0,
+          "q1": 89.75,
+          "q3": 106.37499999999999,
+          "iqr": 16.625,
+          "skew": -0.5568,
+          "kurtosis_excess": -0.3129,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              64.8125,
+              131.3125
+            ],
+            "iqr_outliers": [
+              59.9
+            ],
+            "n_iqr_outliers": 1,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "W": {
+          "n_raw": 13,
+          "n_missing": 0,
+          "n": 13,
+          "mean": 261.384615,
+          "sd": 366.420246,
+          "se": 101.626691,
+          "cv": 1.401843,
+          "min": 131.2,
+          "max": 1480.0,
+          "median": 159.2,
+          "q1": 156.1,
+          "q3": 167.4,
+          "iqr": 11.3,
+          "skew": 2.8088,
+          "kurtosis_excess": 6.4164,
+          "status": "ok",
+          "outliers": {
+            "n": 13,
+            "iqr_bounds": [
+              139.15,
+              184.35
+            ],
+            "iqr_outliers": [
+              187.7,
+              1480.0,
+              131.2
+            ],
+            "n_iqr_outliers": 3,
+            "mad_outliers": [
+              1480.0
+            ],
+            "n_mad_outliers": 1,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      },
+      "nitrate_mg_L": {
+        "N": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 3.093333,
+          "sd": 0.628698,
+          "se": 0.181489,
+          "cv": 0.203243,
+          "min": 2.31,
+          "max": 4.14,
+          "median": 2.9050000000000002,
+          "q1": 2.6449999999999996,
+          "q3": 3.4825,
+          "iqr": 0.8375,
+          "skew": 0.5136,
+          "kurtosis_excess": -1.3492,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              1.38875,
+              4.73875
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "S": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 5.6575,
+          "sd": 0.535896,
+          "se": 0.1547,
+          "cv": 0.094723,
+          "min": 4.82,
+          "max": 6.62,
+          "median": 5.585,
+          "q1": 5.4775,
+          "q3": 5.9375,
+          "iqr": 0.46,
+          "skew": 0.1053,
+          "kurtosis_excess": -0.8533,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              4.7875,
+              6.6275
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "W": {
+          "n_raw": 13,
+          "n_missing": 1,
+          "n": 12,
+          "mean": 2.3625,
+          "sd": 0.682177,
+          "se": 0.196928,
+          "cv": 0.288752,
+          "min": 1.47,
+          "max": 3.8,
+          "median": 2.2800000000000002,
+          "q1": 1.8875,
+          "q3": 2.7575,
+          "iqr": 0.87,
+          "skew": 0.5453,
+          "kurtosis_excess": -0.6766,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              0.5825,
+              4.0625
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      },
+      "elevation_m": {
+        "N": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 100.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "cv": 0.0,
+          "min": 100.0,
+          "max": 100.0,
+          "median": 100.0,
+          "q1": 100.0,
+          "q3": 100.0,
+          "iqr": 0.0,
+          "skew": 0.0,
+          "kurtosis_excess": 0.0,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              100.0,
+              100.0
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "S": {
+          "n_raw": 12,
+          "n_missing": 0,
+          "n": 12,
+          "mean": 130.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "cv": 0.0,
+          "min": 130.0,
+          "max": 130.0,
+          "median": 130.0,
+          "q1": 130.0,
+          "q3": 130.0,
+          "iqr": 0.0,
+          "skew": 0.0,
+          "kurtosis_excess": 0.0,
+          "status": "ok",
+          "outliers": {
+            "n": 12,
+            "iqr_bounds": [
+              130.0,
+              130.0
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        },
+        "W": {
+          "n_raw": 13,
+          "n_missing": 0,
+          "n": 13,
+          "mean": 160.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "cv": 0.0,
+          "min": 160.0,
+          "max": 160.0,
+          "median": 160.0,
+          "q1": 160.0,
+          "q3": 160.0,
+          "iqr": 0.0,
+          "skew": 0.0,
+          "kurtosis_excess": 0.0,
+          "status": "ok",
+          "outliers": {
+            "n": 13,
+            "iqr_bounds": [
+              160.0,
+              160.0
+            ],
+            "iqr_outliers": [],
+            "n_iqr_outliers": 0,
+            "mad_outliers": [],
+            "n_mad_outliers": 0,
+            "rule": "Tukey 1.5*IQR and modified z-score (MAD) > 3.5; reported, not removed"
+          }
+        }
+      }
+    }
+  },
+  "inference": {
+    "group_comparisons": [
+      {
+        "outcome": "elevation_m",
+        "group": "site_code",
+        "status": "skipped_group_constant",
+        "note": "列在每个组内取值恒定（多为查表字段），不做组间检验"
+      },
+      {
+        "outcome": "pH",
+        "group": "site_code",
+        "chosen_test": "kruskal_wallis",
+        "why": "non-normal with a small group -> Kruskal-Wallis",
+        "levels": [
+          "N",
+          "S",
+          "W"
+        ],
+        "n_per_group": {
+          "N": 11,
+          "S": 12,
+          "W": 13
+        },
+        "assumption_check": [
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.980822,
+            "p": 0.970558,
+            "n": 11,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.919414,
+            "p": 0.281098,
+            "n": 12,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.451606,
+            "p": 4.44025e-06,
+            "n": 13,
+            "status": "ok"
+          }
+        ],
+        "variance_check": {
+          "test": "levene_brown_forsythe",
+          "statistic": 1.042164,
+          "p": 0.36401,
+          "status": "ok",
+          "groups": [
+            11,
+            12,
+            13
+          ]
+        },
+        "status": "ok",
+        "test": {
+          "test": "kruskal_wallis",
+          "H": 20.6098,
+          "df": 2,
+          "p": 3.34682e-05,
+          "n": 36,
+          "status": "ok"
+        },
+        "effect_size": {
+          "epsilon_squared": 0.5639,
+          "note": "effect size for Kruskal-Wallis; CI not distribution-free",
+          "status": "ok"
+        },
+        "posthoc": {
+          "comparisons": [
+            {
+              "a": "N",
+              "b": "S",
+              "test": "mann_whitney_u",
+              "p": 0.000634007,
+              "U": 10.0,
+              "rank_biserial": -0.8485,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.001268,
+              "significant_after_correction": true
+            },
+            {
+              "a": "N",
+              "b": "W",
+              "test": "mann_whitney_u",
+              "p": 0.00376201,
+              "U": 122.0,
+              "rank_biserial": 0.7063,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.003762,
+              "significant_after_correction": true
+            },
+            {
+              "a": "S",
+              "b": "W",
+              "test": "mann_whitney_u",
+              "p": 0.000365105,
+              "U": 144.0,
+              "rank_biserial": 0.8462,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.001095,
+              "significant_after_correction": true
+            }
+          ],
+          "correction": "holm",
+          "alpha": 0.05,
+          "n_comparisons": 3
+        },
+        "sensitivity": {
+          "n_rows_excluded": 2,
+          "test": "oneway_anova",
+          "p": 5.36789e-09,
+          "p_full_data": 3.34682e-05,
+          "conclusion_changes": false,
+          "note": "同一检验在剔除 IQR 规则标记的离群行后重算；结论是否翻转由此判断"
+        },
+        "p_after_family_correction": 3.34682e-05
+      },
+      {
+        "outcome": "hardness_mg_L",
+        "group": "site_code",
+        "chosen_test": "kruskal_wallis",
+        "why": "non-normal with a small group -> Kruskal-Wallis",
+        "levels": [
+          "N",
+          "S",
+          "W"
+        ],
+        "n_per_group": {
+          "N": 11,
+          "S": 12,
+          "W": 13
+        },
+        "assumption_check": [
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.948539,
+            "p": 0.625347,
+            "n": 11,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.957017,
+            "p": 0.740554,
+            "n": 12,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.346053,
+            "p": 8.43851e-07,
+            "n": 13,
+            "status": "ok"
+          }
+        ],
+        "variance_check": {
+          "test": "levene_brown_forsythe",
+          "statistic": 0.87925,
+          "p": 0.424593,
+          "status": "ok",
+          "groups": [
+            11,
+            12,
+            13
+          ]
+        },
+        "status": "ok",
+        "test": {
+          "test": "kruskal_wallis",
+          "H": 28.759,
+          "df": 2,
+          "p": 5.68929e-07,
+          "n": 36,
+          "status": "ok"
+        },
+        "effect_size": {
+          "epsilon_squared": 0.8109,
+          "note": "effect size for Kruskal-Wallis; CI not distribution-free",
+          "status": "ok"
+        },
+        "posthoc": {
+          "comparisons": [
+            {
+              "a": "N",
+              "b": "S",
+              "test": "mann_whitney_u",
+              "p": 0.000795824,
+              "U": 121.0,
+              "rank_biserial": 0.8333,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.000796,
+              "significant_after_correction": true
+            },
+            {
+              "a": "N",
+              "b": "W",
+              "test": "mann_whitney_u",
+              "p": 5.00147e-05,
+              "U": 1.0,
+              "rank_biserial": -0.986,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 0.0001,
+              "significant_after_correction": true
+            },
+            {
+              "a": "S",
+              "b": "W",
+              "test": "mann_whitney_u",
+              "p": 2.49287e-05,
+              "U": 0.0,
+              "rank_biserial": -1.0,
+              "direction": "positive means a tends to be larger",
+              "p_holm": 7.5e-05,
+              "significant_after_correction": true
+            }
+          ],
+          "correction": "holm",
+          "alpha": 0.05,
+          "n_comparisons": 3
+        },
+        "sensitivity": {
+          "n_rows_excluded": 2,
+          "test": "oneway_anova",
+          "p": 1.9241e-12,
+          "p_full_data": 5.68929e-07,
+          "conclusion_changes": false,
+          "note": "同一检验在剔除 IQR 规则标记的离群行后重算；结论是否翻转由此判断"
+        },
+        "p_after_family_correction": 1.13786e-06
+      },
+      {
+        "outcome": "nitrate_mg_L",
+        "group": "site_code",
+        "chosen_test": "oneway_anova",
+        "why": "all groups normal and equal variance",
+        "levels": [
+          "N",
+          "S",
+          "W"
+        ],
+        "n_per_group": {
+          "N": 12,
+          "S": 12,
+          "W": 12
+        },
+        "assumption_check": [
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.88875,
+            "p": 0.11355,
+            "n": 12,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.948718,
+            "p": 0.618319,
+            "n": 12,
+            "status": "ok"
+          },
+          {
+            "test": "shapiro_wilk",
+            "statistic": 0.952664,
+            "p": 0.676193,
+            "n": 12,
+            "status": "ok"
+          }
+        ],
+        "variance_check": {
+          "test": "levene_brown_forsythe",
+          "statistic": 0.42377,
+          "p": 0.658086,
+          "status": "ok",
+          "groups": [
+            12,
+            12,
+            12
+          ]
+        },
+        "status": "ok",
+        "test": {
+          "test": "oneway_anova",
+          "F": 93.9149,
+          "df1": 2,
+          "df2": 33,
+          "p": 2.39071e-14,
+          "status": "ok"
+        },
+        "effect_size": {
+          "eta_squared": 0.8506,
+          "omega_squared": 0.8377,
+          "ci_low": 0.788322,
+          "ci_high": 0.919927,
+          "ci_method": "bootstrap percentile (B=2000)",
+          "status": "ok"
+        },
+        "posthoc": {
+          "comparisons": [
+            {
+              "a": "N",
+              "b": "S",
+              "test": "welch_t",
+              "p": 4.19917e-10,
+              "t": -10.7523,
+              "df": 21.46,
+              "mean_diff": -2.564167,
+              "ci_low": -6.817245,
+              "ci_high": -3.470599,
+              "cohen_d": -4.3896,
+              "hedges_g": -4.2383,
+              "p_holm": 0.0,
+              "significant_after_correction": true
+            },
+            {
+              "a": "N",
+              "b": "W",
+              "test": "welch_t",
+              "p": 0.0122979,
+              "t": 2.729,
+              "df": 21.85,
+              "mean_diff": 0.730833,
+              "ci_low": 0.332435,
+              "ci_high": 2.213139,
+              "cohen_d": 1.1141,
+              "hedges_g": 1.0757,
+              "p_holm": 0.012298,
+              "significant_after_correction": true
+            },
+            {
+              "a": "S",
+              "b": "W",
+              "test": "welch_t",
+              "p": 1.46867e-11,
+              "t": 13.1577,
+              "df": 20.83,
+              "mean_diff": 3.295,
+              "ci_low": 4.076223,
+              "ci_high": 8.516642,
+              "cohen_d": 5.3716,
+              "hedges_g": 5.1864,
+              "p_holm": 0.0,
+              "significant_after_correction": true
+            }
+          ],
+          "correction": "holm",
+          "alpha": 0.05,
+          "n_comparisons": 3
+        },
+        "sensitivity": {
+          "n_rows_excluded": 2,
+          "test": "oneway_anova",
+          "p": 1.13657e-14,
+          "p_full_data": 2.39071e-14,
+          "conclusion_changes": false,
+          "note": "同一检验在剔除 IQR 规则标记的离群行后重算；结论是否翻转由此判断"
+        },
+        "p_after_family_correction": 7.17213e-14
+      }
+    ],
+    "correction": "holm",
+    "alpha": 0.05
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "box_panel",
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig1_box.pdf",
+          "bytes": 16288,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig1_box.png",
+          "bytes": 66314,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**pH, hardness_mg_L 按 site_code 的分布** 箱体为四分位距、须为 1.5×IQR，点为原始观测，刻度下标注每组 n。横轴为 site_code，纵轴为变量（含单位）。",
+      "n": {
+        "pH": 37,
+        "hardness_mg_L": 37
+      }
+    },
+    {
+      "id": "fig2",
+      "kind": "scatter",
+      "files": [
+        {
+          "format": "pdf",
+          "file": "fig2_scatter.pdf",
+          "bytes": 12456,
+          "dpi": null,
+          "vector": true
+        },
+        {
+          "format": "png",
+          "file": "fig2_scatter.png",
+          "bytes": 54690,
+          "dpi": 300,
+          "vector": false
+        }
+      ],
+      "caption": "**hardness_mg_L 对 pH 的散点** 每点为一条记录（n=35），虚线为最小二乘拟合，标注 Pearson r 与 p。",
+      "n": {
+        "all": 35
+      }
+    }
+  ],
+  "chart_selection": {
+    "profile": {
+      "n_rows": 37,
+      "n_numeric": 4,
+      "numeric_columns": [
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L",
+        "elevation_m"
+      ],
+      "categorical_columns": [
+        "site_code",
+        "sampling_date",
+        "site_name",
+        "climate"
+      ],
+      "group": "site_code",
+      "n_levels": 3,
+      "min_per_level": 12
+    },
+    "decisions": [
+      {
+        "figure": "fig1",
+        "kind": "box_panel",
+        "data_shape": {
+          "group": "site_code",
+          "levels": 3,
+          "outcomes": 4,
+          "min_per_level": 12
+        },
+        "reason": "3 个分组水平、每组至少 12 个观测，要比较的是分布的差异 → 箱线面板（原始点 + 每组 n）",
+        "rule": {
+          "when": "2-8 group levels x numeric outcome, >=2 observations per level",
+          "not_when": "no grouping column, or a level has fewer than 2 observations (then report the counts instead)",
+          "shows": "median, IQR, 1.5xIQR whiskers, every observation as a point, n per level"
+        }
+      },
+      {
+        "figure": "fig2",
+        "kind": "scatter",
+        "data_shape": {
+          "x": "pH",
+          "y": "hardness_mg_L",
+          "n_rows": 37
+        },
+        "reason": "两个连续变量、n=37 → 散点加最小二乘线，标注 Pearson r 与 p",
+        "rule": {
+          "when": "two numeric columns, n >= 10 complete pairs",
+          "not_when": "either variable is categorical, or n < 10 (a table is clearer)",
+          "shows": "one point per record, least-squares line, Pearson r and p"
+        }
+      }
+    ],
+    "note": "图型由数据形态按 chart_select.RULES 选出，每条决定都带理由与不适用情形"
+  },
+  "narrative": {
+    "CONCLUSIONS": "- `elevation_m`：在每个组内取值恒定（多为查表字段），不做组间检验。\n- `pH`：kruskal_wallis，p = 3.35e-05，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `hardness_mg_L`：kruskal_wallis，p = 5.69e-07，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `nitrate_mg_L`：oneway_anova，p = 2.39e-14，在 α=0.05 下差异有统计学意义（选择依据：all groups normal and equal variance）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- 以上均为观测数据的关联，不是因果结论；统计显著不等于实际意义。",
+    "UNCERTAINTY": "- `pH` 有 1 个缺失值，按完整病例分析，n 会相应减少。\n- `hardness_mg_L` 有 1 个缺失值，按完整病例分析，n 会相应减少。\n- `nitrate_mg_L` 有 1 个缺失值，按完整病例分析，n 会相应减少。\n- 删除 1 条整行重复记录（口径：所有列完全相同）。\n- 单位来自列名解析，未在列名中出现的单位需要人工对照数据字典确认。",
+    "ALIGNMENT": "- 表 `site_lookup.csv` 以 `site_code` 为主键左连接，新增列 site_name, climate, elevation_m；未匹配 0 行。",
+    "CHART_CHOICES": "- `box_panel`（→ fig1）：3 个分组水平、每组至少 12 个观测，要比较的是分布的差异 → 箱线面板（原始点 + 每组 n）。不适用情形：no grouping column, or a level has fewer than 2 observations (then report the counts instead)。\n- `scatter`（→ fig2）：两个连续变量、n=37 → 散点加最小二乘线，标注 Pearson r 与 p。不适用情形：either variable is categorical, or n < 10 (a table is clearer)。",
+    "REPRO": "- 环境：Python 3.12.4 · numpy 2.3.2 · pandas 2.3.1 · matplotlib 3.10.9 · seed 20240101\n- 命令：`python3 /skills/weekly-skill/scripts/pipeline.py --input-dir /input -o /app/output --pretty`\n- 步骤状态与断点：`/app/work/state.json`、台账 `ledger.json`\n- 中间结果：`tables/descriptive.csv`、`figures/*.pdf|png`、`report.md`\n- 报告中的每个数字都能在 `result.json` 的 `report.numbers` 里找到来源路径。"
+  },
+  "report": {
+    "path": "report.md",
+    "n_characters": 6640,
+    "headline": "38 行输入、37 行用于分析，完成 4 个组间比较。",
+    "numbers": [
+      {
+        "key": "n_rows_in",
+        "value": 38,
+        "text": "38",
+        "source": "cleaning.n_rows_in",
+        "label": "输入行数"
+      },
+      {
+        "key": "n_rows_out",
+        "value": 37,
+        "text": "37",
+        "source": "cleaning.n_rows_after_dedup",
+        "label": "清洗后行数"
+      },
+      {
+        "key": "n_dups",
+        "value": 1,
+        "text": "1",
+        "source": "cleaning.n_duplicate_rows",
+        "label": "去除的重复行"
+      },
+      {
+        "key": "n_missing_total",
+        "value": 3,
+        "text": "3",
+        "source": "cleaning.per_column#sum",
+        "label": "缺失单元格数"
+      },
+      {
+        "key": "n_tables",
+        "value": 2,
+        "text": "2",
+        "source": "import.tables_found",
+        "label": "读入表数"
+      },
+      {
+        "key": "n_dict_fields",
+        "value": 6,
+        "text": "6",
+        "source": "data_dictionary.n_fields",
+        "label": "数据字典字段数"
+      },
+      {
+        "key": "n_documented",
+        "value": 6,
+        "text": "6",
+        "source": "data_dictionary.n_documented",
+        "label": "被数据字典覆盖的列"
+      },
+      {
+        "key": "n_undocumented",
+        "value": 0,
+        "text": "0",
+        "source": "data_dictionary.n_undocumented",
+        "label": "数据字典未覆盖的列"
+      },
+      {
+        "key": "n_violations",
+        "value": 1,
+        "text": "1",
+        "source": "quality_control.dictionary_check.n_violations",
+        "label": "约束违反项"
+      },
+      {
+        "key": "n_rows_violating",
+        "value": 1,
+        "text": "1",
+        "source": "quality_control.dictionary_check.rows_affected",
+        "label": "涉及约束违反的行"
+      },
+      {
+        "key": "n_outlier_rows",
+        "value": 2,
+        "text": "2",
+        "source": "quality_control.outlier_flag.n_flagged_rows",
+        "label": "被标记离群的行"
+      },
+      {
+        "key": "n_outlier_cells",
+        "value": 2,
+        "text": "2",
+        "source": "quality_control.outlier_flag.n_flagged_cells",
+        "label": "被标记离群的单元格"
+      },
+      {
+        "key": "n_figures",
+        "value": 2,
+        "text": "2",
+        "source": "figures",
+        "label": "图件数"
+      },
+      {
+        "key": "n_comparisons",
+        "value": 4,
+        "text": "4",
+        "source": "inference.group_comparisons",
+        "label": "比较数"
+      },
+      {
+        "key": "p_1",
+        "value": 3.34682e-05,
+        "text": "3.34682e-05",
+        "source": "inference.group_comparisons[1].test.p",
+        "label": "pH p"
+      },
+      {
+        "key": "stat_1",
+        "value": 20.6098,
+        "text": "20.6098",
+        "source": "inference.group_comparisons[1].test.H",
+        "label": "pH 统计量"
+      },
+      {
+        "key": "es_1",
+        "value": 0.5639,
+        "text": "0.5639",
+        "source": "inference.group_comparisons[1].effect_size.epsilon_squared",
+        "label": "pH 效应量"
+      },
+      {
+        "key": "padj_1",
+        "value": 3.34682e-05,
+        "text": "3.34682e-05",
+        "source": "inference.group_comparisons[1].p_after_family_correction",
+        "label": "pH 校正后 p"
+      },
+      {
+        "key": "p_2",
+        "value": 5.68929e-07,
+        "text": "5.68929e-07",
+        "source": "inference.group_comparisons[2].test.p",
+        "label": "hardness_mg_L p"
+      },
+      {
+        "key": "stat_2",
+        "value": 28.759,
+        "text": "28.759",
+        "source": "inference.group_comparisons[2].test.H",
+        "label": "hardness_mg_L 统计量"
+      },
+      {
+        "key": "es_2",
+        "value": 0.8109,
+        "text": "0.8109",
+        "source": "inference.group_comparisons[2].effect_size.epsilon_squared",
+        "label": "hardness_mg_L 效应量"
+      },
+      {
+        "key": "padj_2",
+        "value": 1.13786e-06,
+        "text": "1.13786e-06",
+        "source": "inference.group_comparisons[2].p_after_family_correction",
+        "label": "hardness_mg_L 校正后 p"
+      },
+      {
+        "key": "p_3",
+        "value": 2.39071e-14,
+        "text": "2.39071e-14",
+        "source": "inference.group_comparisons[3].test.p",
+        "label": "nitrate_mg_L p"
+      },
+      {
+        "key": "stat_3",
+        "value": 93.9149,
+        "text": "93.9149",
+        "source": "inference.group_comparisons[3].test.F",
+        "label": "nitrate_mg_L 统计量"
+      },
+      {
+        "key": "es_3",
+        "value": 0.8506,
+        "text": "0.8506",
+        "source": "inference.group_comparisons[3].effect_size.eta_squared",
+        "label": "nitrate_mg_L 效应量"
+      },
+      {
+        "key": "padj_3",
+        "value": 7.17213e-14,
+        "text": "7.17213e-14",
+        "source": "inference.group_comparisons[3].p_after_family_correction",
+        "label": "nitrate_mg_L 校正后 p"
+      }
+    ]
+  },
+  "selfcheck": {
+    "ok": true,
+    "problems": [],
+    "checked": 32
+  },
+  "uncertainty": [
+    {
+      "item": "units",
+      "reason": "units taken from the data dictionary where declared",
+      "needs_human_confirmation": true
+    },
+    {
+      "item": "causality",
+      "reason": "associations only, no causal claim"
+    }
+  ],
+  "errors": [],
+  "sources": [
+    {
+      "path": "examples/demo_case/case.json",
+      "bytes": 365
+    },
+    {
+      "path": "examples/demo_case/data_dictionary.csv",
+      "bytes": 477
+    },
+    {
+      "path": "examples/demo_case/measurements.csv",
+      "bytes": 1303
+    },
+    {
+      "path": "examples/demo_case/site_lookup.csv",
+      "bytes": 93
+    },
+    {
+      "path": "examples/demo_case/task.md",
+      "bytes": 331
+    }
+  ],
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "2.3.2",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.9",
+    "seed": 20240101,
+    "skill_version": "2.0",
+    "seconds": 1.32
+  },
+  "task": {
+    "n_characters": 165,
+    "columns_mentioned": [],
+    "group_columns_mentioned": [],
+    "n_sentences": 15,
+    "n_asks": 2,
+    "asks": [
+      "csv 走完整分析链（demo）：",
+      "描述统计与分组比较（先检查假设）"
+    ],
+    "outputs_mentioned": [
+      "report"
+    ],
+    "first_line": "对 measurements.csv 与 site_lookup.csv 走完整分析链（demo）：",
+    "source": "task.md"
+  },
+  "change_log": [
+    {
+      "step": "import",
+      "action": "ok",
+      "reason": "read ['measurements.csv', 'site_lookup.csv'] table(s)"
+    },
+    {
+      "step": "dictionary",
+      "action": "ok",
+      "reason": "6 field definition(s) read, 6 of 6 columns documented"
+    },
+    {
+      "step": "align",
+      "action": "ok",
+      "reason": "1 join(s), 0 unmapped table(s)"
+    },
+    {
+      "step": "clean",
+      "action": "ok",
+      "reason": "missing tokens -> NaN (1 duplicate rows dropped), separator conventions resolved explicitly, 3 missing code(s) from the dictionary"
+    },
+    {
+      "step": "qc",
+      "action": "ok",
+      "reason": "1 constraint violation(s) (flag only), 2 row(s) flagged as outliers (kept)"
+    },
+    {
+      "step": "describe",
+      "action": "ok",
+      "reason": "descriptive statistics, no imputation"
+    },
+    {
+      "step": "infer",
+      "action": "ok",
+      "reason": "Shapiro + Levene decide the test, Holm correction across the family"
+    },
+    {
+      "step": "figures",
+      "action": "ok",
+      "reason": "chart types chosen by rules: box_panel, scatter, vector PDF + 300 dpi PNG"
+    },
+    {
+      "step": "report",
+      "action": "ok",
+      "reason": "numbers injected from the registry, not typed"
+    },
+    {
+      "step": "contract",
+      "action": "ok",
+      "reason": "—"
+    },
+    {
+      "step": "verify",
+      "action": "ok",
+      "reason": "ledger arithmetic, report numbers, recomputation"
+    }
+  ],
+  "output_contract": {
+    "case_id": "demo-pipeline-001",
+    "status": "success",
+    "summary": "measurements.csv: 38 rows -> 37; 4 comparisons; 2 figures; report with 26 traceable numbers",
+    "report": {
+      "path": "report.md",
+      "n_characters": 6640,
+      "headline": "38 行输入、37 行用于分析，完成 4 个组间比较。",
+      "numbers": [
+        {
+          "key": "n_rows_in",
+          "value": 38,
+          "text": "38",
+          "source": "cleaning.n_rows_in",
+          "label": "输入行数"
+        },
+        {
+          "key": "n_rows_out",
+          "value": 37,
+          "text": "37",
+          "source": "cleaning.n_rows_after_dedup",
+          "label": "清洗后行数"
+        },
+        {
+          "key": "n_dups",
+          "value": 1,
+          "text": "1",
+          "source": "cleaning.n_duplicate_rows",
+          "label": "去除的重复行"
+        },
+        {
+          "key": "n_missing_total",
+          "value": 3,
+          "text": "3",
+          "source": "cleaning.per_column#sum",
+          "label": "缺失单元格数"
+        },
+        {
+          "key": "n_tables",
+          "value": 2,
+          "text": "2",
+          "source": "import.tables_found",
+          "label": "读入表数"
+        },
+        {
+          "key": "n_dict_fields",
+          "value": 6,
+          "text": "6",
+          "source": "data_dictionary.n_fields",
+          "label": "数据字典字段数"
+        },
+        {
+          "key": "n_documented",
+          "value": 6,
+          "text": "6",
+          "source": "data_dictionary.n_documented",
+          "label": "被数据字典覆盖的列"
+        },
+        {
+          "key": "n_undocumented",
+          "value": 0,
+          "text": "0",
+          "source": "data_dictionary.n_undocumented",
+          "label": "数据字典未覆盖的列"
+        },
+        {
+          "key": "n_violations",
+          "value": 1,
+          "text": "1",
+          "source": "quality_control.dictionary_check.n_violations",
+          "label": "约束违反项"
+        },
+        {
+          "key": "n_rows_violating",
+          "value": 1,
+          "text": "1",
+          "source": "quality_control.dictionary_check.rows_affected",
+          "label": "涉及约束违反的行"
+        },
+        {
+          "key": "n_outlier_rows",
+          "value": 2,
+          "text": "2",
+          "source": "quality_control.outlier_flag.n_flagged_rows",
+          "label": "被标记离群的行"
+        },
+        {
+          "key": "n_outlier_cells",
+          "value": 2,
+          "text": "2",
+          "source": "quality_control.outlier_flag.n_flagged_cells",
+          "label": "被标记离群的单元格"
+        },
+        {
+          "key": "n_figures",
+          "value": 2,
+          "text": "2",
+          "source": "figures",
+          "label": "图件数"
+        },
+        {
+          "key": "n_comparisons",
+          "value": 4,
+          "text": "4",
+          "source": "inference.group_comparisons",
+          "label": "比较数"
+        },
+        {
+          "key": "p_1",
+          "value": 3.34682e-05,
+          "text": "3.34682e-05",
+          "source": "inference.group_comparisons[1].test.p",
+          "label": "pH p"
+        },
+        {
+          "key": "stat_1",
+          "value": 20.6098,
+          "text": "20.6098",
+          "source": "inference.group_comparisons[1].test.H",
+          "label": "pH 统计量"
+        },
+        {
+          "key": "es_1",
+          "value": 0.5639,
+          "text": "0.5639",
+          "source": "inference.group_comparisons[1].effect_size.epsilon_squared",
+          "label": "pH 效应量"
+        },
+        {
+          "key": "padj_1",
+          "value": 3.34682e-05,
+          "text": "3.34682e-05",
+          "source": "inference.group_comparisons[1].p_after_family_correction",
+          "label": "pH 校正后 p"
+        },
+        {
+          "key": "p_2",
+          "value": 5.68929e-07,
+          "text": "5.68929e-07",
+          "source": "inference.group_comparisons[2].test.p",
+          "label": "hardness_mg_L p"
+        },
+        {
+          "key": "stat_2",
+          "value": 28.759,
+          "text": "28.759",
+          "source": "inference.group_comparisons[2].test.H",
+          "label": "hardness_mg_L 统计量"
+        },
+        {
+          "key": "es_2",
+          "value": 0.8109,
+          "text": "0.8109",
+          "source": "inference.group_comparisons[2].effect_size.epsilon_squared",
+          "label": "hardness_mg_L 效应量"
+        },
+        {
+          "key": "padj_2",
+          "value": 1.13786e-06,
+          "text": "1.13786e-06",
+          "source": "inference.group_comparisons[2].p_after_family_correction",
+          "label": "hardness_mg_L 校正后 p"
+        },
+        {
+          "key": "p_3",
+          "value": 2.39071e-14,
+          "text": "2.39071e-14",
+          "source": "inference.group_comparisons[3].test.p",
+          "label": "nitrate_mg_L p"
+        },
+        {
+          "key": "stat_3",
+          "value": 93.9149,
+          "text": "93.9149",
+          "source": "inference.group_comparisons[3].test.F",
+          "label": "nitrate_mg_L 统计量"
+        },
+        {
+          "key": "es_3",
+          "value": 0.8506,
+          "text": "0.8506",
+          "source": "inference.group_comparisons[3].effect_size.eta_squared",
+          "label": "nitrate_mg_L 效应量"
+        },
+        {
+          "key": "padj_3",
+          "value": 7.17213e-14,
+          "text": "7.17213e-14",
+          "source": "inference.group_comparisons[3].p_after_family_correction",
+          "label": "nitrate_mg_L 校正后 p"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "id": "fig1",
+        "kind": "box_panel",
+        "files": [
+          {
+            "format": "pdf",
+            "file": "fig1_box.pdf",
+            "bytes": 16288,
+            "dpi": null,
+            "vector": true
+          },
+          {
+            "format": "png",
+            "file": "fig1_box.png",
+            "bytes": 66314,
+            "dpi": 300,
+            "vector": false
+          }
+        ],
+        "caption": "**pH, hardness_mg_L 按 site_code 的分布** 箱体为四分位距、须为 1.5×IQR，点为原始观测，刻度下标注每组 n。横轴为 site_code，纵轴为变量（含单位）。",
+        "n": {
+          "pH": 37,
+          "hardness_mg_L": 37
+        }
+      },
+      {
+        "id": "fig2",
+        "kind": "scatter",
+        "files": [
+          {
+            "format": "pdf",
+            "file": "fig2_scatter.pdf",
+            "bytes": 12456,
+            "dpi": null,
+            "vector": true
+          },
+          {
+            "format": "png",
+            "file": "fig2_scatter.png",
+            "bytes": 54690,
+            "dpi": 300,
+            "vector": false
+          }
+        ],
+        "caption": "**hardness_mg_L 对 pH 的散点** 每点为一条记录（n=35），虚线为最小二乘拟合，标注 Pearson r 与 p。",
+        "n": {
+          "all": 35
+        }
+      }
+    ],
+    "steps": [
+      {
+        "step": "import",
+        "status": "ok",
+        "rows_in": null,
+        "rows_out": 38,
+        "rows_dropped": null,
+        "rules": [
+          "read ['measurements.csv', 'site_lookup.csv'] table(s)"
+        ],
+        "seconds": 0.257,
+        "error": null
+      },
+      {
+        "step": "dictionary",
+        "status": "ok",
+        "rows_in": 38,
+        "rows_out": null,
+        "rows_dropped": null,
+        "rules": [
+          "6 field definition(s) read",
+          "6 of 6 columns documented"
+        ],
+        "seconds": 0.013,
+        "error": null
+      },
+      {
+        "step": "align",
+        "status": "ok",
+        "rows_in": null,
+        "rows_out": 38,
+        "rows_dropped": null,
+        "rules": [
+          "1 join(s)",
+          "0 unmapped table(s)"
+        ],
+        "seconds": 0.003,
+        "error": null
+      },
+      {
+        "step": "clean",
+        "status": "ok",
+        "rows_in": 38,
+        "rows_out": 37,
+        "rows_dropped": 1,
+        "rules": [
+          "missing tokens -> NaN (1 duplicate rows dropped)",
+          "separator conventions resolved explicitly",
+          "3 missing code(s) from the dictionary"
+        ],
+        "seconds": 0.013,
+        "error": null
+      },
+      {
+        "step": "qc",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "1 constraint violation(s) (flag only)",
+          "2 row(s) flagged as outliers (kept)"
+        ],
+        "seconds": 0.005,
+        "error": null
+      },
+      {
+        "step": "describe",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "descriptive statistics, no imputation"
+        ],
+        "seconds": 0.01,
+        "error": null
+      },
+      {
+        "step": "infer",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "Shapiro + Levene decide the test",
+          "Holm correction across the family"
+        ],
+        "seconds": 0.155,
+        "error": null
+      },
+      {
+        "step": "figures",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "chart types chosen by rules: box_panel, scatter",
+          "vector PDF + 300 dpi PNG"
+        ],
+        "seconds": 0.786,
+        "error": null
+      },
+      {
+        "step": "report",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "numbers injected from the registry, not typed"
+        ],
+        "seconds": 0.0,
+        "error": null
+      },
+      {
+        "step": "contract",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [],
+        "seconds": 0.063,
+        "error": null
+      },
+      {
+        "step": "verify",
+        "status": "ok",
+        "rows_in": 37,
+        "rows_out": 37,
+        "rows_dropped": 0,
+        "rules": [
+          "ledger arithmetic, report numbers, recomputation"
+        ],
+        "seconds": 0.001,
+        "error": null
+      }
+    ],
+    "data_dictionary": {
+      "available": true,
+      "source": "data_dictionary.csv",
+      "format": "csv",
+      "n_fields": 6,
+      "fields": [
+        {
+          "column": "sample_id",
+          "label": "样品编号",
+          "unit": "",
+          "type": "text",
+          "min": null,
+          "max": null,
+          "values": [],
+          "missing_codes": [
+            "NA",
+            "空"
+          ],
+          "required": true,
+          "description": "唯一采样编号"
+        },
+        {
+          "column": "site_code",
+          "label": "样点代码",
+          "unit": "",
+          "type": "text",
+          "min": null,
+          "max": null,
+          "values": [
+            "N",
+            "S",
+            "W"
+          ],
+          "missing_codes": [
+            "NA"
+          ],
+          "required": true,
+          "description": "野外样点代码（查表键）"
+        },
+        {
+          "column": "sampling_date",
+          "label": "采样日期",
+          "unit": "",
+          "type": "date",
+          "min": null,
+          "max": null,
+          "values": [],
+          "missing_codes": [
+            "NA"
+          ],
+          "required": true,
+          "description": "YYYY-MM-DD"
+        },
+        {
+          "column": "pH",
+          "label": "酸碱度",
+          "unit": "SU",
+          "type": "numeric",
+          "min": 0.0,
+          "max": 14.0,
+          "values": [],
+          "missing_codes": [
+            "NA",
+            "-999"
+          ],
+          "required": false,
+          "description": "水样 pH 现场测定"
+        },
+        {
+          "column": "hardness_mg_L",
+          "label": "总硬度",
+          "unit": "mg/L",
+          "type": "numeric",
+          "min": 0.0,
+          "max": 2000.0,
+          "values": [],
+          "missing_codes": [
+            "NA",
+            "-999"
+          ],
+          "required": false,
+          "description": "EDTA 滴定法"
+        },
+        {
+          "column": "nitrate_mg_L",
+          "label": "硝酸盐浓度",
+          "unit": "mg/L",
+          "type": "numeric",
+          "min": 0.0,
+          "max": 500.0,
+          "values": [],
+          "missing_codes": [
+            "NA",
+            "-999"
+          ],
+          "required": false,
+          "description": "离子色谱法"
+        }
+      ],
+      "documented": [
+        "sample_id",
+        "site_code",
+        "sampling_date",
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L"
+      ],
+      "undocumented": [],
+      "n_documented": 6,
+      "n_undocumented": 0,
+      "unused_entries": [],
+      "missing_codes": [
+        "-999",
+        "NA",
+        "空"
+      ],
+      "units": {
+        "pH": "SU",
+        "hardness_mg_L": "mg/L",
+        "nitrate_mg_L": "mg/L"
+      },
+      "unit_conflicts": []
+    },
+    "quality_control": {
+      "dictionary_check": {
+        "fields_checked": [
+          "hardness_mg_L",
+          "nitrate_mg_L",
+          "pH",
+          "sample_id",
+          "sampling_date",
+          "site_code"
+        ],
+        "per_column": {
+          "sample_id": {
+            "label": "样品编号",
+            "unit": "",
+            "role": "text",
+            "n_rows": 37,
+            "required_missing": 0,
+            "n_out_of_range": 0,
+            "n_out_of_domain": 0
+          },
+          "site_code": {
+            "label": "样点代码",
+            "unit": "",
+            "role": "text",
+            "n_rows": 37,
+            "required_missing": 0,
+            "n_out_of_range": 0,
+            "allowed_values": [
+              "N",
+              "S",
+              "W"
+            ],
+            "n_out_of_domain": 0
+          },
+          "sampling_date": {
+            "label": "采样日期",
+            "unit": "",
+            "role": "date",
+            "n_rows": 37,
+            "required_missing": 0,
+            "n_out_of_range": 0,
+            "n_out_of_domain": 0
+          },
+          "pH": {
+            "label": "酸碱度",
+            "unit": "SU",
+            "role": "numeric",
+            "n_rows": 37,
+            "range": [
+              0.0,
+              14.0
+            ],
+            "n_out_of_range": 1,
+            "n_out_of_domain": 0
+          },
+          "hardness_mg_L": {
+            "label": "总硬度",
+            "unit": "mg/L",
+            "role": "numeric",
+            "n_rows": 37,
+            "range": [
+              0.0,
+              2000.0
+            ],
+            "n_out_of_range": 0,
+            "n_out_of_domain": 0
+          },
+          "nitrate_mg_L": {
+            "label": "硝酸盐浓度",
+            "unit": "mg/L",
+            "role": "numeric",
+            "n_rows": 37,
+            "range": [
+              0.0,
+              500.0
+            ],
+            "n_out_of_range": 0,
+            "n_out_of_domain": 0
+          }
+        },
+        "violations": [
+          {
+            "column": "pH",
+            "rule": "out_of_range",
+            "n": 1,
+            "range": [
+              0.0,
+              14.0
+            ],
+            "examples": [
+              15.4
+            ],
+            "detail": "1 value(s) outside [0.0, 14.0]"
+          }
+        ],
+        "n_violations": 1,
+        "rows_affected": 1,
+        "rules": [
+          "required_missing",
+          "out_of_range",
+          "out_of_domain",
+          "unit_conflict"
+        ],
+        "mutated_data": false
+      },
+      "outlier_flag": {
+        "rule": {
+          "method": "tukey_iqr",
+          "k": 1.5,
+          "formula": "value < Q1 - 1.5*IQR or value > Q3 + 1.5*IQR (per column)",
+          "policy": "flag_not_remove"
+        },
+        "per_column": {
+          "pH": {
+            "n": 36,
+            "n_flagged": 1,
+            "bounds": [
+              5.5,
+              8.98
+            ],
+            "q1": 6.805,
+            "q3": 7.675,
+            "iqr": 0.87,
+            "examples": [
+              15.4
+            ],
+            "rows": [
+              36
+            ]
+          },
+          "hardness_mg_L": {
+            "n": 36,
+            "n_flagged": 1,
+            "bounds": [
+              24.7625,
+              235.4625
+            ],
+            "q1": 103.775,
+            "q3": 156.45,
+            "iqr": 52.675,
+            "examples": [
+              1480.0
+            ],
+            "rows": [
+              20
+            ]
+          },
+          "nitrate_mg_L": {
+            "n": 36,
+            "n_flagged": 0,
+            "bounds": [
+              -1.8875,
+              9.7925
+            ],
+            "q1": 2.4925,
+            "q3": 5.4125,
+            "iqr": 2.92,
+            "examples": [],
+            "rows": []
+          },
+          "elevation_m": {
+            "n": 37,
+            "n_flagged": 0,
+            "bounds": [
+              10.0,
+              250.0
+            ],
+            "q1": 100.0,
+            "q3": 160.0,
+            "iqr": 60.0,
+            "examples": [],
+            "rows": []
+          }
+        },
+        "n_flagged_cells": 2,
+        "n_flagged_rows": 2,
+        "flagged_row_index": [
+          20,
+          36
+        ],
+        "note": "outliers are flagged, not removed; the sensitivity re-test in the inference step shows whether excluding them changes the conclusion"
+      },
+      "coverage_final": {
+        "n_documented": 6,
+        "n_undocumented": 3,
+        "undocumented": [
+          "site_name",
+          "climate",
+          "elevation_m"
+        ],
+        "documented": [
+          "sample_id",
+          "site_code",
+          "sampling_date",
+          "pH",
+          "hardness_mg_L",
+          "nitrate_mg_L"
+        ]
+      },
+      "n_rows_in": 38,
+      "n_rows_after": 37,
+      "accounting": {
+        "rows_in": 38,
+        "duplicates_dropped": 1,
+        "rows_out": 37,
+        "rows_with_violations": 1,
+        "rows_with_outliers": 2,
+        "rows_removed_by_qc": 0
+      }
+    },
+    "chart_selection": {
+      "profile": {
+        "n_rows": 37,
+        "n_numeric": 4,
+        "numeric_columns": [
+          "pH",
+          "hardness_mg_L",
+          "nitrate_mg_L",
+          "elevation_m"
+        ],
+        "categorical_columns": [
+          "site_code",
+          "sampling_date",
+          "site_name",
+          "climate"
+        ],
+        "group": "site_code",
+        "n_levels": 3,
+        "min_per_level": 12
+      },
+      "decisions": [
+        {
+          "figure": "fig1",
+          "kind": "box_panel",
+          "data_shape": {
+            "group": "site_code",
+            "levels": 3,
+            "outcomes": 4,
+            "min_per_level": 12
+          },
+          "reason": "3 个分组水平、每组至少 12 个观测，要比较的是分布的差异 → 箱线面板（原始点 + 每组 n）",
+          "rule": {
+            "when": "2-8 group levels x numeric outcome, >=2 observations per level",
+            "not_when": "no grouping column, or a level has fewer than 2 observations (then report the counts instead)",
+            "shows": "median, IQR, 1.5xIQR whiskers, every observation as a point, n per level"
+          }
+        },
+        {
+          "figure": "fig2",
+          "kind": "scatter",
+          "data_shape": {
+            "x": "pH",
+            "y": "hardness_mg_L",
+            "n_rows": 37
+          },
+          "reason": "两个连续变量、n=37 → 散点加最小二乘线，标注 Pearson r 与 p",
+          "rule": {
+            "when": "two numeric columns, n >= 10 complete pairs",
+            "not_when": "either variable is categorical, or n < 10 (a table is clearer)",
+            "shows": "one point per record, least-squares line, Pearson r and p"
+          }
+        }
+      ],
+      "note": "图型由数据形态按 chart_select.RULES 选出，每条决定都带理由与不适用情形"
+    },
+    "uncertainty": [
+      {
+        "item": "units",
+        "reason": "units taken from the data dictionary where declared",
+        "needs_human_confirmation": true
+      },
+      {
+        "item": "causality",
+        "reason": "associations only, no causal claim"
+      }
+    ],
+    "answer": {
+      "headline": "38 行输入、37 行用于分析，完成 4 个组间比较。",
+      "summary": "measurements.csv: 38 rows -> 37; 4 comparisons; 2 figures; report with 26 traceable numbers",
+      "key_findings": [
+        "elevation_m（按 site_code 分组）：skipped_group_constant，未做检验。",
+        "pH 在 site_code 各组间（kruskal_wallis），H = 20.6098 (df = 2)，p < 0.001，epsilon_squared = 0.5639。",
+        "hardness_mg_L 在 site_code 各组间（kruskal_wallis），H = 28.759 (df = 2)，p < 0.001，epsilon_squared = 0.8109。",
+        "nitrate_mg_L 在 site_code 各组间（oneway_anova），F(2, 33) = 93.9149，p < 0.001，eta_squared = 0.8506。"
+      ],
+      "caveats": [
+        "units: units taken from the data dictionary where declared",
+        "causality: associations only, no causal claim"
+      ],
+      "open_questions": [
+        "字段约束违反需确认是否订正原始记录：pH（1 项，未修改数据）",
+        "units: units taken from the data dictionary where declared"
+      ],
+      "numbers": {
+        "n_rows_in": "38",
+        "n_rows_out": "37",
+        "n_dups": "1",
+        "n_missing_total": "3",
+        "n_tables": "2",
+        "n_dict_fields": "6",
+        "n_documented": "6",
+        "n_undocumented": "0",
+        "n_violations": "1",
+        "n_rows_violating": "1",
+        "n_outlier_rows": "2",
+        "n_outlier_cells": "2",
+        "n_figures": "2",
+        "n_comparisons": "4",
+        "p_1": "3.34682e-05",
+        "stat_1": "20.6098",
+        "es_1": "0.5639",
+        "padj_1": "3.34682e-05",
+        "p_2": "5.68929e-07",
+        "stat_2": "28.759",
+        "es_2": "0.8109",
+        "padj_2": "1.13786e-06",
+        "p_3": "2.39071e-14",
+        "stat_3": "93.9149",
+        "es_3": "0.8506",
+        "padj_3": "7.17213e-14"
+      },
+      "how_to_reproduce": "python3 /skills/weekly-skill/scripts/pipeline.py --input-dir /input -o /app/output --work /app/work --pretty",
+      "where": {
+        "report": "report.md",
+        "result": "result.json",
+        "ledger": "ledger.json"
+      },
+      "note": "assembled from report.headline, inference, quality_control and uncertainty; no new numbers were computed here"
+    },
+    "conclusions": "- `elevation_m`：在每个组内取值恒定（多为查表字段），不做组间检验。\n- `pH`：kruskal_wallis，p = 3.35e-05，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `hardness_mg_L`：kruskal_wallis，p = 5.69e-07，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `nitrate_mg_L`：oneway_anova，p = 2.39e-14，在 α=0.05 下差异有统计学意义（选择依据：all groups normal and equal variance）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- 以上均为观测数据的关联，不是因果结论；统计显著不等于实际意义。",
+    "questions": [
+      "字段约束违反需确认是否订正原始记录：pH（1 项，未修改数据）",
+      "units: units taken from the data dictionary where declared"
+    ],
+    "methods": [
+      "import: read ['measurements.csv', 'site_lookup.csv'] table(s)",
+      "dictionary: 6 field definition(s) read, 6 of 6 columns documented",
+      "align: 1 join(s), 0 unmapped table(s)",
+      "clean: missing tokens -> NaN (1 duplicate rows dropped), separator conventions resolved explicitly, 3 missing code(s) from the dictionary",
+      "qc: 1 constraint violation(s) (flag only), 2 row(s) flagged as outliers (kept)",
+      "describe: descriptive statistics, no imputation",
+      "infer: Shapiro + Levene decide the test, Holm correction across the family",
+      "figures: chart types chosen by rules: box_panel, scatter, vector PDF + 300 dpi PNG",
+      "report: numbers injected from the registry, not typed",
+      "contract: ok",
+      "verify: ledger arithmetic, report numbers, recomputation"
+    ]
+  },
+  "answer": {
+    "headline": "38 行输入、37 行用于分析，完成 4 个组间比较。",
+    "summary": "measurements.csv: 38 rows -> 37; 4 comparisons; 2 figures; report with 26 traceable numbers",
+    "key_findings": [
+      "elevation_m（按 site_code 分组）：skipped_group_constant，未做检验。",
+      "pH 在 site_code 各组间（kruskal_wallis），H = 20.6098 (df = 2)，p < 0.001，epsilon_squared = 0.5639。",
+      "hardness_mg_L 在 site_code 各组间（kruskal_wallis），H = 28.759 (df = 2)，p < 0.001，epsilon_squared = 0.8109。",
+      "nitrate_mg_L 在 site_code 各组间（oneway_anova），F(2, 33) = 93.9149，p < 0.001，eta_squared = 0.8506。"
+    ],
+    "caveats": [
+      "units: units taken from the data dictionary where declared",
+      "causality: associations only, no causal claim"
+    ],
+    "open_questions": [
+      "字段约束违反需确认是否订正原始记录：pH（1 项，未修改数据）",
+      "units: units taken from the data dictionary where declared"
+    ],
+    "numbers": {
+      "n_rows_in": "38",
+      "n_rows_out": "37",
+      "n_dups": "1",
+      "n_missing_total": "3",
+      "n_tables": "2",
+      "n_dict_fields": "6",
+      "n_documented": "6",
+      "n_undocumented": "0",
+      "n_violations": "1",
+      "n_rows_violating": "1",
+      "n_outlier_rows": "2",
+      "n_outlier_cells": "2",
+      "n_figures": "2",
+      "n_comparisons": "4",
+      "p_1": "3.34682e-05",
+      "stat_1": "20.6098",
+      "es_1": "0.5639",
+      "padj_1": "3.34682e-05",
+      "p_2": "5.68929e-07",
+      "stat_2": "28.759",
+      "es_2": "0.8109",
+      "padj_2": "1.13786e-06",
+      "p_3": "2.39071e-14",
+      "stat_3": "93.9149",
+      "es_3": "0.8506",
+      "padj_3": "7.17213e-14"
+    },
+    "how_to_reproduce": "python3 /skills/weekly-skill/scripts/pipeline.py --input-dir /input -o /app/output --work /app/work --pretty",
+    "where": {
+      "report": "report.md",
+      "result": "result.json",
+      "ledger": "ledger.json"
+    },
+    "note": "assembled from report.headline, inference, quality_control and uncertainty; no new numbers were computed here"
+  },
+  "conclusions": "- `elevation_m`：在每个组内取值恒定（多为查表字段），不做组间检验。\n- `pH`：kruskal_wallis，p = 3.35e-05，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `hardness_mg_L`：kruskal_wallis，p = 5.69e-07，在 α=0.05 下差异有统计学意义（选择依据：non-normal with a small group -> Kruskal-Wallis）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- `nitrate_mg_L`：oneway_anova，p = 2.39e-14，在 α=0.05 下差异有统计学意义（选择依据：all groups normal and equal variance）。\n  事后两两比较 3 对（Holm 校正）中 3 对显著。\n- 以上均为观测数据的关联，不是因果结论；统计显著不等于实际意义。",
+  "questions": [
+    "字段约束违反需确认是否订正原始记录：pH（1 项，未修改数据）",
+    "units: units taken from the data dictionary where declared"
+  ],
+  "methods": [
+    "import: read ['measurements.csv', 'site_lookup.csv'] table(s)",
+    "dictionary: 6 field definition(s) read, 6 of 6 columns documented",
+    "align: 1 join(s), 0 unmapped table(s)",
+    "clean: missing tokens -> NaN (1 duplicate rows dropped), separator conventions resolved explicitly, 3 missing code(s) from the dictionary",
+    "qc: 1 constraint violation(s) (flag only), 2 row(s) flagged as outliers (kept)",
+    "describe: descriptive statistics, no imputation",
+    "infer: Shapiro + Levene decide the test, Holm correction across the family",
+    "figures: chart types chosen by rules: box_panel, scatter, vector PDF + 300 dpi PNG",
+    "report: numbers injected from the registry, not typed",
+    "contract: ok",
+    "verify: ledger arithmetic, report numbers, recomputation"
+  ],
+  "contract": {
+    "requested": [
+      "case_id",
+      "status",
+      "summary",
+      "report",
+      "figures",
+      "steps",
+      "data_dictionary",
+      "quality_control",
+      "chart_selection",
+      "uncertainty",
+      "answer",
+      "conclusions",
+      "questions",
+      "methods"
+    ],
+    "filled": {
+      "case_id": "already present",
+      "status": "already present",
+      "summary": "already present",
+      "report": "already present",
+      "figures": "already present",
+      "steps": "already present",
+      "data_dictionary": "already present",
+      "quality_control": "already present",
+      "chart_selection": "already present",
+      "uncertainty": "already present",
+      "answer": "generated by pattern /^(answer|answers|response|reply|final_answer|answer_text)$/ (answer)",
+      "conclusions": "alias of narrative.CONCLUSIONS",
+      "questions": "generated by pattern /^(question|questions|open_questions|open_issues|follow_?ups?|pending_questions|next_steps)$/ (questions)",
+      "methods": "generated by pattern /^(methods?|approach|procedure|pipeline|analysis_plan|how|methodology|reasoning_steps)$/ (methods)"
+    },
+    "generated": [
+      "answer",
+      "questions",
+      "methods"
+    ],
+    "missing": [],
+    "unrecognised": []
+  }
+}

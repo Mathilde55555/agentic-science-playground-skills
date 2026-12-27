@@ -1,0 +1,44 @@
+{
+  "language": "zh-en",
+  "n_labels": 4,
+  "n_ok": 4,
+  "n_failed": 0,
+  "failed_ids": [],
+  "all_ok": true,
+  "extra_labels": [],
+  "results": [
+    {
+      "id": "L1",
+      "expected": "温度（°C）\nTemperature (°C)",
+      "observed": "温度（°C）\nTemperature (°C)",
+      "match": true,
+      "similarity": 1.0,
+      "language_ok": true
+    },
+    {
+      "id": "L2",
+      "expected": "速率（µmol/min）\nRate (µmol/min)",
+      "observed": "速率（µmol/min）\nRate (µmol/min)",
+      "match": true,
+      "similarity": 1.0,
+      "language_ok": true
+    },
+    {
+      "id": "L3",
+      "expected": "k = 0.42 ± 0.03 min⁻¹",
+      "observed": "k = 0.42 ± 0.03 min⁻¹",
+      "match": true,
+      "similarity": 1.0,
+      "language_ok": true
+    },
+    {
+      "id": "L4",
+      "expected": "n = 12，p < 0.05\nn = 12, p < 0.05",
+      "observed": "n = 12，p < 0.05\nn = 12, p < 0.05",
+      "match": true,
+      "similarity": 1.0,
+      "language_ok": true
+    }
+  ],
+  "next_action": "done"
+}

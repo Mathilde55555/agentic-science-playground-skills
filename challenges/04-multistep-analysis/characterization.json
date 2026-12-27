@@ -1,0 +1,295 @@
+{
+  "title": "research-pipeline — characterization (v1.0)",
+  "version": "3.0",
+  "capabilities": [
+    "数据字典读取（CSV/TSV/JSON 或 case.json 内联；中英列名别名；range/枚举/缺失码/必填/单位）",
+    "字段约束检查（required_missing / out_of_range / out_of_domain / unit_conflict），只记录不改数据",
+    "离群标记（Tukey 1.5×IQR 逐列，标记不删除；n<8 或 IQR=0 显式跳过）与剔除后敏感性重算",
+    "多表对齐与左连接（查表字段只描述不检验）；SQLite 读取与 SQL 查询日志（sqlite_master/PRAGMA/SELECT）",
+    "清洗：缺失码→NaN（含字典缺失码）、分隔符数值解析、整行去重；每步行数台账",
+    "分组因子挑选规则（2–8 水平、每水平≥2 观测、水平数少者优先）",
+    "假设检查（Shapiro/Levene）→ 选检验；效应量带 bootstrap CI；Holm 校正；事后两两比较",
+    "按数据形态选图（box_panel/scatter/bar_counts/只出表），每条决定带理由与不适用情形",
+    "报告数字注册表：正文数字必须先注册、可回溯到 result.json 字段；数字索引表",
+    "断点续跑 --resume 与失败即停；失败时写出未完成报告",
+    "契约填充（contract_fill.py）：已有键保留、异名键同义词、陌生键按名字模式生成（answer/questions/methods/reproducibility/artifacts/summary）、未识别键给通用兜底；来源写 result.contract",
+    "输入发现：import.inventory 列出每个文件与判定类型；按内容嗅探（SQLite 文件头、首行分隔符），扩展名不认识也读；task.md 解析成 import.task（提到的列/分组线索/问句/点名输出键）",
+    "分组列受任务书影响：_group_col 在'文本列+每水平≥2观测'之后优先任务书点名的分组列"
+  ],
+  "failure_modes": [
+    {
+      "mode": "无任何可读表",
+      "impact": "import 失败，status=failed，写出含失败原因与人工确认项的 report.md",
+      "assessment": "tested"
+    },
+    {
+      "mode": "只有一张表",
+      "impact": "align 记录无需对齐，继续执行",
+      "assessment": "tested"
+    },
+    {
+      "mode": "副表无唯一连接键",
+      "impact": "记冲突、不连接、进 uncertainty",
+      "assessment": "tested"
+    },
+    {
+      "mode": "组内恒定列（查表字段）",
+      "impact": "只做描述统计，标 skipped_group_constant",
+      "assessment": "tested"
+    },
+    {
+      "mode": "某组方差为 0",
+      "impact": "改用秩检验并在 why 记录",
+      "assessment": "tested"
+    },
+    {
+      "mode": "某组 n<2",
+      "impact": "该比较 insufficient_data，不出 p",
+      "assessment": "tested"
+    },
+    {
+      "mode": "数值无法解析",
+      "impact": "计入 n_unparseable 并进 uncertainty",
+      "assessment": "tested"
+    },
+    {
+      "mode": "报告数字与结果不一致",
+      "impact": "verify 报 problems、selfcheck.ok=false、status=partial",
+      "assessment": "tested"
+    },
+    {
+      "mode": "缺 matplotlib",
+      "impact": "figures 步失败，前序步骤与报告仍可产出（partial）",
+      "assessment": "code path only"
+    },
+    {
+      "mode": "SQLite 打不开",
+      "impact": "该库跳过并记 errors，其余表继续",
+      "assessment": "code path only"
+    }
+  ],
+  "empirical_envelope": {
+    "tested_on": [
+      "examples/demo_case（合成两表：measurements.csv 37 行 + site_lookup.csv，含重复/缺失码/分隔符/极端值）",
+      "合成 150x5 与 178x14 单表数据（模拟 iris / wine 结构，仅测稳健性与耗时）"
+    ],
+    "python": "3.12",
+    "dependencies": "numpy, pandas, scipy, matplotlib, Pillow",
+    "runtime_seconds": {
+      "demo_37x6_two_tables": 5.2,
+      "proxy_150x5": 5.7,
+      "proxy_178x14": 13.6
+    },
+    "demo_results": {
+      "steps_ok": 8,
+      "rows_in": 37,
+      "rows_out": 36,
+      "rows_dropped": 1,
+      "joined_tables": 1,
+      "comparisons": 4,
+      "figures": 2,
+      "report_numbers": 18,
+      "report_characters": 4256,
+      "selfcheck": "ok (24 checks)",
+      "verify_pipeline": "ok (39 checks)",
+      "resume_rerun": "8/8 steps resumed from state.json"
+    },
+    "baseline_comparison_demo_only": {
+      "tables_used": {
+        "naive": 1,
+        "skill": 2
+      },
+      "silently_dropped_rows": {
+        "naive": 2,
+        "skill": 0
+      },
+      "nitrate_p": {
+        "naive": 0.376,
+        "skill": 2.66e-15
+      },
+      "assumption_checks": {
+        "naive": "none",
+        "skill": "Shapiro + Levene"
+      },
+      "report_numbers_traceable": {
+        "naive": 0,
+        "skill": 18
+      },
+      "ledger": {
+        "naive": "none",
+        "skill": "8 steps with rows in/out"
+      },
+      "resume": {
+        "naive": "none",
+        "skill": "state.json + --resume"
+      }
+    },
+    "notes": "demo is synthetic and labelled as an example; the three formal fixed cases come from the evaluation platform."
+  },
+  "honesty_policy": [
+    "不填补缺失、不静默删行：每一步的行数变化都进台账",
+    "报告正文数字必须先注册才能渲染，且校验收掉索引小节后比对正文",
+    "失败步骤如实标记 failed，前序产物保留，写出说明原因的未完成报告",
+    "统计显著不等于实际意义；观测数据只报关联"
+  ],
+  "verification": {
+    "unit_tests": [
+      {
+        "file": "tests/test_pipeline.py",
+        "assertions": 94,
+        "status": "pass"
+      }
+    ],
+    "demo": {
+      "kind": "synthetic (official cases not downloadable)",
+      "input": {
+        "measurements.csv": 38,
+        "site_lookup.csv": 3,
+        "data_dictionary.csv": 6
+      },
+      "steps": 11,
+      "all_steps_ok": true,
+      "clean": {
+        "rows_in": 38,
+        "duplicates_dropped": 1,
+        "rows_out": 37
+      },
+      "dictionary": {
+        "available": true,
+        "n_fields": 6,
+        "n_documented": 6,
+        "n_undocumented_after_join": 3,
+        "missing_codes": [
+          "-999",
+          "NA",
+          "空"
+        ]
+      },
+      "qc": {
+        "n_violations": 1,
+        "violation": "pH 15.4 outside [0,14]",
+        "n_rows_with_violations": 1,
+        "n_outlier_rows": 2,
+        "rows_removed_by_qc": 0
+      },
+      "inference": {
+        "group": "site_code",
+        "pH": {
+          "test": "kruskal_wallis",
+          "p": 3.35e-05,
+          "eps2": 0.564,
+          "sens_p": 5.37e-09
+        },
+        "hardness_mg_L": {
+          "test": "kruskal_wallis",
+          "p": 5.69e-07,
+          "eps2": 0.811,
+          "sens_p": 1.92e-12
+        },
+        "nitrate_mg_L": {
+          "test": "oneway_anova",
+          "p": 2.39e-14,
+          "eta2": 0.851,
+          "sens_p": 1.14e-14
+        },
+        "conclusion_changes": false
+      },
+      "figures": {
+        "count": 2,
+        "kinds": [
+          "box_panel",
+          "scatter"
+        ],
+        "dpi": 300,
+        "vector": "pdf"
+      },
+      "report_numbers": 26,
+      "selfcheck": {
+        "ok": true,
+        "checked": 32
+      },
+      "sqlite_path": {
+        "sql_queries": 3,
+        "declared_types": "all TEXT",
+        "steps_ok": true
+      },
+      "verify_checked": 56
+    },
+    "baseline": {
+      "file": "examples/baseline_naive.py",
+      "result": {
+        "tables_used": "1 of 3",
+        "rows": 38,
+        "silently_dropped": 2,
+        "rows_left": 36,
+        "duplicates_kept": 1,
+        "nitrate_anova_p": 0.4054,
+        "figures": 1,
+        "dpi": 100,
+        "traceable_numbers": 0
+      }
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "task download returned datasets: [] and playground data list fails with no SDK Vouch session"
+    },
+    "baseline_agent_comparison": {
+      "status": "not run",
+      "note": "the baseline is a local paragraph/one-shot script, not the platform whiteboard"
+    },
+    "contract_fill": {
+      "requested": [
+        "case_id",
+        "status",
+        "summary",
+        "report",
+        "figures",
+        "steps",
+        "data_dictionary",
+        "quality_control",
+        "chart_selection",
+        "uncertainty",
+        "answer",
+        "conclusions",
+        "questions",
+        "methods"
+      ],
+      "filled": 14,
+      "generated": [
+        "answer",
+        "questions",
+        "methods"
+      ],
+      "aliased": {
+        "conclusions": "narrative.CONCLUSIONS"
+      },
+      "missing": [],
+      "unknown_key_test": {
+        "key": "mystery_key",
+        "result": "generic fallback with note",
+        "unrecognised": [
+          "mystery_key"
+        ]
+      }
+    },
+    "input_discovery": {
+      "inventory_kinds": {
+        "records.dat": "delimited",
+        "warehouse.bin": "sqlite",
+        "task.md": "document",
+        "case.json": "json"
+      },
+      "tables_found": [
+        "records.dat",
+        "warehouse.bin:meas"
+      ],
+      "task_columns_mentioned": [
+        "pH",
+        "site_code"
+      ],
+      "task_group_column": "site_code",
+      "group_used": "site_code",
+      "selfcheck": "PASS"
+    }
+  }
+}

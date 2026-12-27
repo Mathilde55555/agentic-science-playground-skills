@@ -1,0 +1,13 @@
+sample_id,site,sampling_date,pH,NO3_N_mg_L,NH4_N_mg_L,TP_ug_L,TOC_mg_L,__row__,__flags__
+S-01,Río Bravo,2021-03-04,7.2,12.4,0.85,,3.4,2,TP_ug_L:not_detected
+S-02,Río Bravo,2021-03-04,7.5,,,<0.5,2.9,3,NO3_N_mg_L:missing; NH4_N_mg_L:missing; TP_ug_L:censored
+S-03,Lago Sur,2021-03-05,13.6,0.38,0.12,,12,5,pH:out_of_range; TP_ug_L:not_detected
+S-04,Lago Sur,2021-03-05,,0.52,,8.1,2.2,6,pH:invalid_physical; NH4_N_mg_L:missing
+S-05,Río Bravo,2021-03-06,,0.44,0.07,1200,3.1,7,pH:empty
+S-06,Lago Sur,2021-03-06,6.9,,0.05,,2.8,8,NO3_N_mg_L:invalid_physical; TP_ug_L:invalid
+S-07,Río Bravo,2021-03-07,7.1,,0.09,,3,9,NO3_N_mg_L:missing; TP_ug_L:not_detected
+S-08,Lago Sur,2021-03-07,7.8,15.2,0.14,42.5,3.6,10,NH4_N_mg_L:unit_unknown
+S-09,Río Bravo,2021-03-08,7.3,11.9,0.11,22,2.7,11,
+S-10,Lago Sur,2021-03-08,8.1,0.31,<0.02,18.4,2.5,12,NH4_N_mg_L:censored
+S-11,Río Bravo,2021-03-09,7,13.7,0.96,30.1,3.3,13,
+S-12,Lago Sur,2021-03-09,7.4,9.8,0.08,25.6,2.6,14,

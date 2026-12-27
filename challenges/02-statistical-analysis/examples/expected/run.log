@@ -1,0 +1,6 @@
+research-stats 1.1
+python 3.12.4 | numpy 2.3.2 | pandas 2.3.1
+scipy 1.16.1 | seed 20240101
+table sites_demo.csv rows=51 after_dedup=50
+plan {"group": "site", "outcomes": ["pH", "hardness_mg_L", "nitrate_mg_L"], "correlations": true, "alpha": 0.05, "correction": "holm", "posthoc": true}
+selfcheck PASS

@@ -1,0 +1,19 @@
+{
+  "_comment": "Normalised label plan. Use this when /input/case.json uses a schema plan_labels.py does not recognise; fill it by reading the case, then pass --plan.",
+  "case_id": "the-case-id",
+  "language": "zh-en",
+  "source_image": "/input/figure.png",
+  "font": {"family": "original font, or null to keep as is", "size_px": 16, "min_px": 11},
+  "labels": [
+    {
+      "id": "L1",
+      "old": "exact text on the original image",
+      "new": "exact replacement text from the case (English if the case gives one)",
+      "zh": "Chinese line (only when the case asks for zh or zh-en)",
+      "en": "English line (only when the case asks for en or zh-en)",
+      "bbox": [120, 380, 260, 26],
+      "side": "bottom axis | left axis | inside top-left | legend entry ...",
+      "note": ""
+    }
+  ]
+}

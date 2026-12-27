@@ -1,0 +1,25 @@
+{
+  "_comment": "Optional. Put at /input/plan.json or pass --plan. Without it the auto-plan picks a box panel, a scatter, a correlation heatmap and a histogram.",
+  "style": {
+    "width_mm": 89,
+    "height_mm": 65,
+    "dpi": 300,
+    "formats": ["pdf", "png"],
+    "base_font_pt": 8
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "title": "多面板标题（可省略）",
+      "panels": [
+        {"kind": "box", "x": "species", "y": "petal_length_cm", "alpha": 0.05}
+      ]
+    },
+    {"id": "fig2", "kind": "scatter", "x": "sepal_length_cm", "y": "petal_width_cm", "group": "species"},
+    {"id": "fig3", "kind": "heatmap", "cols": ["sepal_length_cm", "sepal_width_cm", "petal_length_cm"]},
+    {"id": "fig4", "kind": "hist", "x": "petal_length_cm", "group": "species"},
+    {"id": "fig5", "kind": "bar", "x": "species", "y": "petal_length_cm", "error_bar": "95ci"},
+    {"id": "fig6", "kind": "bar", "x": "species"},
+    {"id": "fig7", "kind": "line", "x": "sampling_date", "y": "pH", "group": "site"}
+  ]
+}

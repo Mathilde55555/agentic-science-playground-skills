@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-pipeline result.json",
+  "type": "object",
+  "required": ["case_id", "status", "summary", "steps", "report", "selfcheck",
+               "uncertainty", "sources"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "failed"]},
+    "summary": {"type": "string"},
+    "steps": {"type": "array", "items": {"type": "object",
+      "required": ["step", "status"],
+      "properties": {"step": {"type": "string"}, "status": {"type": "string"},
+                     "rows_in": {"type": ["integer", "null"]},
+                     "rows_out": {"type": ["integer", "null"]},
+                     "rows_dropped": {"type": ["integer", "null"]},
+                     "rules": {"type": "array"}, "error": {"type": ["string", "null"]}}}},
+    "resumed_steps": {"type": "array"},
+    "import": {"type": "object"},
+    "alignment": {"type": "object"},
+    "cleaning": {"type": "object"},
+    "descriptive_statistics": {"type": "object"},
+    "inference": {"type": "object"},
+    "figures": {"type": "array"},
+    "report": {"type": "object", "properties": {
+      "path": {"type": "string"}, "headline": {"type": "string"},
+      "n_characters": {"type": "integer"},
+      "numbers": {"type": "array", "items": {"type": "object",
+        "required": ["key", "value", "text", "source"]}}}},
+    "selfcheck": {"type": "object"},
+    "uncertainty": {"type": "array"},
+    "errors": {"type": "array"},
+    "change_log": {"type": "array"},
+    "sources": {"type": "array"},
+    "environment": {"type": "object"}
+  }
+}

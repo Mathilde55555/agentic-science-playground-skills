@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-pipeline-001",
+  "is_demo": true,
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "report",
+    "figures",
+    "steps",
+    "data_dictionary",
+    "quality_control",
+    "chart_selection",
+    "uncertainty",
+    "answer",
+    "conclusions",
+    "questions",
+    "methods"
+  ],
+  "data_dictionary": "data_dictionary.csv"
+}

@@ -1,0 +1,56 @@
+name: template-faithful-slides
+version: "1.0"
+runtime:
+  python: ">=3.9"
+  packages:
+    - {name: python-pptx, required: false, note: "preferred deck engine (template layouts); falls back to the built-in writer"}
+    - {name: Pillow, required: false, note: "only for cropping figures out of the PDF"}
+    - {name: matplotlib, required: false, note: "only for redrawing a chart from a printed data table (rechart.py)"}
+  stdlib: [json, re, zipfile, subprocess, pathlib, argparse, difflib]
+  system_tools:
+    - pdftotext (poppler-utils)      # text + bbox for figure cropping
+    - pdftoppm / pdfinfo / pdffonts  # page rendering and font report
+    - soffice / libreoffice          # pptx -> pdf export (office-renderer tool)
+    - fc-list                        # font discovery
+network: none
+entrypoint: scripts/extract_paper.py
+pipeline:
+  - scripts/extract_paper.py
+  - scripts/extract_figures.py
+  - scripts/rechart.py
+  - scripts/outline_lint.py
+  - scripts/verify_numbers.py
+  - scripts/template_inspect.py
+  - scripts/fill_template.py
+  - scripts/layout_audit.py
+  - scripts/export_parity.py
+  - scripts/deck_builder.py
+  - scripts/deck_io.py
+  - scripts/deck_edit.py
+  - scripts/render_check.py
+  - scripts/make_result.py
+tests: tests/test_paper_to_ppt.py
+inputs:
+  - /input/case.json          # case_id, output_contract, slide_budget, template, language
+  - /input/task.md
+  - template .pptx (master + layouts)
+  - paper file (PDF or text)
+  - optional template .pptx
+outputs:
+  - /app/output/deck.pptx
+  - /app/output/figures/*.png
+  - /app/output/renders/*.png, deck.pdf
+  - /app/output/template_binding.json
+  - /app/output/layout_audit.json
+  - /app/output/export_parity.json
+  - /app/work/template_profile.json
+  - /app/output/number_check.json
+  - /app/output/build_info.json
+  - /app/output/result.json
+  - /app/work/versions/*.pptx, /app/work/versions.json
+limits:
+  files: 50
+  file_size_kb: 500
+  total_size_mb: 2
+  encoding: utf-8
+  budget: {requests: 64, seconds: 900, tokens: 16384}

@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "n_checks": 18,
+  "n_failed": 0,
+  "mismatches": [],
+  "method": "each number printed on a figure is recomputed from the cleaned table"
+}

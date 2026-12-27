@@ -1,0 +1,12 @@
+{
+  "case_id": "paired-demo-001",
+  "data_dictionary": "data_dictionary.csv",
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "interpretation",
+    "inference",
+    "paired_auto"
+  ]
+}

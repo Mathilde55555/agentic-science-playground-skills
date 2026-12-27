@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="896" height="267.5" viewBox="0 0 896 267.5">
+  <title>图1 · Fe-BC 除硝酸盐工艺流程</title>
+  <rect class="bg" x="0" y="0" width="896" height="267.5" fill="#FFFFFF"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#52606D"/></marker></defs>
+  <rect class="frame" x="0.5" y="0.5" width="895" height="266.5" rx="14" fill="none" stroke="#DCE3EA" stroke-width="1"/>
+  <text class="fig-title" x="28" y="48" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2933" text-anchor="start">图1 · Fe-BC 除硝酸盐工艺流程</text>
+  <path class="edge" data-from="n1" data-to="n2" d="M 196 110 L 252 110" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="224" y="172.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">Q = 2 L/h</text>
+  <path class="edge" data-from="n2" data-to="n3" d="M 420 110 L 476 110" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="448" y="172.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">HRT 48 d</text>
+  <path class="edge" data-from="n3" data-to="n4" d="M 644 110 L 700 110" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="672" y="172.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">87.3% removal</text>
+  <g class="node" data-node="n1" data-role="water" data-asset="tank">
+    <rect class="node-box" x="28" y="62" width="168" height="96" rx="12" fill="#EBF6FC" stroke="#56B4E9" stroke-width="1.4"/>
+  <g class="asset" data-asset="tank" transform="translate(92,72) scale(0.4)"><g><rect fill="none" stroke="#56B4E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" x="22" y="24" width="56" height="60" rx="10"/><path fill="none" stroke="#56B4E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M22 44 h56"/></g></g>
+    <text class="node-label" x="112" y="136.2" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="112" dy="0">进水</tspan><tspan x="112" dy="13.8">Influent</tspan></text>
+  </g>
+  <g class="node" data-node="n2" data-role="stage" data-asset="reactor">
+    <rect class="node-box" x="252" y="62" width="168" height="96" rx="12" fill="#E0EEF6" stroke="#0072B2" stroke-width="1.4"/>
+  <g class="asset" data-asset="reactor" transform="translate(316,72) scale(0.4)"><g><rect fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" x="22" y="26" width="56" height="60" rx="10"/><path fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M50 10 v46"/><path fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M34 64 h32"/></g></g>
+    <text class="node-label" x="336" y="150" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="336" dy="0">Fe-BC 反应器</tspan></text>
+  </g>
+  <g class="node" data-node="n3" data-role="stage" data-asset="membrane">
+    <rect class="node-box" x="476" y="62" width="168" height="96" rx="12" fill="#E0EEF6" stroke="#0072B2" stroke-width="1.4"/>
+  <g class="asset" data-asset="membrane" transform="translate(540,72) scale(0.4)"><g><rect fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" x="14" y="26" width="72" height="48" rx="6"/><path fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M31 26 v48M43 26 v48M57 26 v48M69 26 v48" stroke-dasharray="4 8"/></g></g>
+    <text class="node-label" x="560" y="150" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="560" dy="0">膜过滤单元</tspan></text>
+  </g>
+  <g class="node" data-node="n4" data-role="product" data-asset="storage">
+    <rect class="node-box" x="700" y="62" width="168" height="96" rx="12" fill="#F9EFF4" stroke="#CC79A7" stroke-width="1.4"/>
+  <g class="asset" data-asset="storage" transform="translate(764,72) scale(0.4)"><g><path fill="none" stroke="#CC79A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M26 26 a24 10 0 0 1 48 0 v48 a24 10 0 0 1 -48 0 z"/><path fill="none" stroke="#CC79A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M26 26 a24 10 0 0 0 48 0"/></g></g>
+    <text class="node-label" x="784" y="150" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="784" dy="0">出水</tspan></text>
+  </g>
+  <g class="legend-item"><rect x="28" y="215.5" width="14" height="14" rx="3" fill="#EBF6FC" stroke="#56B4E9" stroke-width="1"/><text x="50" y="226.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">进水单元</text></g>
+  <g class="legend-item"><rect x="112" y="215.5" width="14" height="14" rx="3" fill="#E0EEF6" stroke="#0072B2" stroke-width="1"/><text x="134" y="226.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">处理单元</text></g>
+  <g class="legend-item"><rect x="196" y="215.5" width="14" height="14" rx="3" fill="#F9EFF4" stroke="#CC79A7" stroke-width="1"/><text x="218" y="226.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">出水/产品</text></g>
+</svg>

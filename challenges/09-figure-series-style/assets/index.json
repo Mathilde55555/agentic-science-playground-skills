@@ -1,0 +1,249 @@
+{
+  "flask": {
+    "file": "icons/flask.svg",
+    "title": "锥形瓶",
+    "use": "反应瓶、摇瓶",
+    "keywords": [
+      "flask",
+      "erlenmeyer",
+      "锥形瓶",
+      "反应瓶",
+      "摇瓶",
+      "bottle"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "beaker": {
+    "file": "icons/beaker.svg",
+    "title": "烧杯",
+    "use": "烧杯、量液",
+    "keywords": [
+      "beaker",
+      "烧杯",
+      "量杯",
+      "cup"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "tank": {
+    "file": "icons/tank.svg",
+    "title": "池体",
+    "use": "水箱、反应池、储罐",
+    "keywords": [
+      "tank",
+      "池",
+      "水箱",
+      "反应池",
+      "储罐",
+      "basin",
+      "pool"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "column": {
+    "file": "icons/column.svg",
+    "title": "填充柱",
+    "use": "层析柱、填料柱、滤柱",
+    "keywords": [
+      "column",
+      "柱",
+      "层析",
+      "填料",
+      "filter column",
+      "bed"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "membrane": {
+    "file": "icons/membrane.svg",
+    "title": "膜",
+    "use": "膜组件、滤膜、过滤",
+    "keywords": [
+      "membrane",
+      "膜",
+      "滤膜",
+      "过滤",
+      "filter"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "sensor": {
+    "file": "icons/sensor.svg",
+    "title": "传感器",
+    "use": "探头、在线监测",
+    "keywords": [
+      "sensor",
+      "探头",
+      "传感器",
+      "probe",
+      "monitor"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "molecule": {
+    "file": "icons/molecule.svg",
+    "title": "分子",
+    "use": "分子、离子、颗粒",
+    "keywords": [
+      "molecule",
+      "分子",
+      "离子",
+      "颗粒",
+      "particle",
+      "ion"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "catalyst": {
+    "file": "icons/catalyst.svg",
+    "title": "催化剂",
+    "use": "多孔颗粒、催化材料",
+    "keywords": [
+      "catalyst",
+      "催化",
+      "多孔",
+      "porous",
+      "material"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "drop": {
+    "file": "icons/drop.svg",
+    "title": "液滴",
+    "use": "水、溶液、加药",
+    "keywords": [
+      "drop",
+      "液滴",
+      "水",
+      "溶液",
+      "water",
+      "dose"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "lightning": {
+    "file": "icons/lightning.svg",
+    "title": "电",
+    "use": "电化学、电源、能耗",
+    "keywords": [
+      "electric",
+      "电",
+      "电化学",
+      "energy",
+      "能耗",
+      "power"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "heat": {
+    "file": "icons/heat.svg",
+    "title": "热",
+    "use": "加热、温度、热解",
+    "keywords": [
+      "heat",
+      "热",
+      "温度",
+      "加热",
+      "温度计",
+      "temperature"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "magnet": {
+    "file": "icons/magnet.svg",
+    "title": "磁",
+    "use": "磁分离、磁性材料",
+    "keywords": [
+      "magnet",
+      "磁",
+      "磁分离",
+      "magnetic"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "chart": {
+    "file": "icons/chart.svg",
+    "title": "数据",
+    "use": "数据、监测结果、分析",
+    "keywords": [
+      "chart",
+      "数据",
+      "图表",
+      "分析",
+      "data",
+      "result",
+      "plot"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "sample": {
+    "file": "icons/sample.svg",
+    "title": "样品瓶",
+    "use": "取样、样品、留样",
+    "keywords": [
+      "sample",
+      "样品",
+      "取样",
+      "vial",
+      "留样"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "reactor": {
+    "file": "icons/reactor.svg",
+    "title": "反应器",
+    "use": "搅拌反应器、装置",
+    "keywords": [
+      "reactor",
+      "反应器",
+      "装置",
+      "搅拌",
+      "stirred"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "storage": {
+    "file": "icons/storage.svg",
+    "title": "储存",
+    "use": "储罐、产品、出水",
+    "keywords": [
+      "storage",
+      "储存",
+      "储罐",
+      "产品",
+      "product",
+      "effluent",
+      "出水"
+    ],
+    "style": "line",
+    "stroke_width": 6
+  },
+  "electrode": {
+    "file": "provided/electrode.svg",
+    "title": "电极",
+    "use": "provided asset",
+    "keywords": [
+      "电极",
+      "electrode",
+      "电化学"
+    ],
+    "style": "supplied",
+    "kind": "line",
+    "source": "provided:electrode.svg"
+  }
+}

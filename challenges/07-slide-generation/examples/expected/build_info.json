@@ -1,0 +1,141 @@
+{
+  "engine": "python-pptx",
+  "mode": "blank",
+  "template": null,
+  "slide_w_in": 13.333,
+  "slide_h_in": 7.5,
+  "slides": [
+    {
+      "index": 1,
+      "id": "S1",
+      "layout": "Title Slide",
+      "warnings": [],
+      "title_pt": 32,
+      "body_pt": 18.0,
+      "notes_chars": 198,
+      "fit": {
+        "chars": 105,
+        "chars_per_line": 87,
+        "lines": 2,
+        "lines_available": 4,
+        "fits": true
+      }
+    },
+    {
+      "index": 2,
+      "id": "S2",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 220,
+      "fit": {
+        "chars": 134,
+        "chars_per_line": 93,
+        "lines": 2,
+        "lines_available": 17,
+        "fits": true
+      }
+    },
+    {
+      "index": 3,
+      "id": "S3",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 255,
+      "fit": {
+        "chars": 129,
+        "chars_per_line": 93,
+        "lines": 2,
+        "lines_available": 17,
+        "fits": true
+      }
+    },
+    {
+      "index": 4,
+      "id": "S4",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 230,
+      "fit": {
+        "chars": 73,
+        "chars_per_line": 93,
+        "lines": 1,
+        "lines_available": 17,
+        "fits": true
+      }
+    },
+    {
+      "index": 5,
+      "id": "S5",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 197,
+      "fit": {
+        "chars": 80,
+        "chars_per_line": 93,
+        "lines": 1,
+        "lines_available": 17,
+        "fits": true
+      }
+    },
+    {
+      "index": 6,
+      "id": "S6",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "picture": "/tmp/p6f/figures/chart_table1.png",
+      "body_pt": 18.0,
+      "notes_chars": 186,
+      "fit": {
+        "chars": 96,
+        "chars_per_line": 43,
+        "lines": 3,
+        "lines_available": 16,
+        "fits": true
+      }
+    },
+    {
+      "index": 7,
+      "id": "S7",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 183,
+      "fit": {
+        "chars": 99,
+        "chars_per_line": 93,
+        "lines": 2,
+        "lines_available": 17,
+        "fits": true
+      }
+    },
+    {
+      "index": 8,
+      "id": "S8",
+      "layout": "Title and Content",
+      "warnings": [],
+      "title_pt": 26.0,
+      "body_pt": 18.0,
+      "notes_chars": 183,
+      "fit": {
+        "chars": 100,
+        "chars_per_line": 93,
+        "lines": 2,
+        "lines_available": 17,
+        "fits": true
+      }
+    }
+  ],
+  "bytes": 95108,
+  "outline": "examples/demo_case/outline.json",
+  "figures_dir": "/tmp/p6f/figures"
+}

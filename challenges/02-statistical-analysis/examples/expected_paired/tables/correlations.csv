@@ -1,0 +1,2 @@
+x,y,n,pearson_r,pearson_p,pearson_ci_low,pearson_ci_high,spearman_rho,spearman_p,spearman_ci_low,spearman_ci_high,pearson_p_holm
+biomarker,crp,48,-0.1549,0.293127,-0.4205,0.1352,-0.1524,0.301161,-0.4184,0.1377,0.293127

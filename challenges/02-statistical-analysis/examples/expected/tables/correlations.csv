@@ -1,0 +1,4 @@
+x,y,n,pearson_r,pearson_p,pearson_ci_low,pearson_ci_high,spearman_rho,spearman_p,spearman_ci_low,spearman_ci_high,pearson_p_holm
+pH,hardness_mg_L,48,0.0584,0.693267,-0.2295,0.337,-0.4839,0.000493263,-0.6752,-0.2316,1.0
+pH,nitrate_mg_L,48,0.2907,0.045002,0.0072,0.531,0.6728,1.62047e-07,0.4805,0.8034,0.135006
+hardness_mg_L,nitrate_mg_L,48,-0.0506,0.732673,-0.33,0.2369,-0.6614,3.08725e-07,-0.796,-0.4646,1.0

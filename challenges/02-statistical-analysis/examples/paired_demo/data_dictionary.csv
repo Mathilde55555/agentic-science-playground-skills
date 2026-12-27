@@ -1,0 +1,5 @@
+column,label,unit,type,range,values,missing_codes,required,description
+subject_id,受试者编号,,text,,,NA,是,同一受试者两次测量共用一个编号
+visit,访视,,category,,pre;post,NA,是,配对内的两个时点
+biomarker,生物标志物,ng/mL,numeric,0-200,,NA,否,治疗前后各测一次
+crp,C反应蛋白,mg/L,numeric,0-50,,NA,否,对照指标（无处理效应）

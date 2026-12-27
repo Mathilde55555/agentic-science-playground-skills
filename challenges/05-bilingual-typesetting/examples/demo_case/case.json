@@ -1,0 +1,76 @@
+{
+  "case_id": "demo-g04-001",
+  "is_demo": true,
+  "language": "zh-en",
+  "source_image": "demo_figure.svg",
+  "font": {
+    "family": "DejaVu Sans",
+    "size_px": 16,
+    "min_px": 12
+  },
+  "labels": [
+    {
+      "id": "L1",
+      "old": "Temprature (degC)",
+      "new": "Temperature (°C)",
+      "zh": "温度（°C）",
+      "en": "Temperature (°C)",
+      "bbox": [
+        180,
+        370,
+        480,
+        30
+      ],
+      "side": "bottom axis"
+    },
+    {
+      "id": "L2",
+      "old": "Rate (umol/min)",
+      "new": "Rate (µmol/min)",
+      "zh": "速率（µmol/min）",
+      "en": "Rate (µmol/min)",
+      "bbox": [
+        30,
+        120,
+        300,
+        26
+      ],
+      "side": "left axis"
+    },
+    {
+      "id": "L3",
+      "old": "k = 0.42 +/- 0.03 /min",
+      "new": "k = 0.42 ± 0.03 min⁻¹",
+      "zh": "k = 0.42 ± 0.03 min⁻¹",
+      "en": "k = 0.42 ± 0.03 min⁻¹",
+      "bbox": [
+        100,
+        100,
+        260,
+        24
+      ],
+      "side": "inside top-left"
+    },
+    {
+      "id": "L4",
+      "old": "n=12, p<0.05",
+      "new": "n = 12, p < 0.05",
+      "zh": "n = 12，p < 0.05",
+      "en": "n = 12, p < 0.05",
+      "bbox": [
+        400,
+        55,
+        180,
+        24
+      ],
+      "side": "inside top-right"
+    }
+  ],
+  "output_contract": [
+    "case_id",
+    "language",
+    "labels",
+    "images",
+    "label_check"
+  ]
+}

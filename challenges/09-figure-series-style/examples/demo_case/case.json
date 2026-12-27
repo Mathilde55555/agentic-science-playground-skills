@@ -1,0 +1,13 @@
+{
+  "case_id": "demo-fe-bc-series",
+  "task": "把 3 张图统一为同一套系列风格，并保留每张图的节点、标签与流向",
+  "series": ["fig1", "fig2", "fig3"],
+  "style_rules": "examples/demo_case/style_rules.md",
+  "provided_assets": [
+    {"file": "examples/demo_case/assets/electrode.svg", "name": "electrode",
+     "title": "电极", "role": "energy",
+     "note": "案例提供的素材，黑色线条；注册后按节点 role 上色"}
+  ],
+  "slide_or_figure_notes": "节点数与标签不得改动；新增图（fig3）沿用同一套素材与配色",
+  "output_contract": ["case_id", "figures", "style_config", "asset_map", "checks", "uncertainty"]
+}

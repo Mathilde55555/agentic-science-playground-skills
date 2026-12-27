@@ -1,0 +1,53 @@
+{
+  "title": "research-data-clean — characterization (v1.0)",
+  "version": "1.0",
+  "capabilities": [
+    "编码/存储故障修复：BOM、UTF-8↔Latin-1 mojibake（逐格回解）、GB18030 回退、分隔符嗅探（, ; \\t |）",
+    "单元格状态机：numeric / missing / not_detected / censored / invalid / empty，区分 ND 与 0",
+    "逐指标规则：hard_min/hard_max 物理界 -> invalid；valid_min/valid_max 参考范围 -> out_of_range 保留数值",
+    "单位换算：质量浓度、摩尔、长度、质量量纲的精确因子换算；ppm 与温度不猜",
+    "主键去重：归一化（大小写/空格/全半角/内部多空格）后分组，保留信息最完整记录并记录依据",
+    "可逆转换映射：每个改动写入 conversion_map.csv（原值/新值/rule_id/原因）",
+    "字段级质量报告：缺失率、未检出、删失、无效、超参考范围、转换数",
+    "报告↔表一致性自检：selfcheck.json + verify_consistency.py 独立重算比对",
+    "不填补、不外推统计量（遵守工单与题目口径）"
+  ],
+  "failure_modes": [
+    {"mode": "日期歧义", "impact": "04/03/2021 只能按工单声明的 day-first 解释；未声明时进 uncertainty", "severity": "medium", "assessment": "documented"},
+    {"mode": "单位不明（ppm/温度/跨量纲）", "impact": "不换算，标 unit_unknown，保留原值", "severity": "medium", "assessment": "documented"},
+    {"mode": "小数逗号列中的千分位歧义（1,250）", "impact": "判 invalid 并标注 ambiguous-comma-group，不猜", "severity": "medium", "assessment": "documented"},
+    {"mode": "主键缺失或冲突", "impact": "不做硬去重，uncertainty 记 no_primary_key", "severity": "high"},
+    {"mode": "损坏文件/权限不足", "impact": "status=failed + reason，未在真实样本上实测", "severity": "medium", "assessment": "code path only"},
+    {"mode": "单位表覆盖有限", "impact": "未覆盖量纲报 unit-dimension-mismatch", "severity": "low"}
+  ],
+  "empirical_envelope": {
+    "tested_on": "examples/demo_case/aggregate_table.csv（合成样例，14 行输入）",
+    "python": "3.12",
+    "dependencies": "stdlib only",
+    "rows_in": 14,
+    "rows_out": 12,
+    "duplicate_groups": 2,
+    "cells_changed": 65,
+    "actions": {"mojibake_repaired": 7, "date_normalised": 1, "format_normalised": 54,
+                 "invalid_physical": 2, "unit_converted": 1},
+    "field_issues": 8,
+    "selfcheck": "PASS（18/18 项）",
+    "verify_consistency": "ok（71 项）",
+    "unit_tests": "21/21 PASS",
+    "baseline_comparison": {
+      "rows_out": {"baseline": 14, "skill": 12},
+      "imputed_cells": {"baseline": 8, "skill": 0},
+      "nd_as_zero": {"baseline": 3, "skill": 0},
+      "unit_conversions": {"baseline": 0, "skill": 1},
+      "quality_report": {"baseline": "none", "skill": "field_issues 8 + conversion_map 65"},
+      "report_vs_table_check": {"baseline": "none", "skill": "PASS"}
+    },
+    "notes": "demo only; the three formal fixed cases are supplied by the evaluation platform."
+  },
+  "honesty_policy": [
+    "读不出/不确定/材料冲突 -> uncertainty[]，不写成事实",
+    "不填补缺失/无效值，不把未检出记为 0",
+    "每个改动可回溯（conversion_map.csv）",
+    "未实测的能力（损坏文件、权限不足）明确标注为 code path only"
+  ]
+}

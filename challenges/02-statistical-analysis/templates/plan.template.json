@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to /input/plan.json (or pass --plan) only when the task asks for something the auto-plan does not do. Every field is optional.",
+  "group": "the grouping column you want to compare across (2-8 levels)",
+  "outcomes": ["column_a", "column_b"],
+  "correlations": true,
+  "association": false,
+  "posthoc": true,
+  "alpha": 0.05,
+  "correction": "holm",
+  "dpi": 300,
+  "regression": {"y": "outcome_column", "x": ["predictor_1", "predictor_2"]},
+  "paired": {"a": "measurement_before", "b": "measurement_after"},
+  "exclude_from_correlation": ["subject_id"]
+}

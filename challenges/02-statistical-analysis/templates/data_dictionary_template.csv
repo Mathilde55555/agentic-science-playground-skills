@@ -1,0 +1,6 @@
+column,label,unit,type,range,values,missing_codes,required,description
+subject_id,受试者编号,,text,,,NA,是,同一受试者的多次测量共用编号（配对结构的依据）
+group,分组,,category,,control;treated,NA,是,分组因子（2–10 个水平）
+outcome_a,第一个结果,mg/L,numeric,0-2000,,NA;-999,否,单位以字典为准（列名只是提示）
+outcome_b,第二个结果,ug/L,numeric,0-500,,NA,否,与列名单位不同时以字典为准并记 unit_conflict
+visit,访视,,category,,pre;post,NA,否,配对内的两个时点（长表格式）

@@ -1,0 +1,87 @@
+{
+  "versions": [
+    {
+      "version": "v1",
+      "file": "/tmp/t8/work/versions/v1.pptx",
+      "sha256": "2680ffeb38d52c8c",
+      "bytes": 94973,
+      "created": "2026-12-25T09:32:13Z",
+      "reason": "template-filled deck",
+      "n_ops": 0,
+      "n_changed": 0,
+      "ops": [],
+      "report": [],
+      "errors": []
+    },
+    {
+      "version": "v2",
+      "file": "/tmp/t8/work/versions/v2.pptx",
+      "sha256": "d67b7229875444cc",
+      "bytes": 94951,
+      "created": "2026-12-25T09:32:13Z",
+      "reason": "compress + zh title",
+      "n_ops": 4,
+      "n_changed": 4,
+      "ops": [
+        {
+          "slide": 4,
+          "target": "title",
+          "old": "Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar",
+          "new": "Fe-BC: 87.3% vs 41.2% removal"
+        },
+        {
+          "slide": 4,
+          "target": "body",
+          "old": "First 30 days, three replicates",
+          "new": "First 30 days, n = 3"
+        },
+        {
+          "slide": 2,
+          "target": "title",
+          "old": "Conventional nitrate treatment produces a brine that is hard to dispose of",
+          "new": "常规脱硝工艺会产生难处置的浓盐水"
+        },
+        {
+          "slide": 5,
+          "target": "notes",
+          "new": "Two of three sites pass and one does not; point at the 14.2 mg/L effluent at site B and hand over to the sulfate table on the next slide."
+        }
+      ],
+      "report": [
+        {
+          "slide": 4,
+          "target": "title",
+          "shape": "Title 1",
+          "before": "Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar",
+          "after": "Fe-BC: 87.3% vs 41.2% removal",
+          "changed": true
+        },
+        {
+          "slide": 4,
+          "target": "body",
+          "shape": "Content Placeholder 2",
+          "before": "First 30 days, three replicates\nRemoval fell to 68.7% by day 48 at site B",
+          "after": "First 30 days, n = 3\nRemoval fell to 68.7% by day 48 at site B",
+          "changed": true
+        },
+        {
+          "slide": 2,
+          "target": "title",
+          "shape": "Title 1",
+          "before": "Conventional nitrate treatment produces a brine that is hard to dispose of",
+          "after": "常规脱硝工艺会产生难处置的浓盐水",
+          "changed": true
+        },
+        {
+          "slide": 5,
+          "target": "notes",
+          "before": "This is the honest limit of the story: two of three sites pass, one does not. If someone asks why, go back to the sulfate concentration on the next slide rather than speculating about the material.",
+          "after": "Two of three sites pass and one does not; point at the 14.2 mg/L effluent at site B and hand over to the sulfate table on the next slide.",
+          "changed": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "active": "v2"
+}

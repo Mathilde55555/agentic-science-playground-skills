@@ -1,0 +1,16 @@
+{
+  "figure_id": "fig3",
+  "title": "图3 · 在线监测与数据",
+  "orientation": "left-to-right",
+  "nodes": [
+    {"id": "m1", "label": "在线传感器", "asset": "sensor", "role": "data", "col": 0, "row": 0},
+    {"id": "m2", "label": "电极信号", "asset": "electrode", "role": "energy", "col": 1, "row": 0},
+    {"id": "m3", "label": "数据曲线", "asset": "chart", "role": "data", "col": 2, "row": 0}
+  ],
+  "edges": [
+    {"from": "m1", "to": "m2", "label": "every 10 min"},
+    {"from": "m2", "to": "m3", "label": "87.3% at day 48"}
+  ],
+  "annotations": [{"text": "pH 6.5-8.2, 25 °C", "at": "m1", "position": "below"}],
+  "legend": [{"role": "data", "label": "监测数据"}, {"role": "energy", "label": "电化学信号"}]
+}

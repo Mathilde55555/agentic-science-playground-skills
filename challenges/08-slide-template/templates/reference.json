@@ -1,0 +1,144 @@
+{
+  "outline_template": {
+    "_comment": "Slide outline. One claim per slide, every claim carries an evidence pointer that exists in paper_text.json (id + page).",
+    "deck_title": "one line",
+    "audience": "who listens, how long",
+    "time_minutes": 10,
+    "slide_budget": 8,
+    "language": "en",
+    "slides": [
+      {
+        "id": "S1",
+        "type": "title",
+        "section": "Title",
+        "claim": "the paper's main claim or deliverable, one sentence, <= 95 chars",
+        "bullets": [
+          "setup in 3-6 words",
+          "authors / venue / year"
+        ],
+        "evidence": [
+          {
+            "kind": "section",
+            "id": "Title",
+            "page": 1,
+            "caption": "title and abstract"
+          }
+        ],
+        "notes": "transition + what to look at + the backup answer. Do not repeat the bullets.",
+        "figure_file": null
+      },
+      {
+        "id": "S4",
+        "type": "figure",
+        "section": "Results",
+        "claim": "what THIS figure supports, no more",
+        "bullets": [
+          "key number with unit",
+          "comparison or condition"
+        ],
+        "evidence": [
+          {
+            "kind": "figure",
+            "id": "Fig. 1",
+            "page": 2,
+            "caption": "as printed in the paper"
+          }
+        ],
+        "notes": "point at the panel; say what the error bar is; hand over to the next slide"
+      }
+    ]
+  },
+  "slide_rules": {
+    "slide_budget": 14,
+    "min_slides": 6,
+    "claim_max_chars": 95,
+    "bullets_max": 5,
+    "bullet_max_chars": 70,
+    "slide_text_max_chars": 420,
+    "notes_min_chars": 80,
+    "notes_max_chars": 900,
+    "notes_overlap_max": 0.6,
+    "results_sections": [
+      "results",
+      "result",
+      "results and discussion"
+    ],
+    "evidence_kinds": [
+      "figure",
+      "table",
+      "equation",
+      "section",
+      "text"
+    ]
+  },
+  "edits_template": {
+    "_comment": "One round of edits to an existing deck. Every op is anchored with the current text in `old`; if that text is not found the op fails loudly and that slide is left alone.",
+    "reason": "compressed for a 10-minute slot; slides 2-3 translated to Chinese",
+    "ops": [
+      {
+        "slide": 4,
+        "target": "title",
+        "old": "exact title text currently on slide 4",
+        "new": "the shorter title"
+      },
+      {
+        "slide": 4,
+        "target": "body",
+        "old": "exact bullet text to replace",
+        "new": "the new bullet text"
+      },
+      {
+        "slide": 5,
+        "target": "notes",
+        "new": "a completely rewritten speaker note for slide 5"
+      },
+      {
+        "slide": 6,
+        "target": "shape:3",
+        "old": "partial text",
+        "new": "replaced text"
+      }
+    ]
+  },
+  "chart_spec_template": {
+    "_comment": "Redraw a chart ONLY from numbers that the paper actually prints (a table or a data file). Never estimate values from a picture.",
+    "chart": "bar",
+    "x": "column with the categories or x values",
+    "y": "numeric column, or a list of columns",
+    "yerr": "optional error column or null",
+    "xlabel": "axis label with the unit when applicable",
+    "ylabel": "axis label with the unit",
+    "title": "short chart title (the slide claim stays on the slide)",
+    "source": "Table 1, p. 2",
+    "out": "chart_table1.png"
+  },
+  "type_scale": {
+    "_comment": "Font-size ladder and layout limits used by layout_audit.py and by hand when shortening text.",
+    "title_pt_min": 24,
+    "body_pt_min": 12,
+    "caption_pt_min": 9,
+    "footer_pt_min": 9,
+    "max_chars_per_line_latin": 42,
+    "image_aspect_tolerance": 0.02,
+    "contrast_min_large_text": 3.0,
+    "contrast_min_body_text": 4.5,
+    "slide_edge_tolerance_in": 0.02,
+    "rules": [
+      "shrink the text, not the font: claim <= 95 chars, bullet <= 70 chars",
+      "never take the body below 12 pt; move detail into the speaker notes instead",
+      "pictures are scaled from one dimension only, never given both width and height",
+      "text goes into the layout's placeholder so the theme font and colour are inherited",
+      "when a placeholder is missing, create a text box at the same geometry on every slide"
+    ]
+  },
+  "notes_guide": "# Speaker-note recipe\n\nEach note has three jobs and about 2-4 sentences (80-400 characters):\n\n1. **Transition** — how this slide follows the previous one.\n2. **Focus** — what to look at on the slide (which curve, which row, which panel).\n3. **Backup** — the answer if someone asks, ideally with a number or a condition.\n\nDo not repeat the slide text word for word: the checker flags notes whose wording\noverlaps more than 60% of the slide words, and any bullet copied verbatim.\n\nGood\n\n    Point at the gap between the two curves, not at the mean. The error bars are the SD of\n    three replicates, so the separation is outside the noise. If asked about day 48, that\n    drop belongs to site B and the next slide explains it.\n\nBad (repeats the bullets)\n\n    Fe-BC removed 87.3% of nitrate against 41.2% for raw biochar. Removal fell to 68.7% by\n    day 48 at site B.\n\nBad (empty filler)\n\n    This slide shows the results.\n",
+  "evidence_map_columns": [
+    "slide",
+    "slide_id",
+    "paper_item",
+    "page",
+    "kind",
+    "caption",
+    "used_for"
+  ]
+}

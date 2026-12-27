@@ -1,0 +1,289 @@
+{
+  "title": "research-stats — characterization (v1.1)",
+  "version": "2.0",
+  "capabilities": [
+    "数据字典读取（CSV/TSV/JSON 或 case.json 内联；中英列名别名；range/枚举/缺失码/必填/单位），字典单位优先，字典文件不当数据表",
+    "字段约束检查（required_missing/out_of_range/out_of_domain/unit_conflict），只记录不改数据",
+    "清洗：缺失码（内置 + 字典）→NaN 不填补；分隔符数值解析；整行去重并报数",
+    "假设检查（Shapiro/Levene）→ 选检验；两组走两样本分支（Student t/Welch t/Mann-Whitney）；≥3 组 ANOVA/Welch ANOVA/Kruskal-Wallis",
+    "两组给出均值差 + 95% CI + 方向 + 单位；秩检验不编区间并写明原因",
+    "配对结构自动识别（长表 id×两水平 / 宽表 pre-post 列名对 / plan.paired）→ 配对 t 或 Wilcoxon + 均值差 CI + d_z（bootstrap CI）",
+    "效应量：d/g、η²/ω²、ε²、rank-biserial、d_z、Cramér's V，全部带 bootstrap CI；口径表 effect_size_caliber",
+    "置信区间：均值与均值差 t 区间、比例 Wilson、相关 Fisher z",
+    "多重比较：事后 Holm、跨指标家族 Holm、相关家族 Holm；家族范围写明",
+    "区间与检验一致性自检（95% CI 排除 0 ⇔ p<0.05）",
+    "图件：箱线面板（原始点 + 均值 95% CI + 每组 n）/ 分组直方图；PDF 矢量 + 300 dpi PNG；why 与含 n 的 caption",
+    "契约回填：output_contract 键按同义词映射，映射与缺口都记录",
+    "解释：检验 + 统计量 + df + p + 效应量量级 + 事后结果；统计显著≠实际意义、相关≠因果",
+    "verify_contract：契约字段、图件与图注、从清洗表重算 n/均值、字典覆盖率、QC 未改数据、区间一致、配对检出必有分析",
+    "SQLite: sql_queries 日志（sqlite_master/PRAGMA/or typeof/SELECT *）与 database_fields（声明类型 vs 实际存储 vs 清洗后 dtype，numeric_stored_as_text）"
+  ],
+  "failure_modes": [
+    {
+      "mode": "某组 n<2",
+      "impact": "该比较 status=insufficient_data，不出 p 值",
+      "assessment": "tested"
+    },
+    {
+      "mode": "组内方差为 0",
+      "impact": "改用秩检验并在 why 记录；全部取值相同则 zero_variance",
+      "assessment": "tested"
+    },
+    {
+      "mode": "某列缺失>=30%",
+      "impact": "uncertainty 记 high_missing，仅完整病例分析",
+      "assessment": "tested"
+    },
+    {
+      "mode": "数值无法解析",
+      "impact": "计入 n_unparseable 并给出样例，不静默丢弃",
+      "assessment": "tested"
+    },
+    {
+      "mode": "标识列被当成分组列",
+      "impact": "只选每组>=2 行的列，标识列被排除",
+      "assessment": "tested"
+    },
+    {
+      "mode": "单位不在列名里",
+      "impact": "units 记 null 并提示对照数据字典",
+      "assessment": "documented"
+    },
+    {
+      "mode": "缺 scipy/numpy",
+      "impact": "相应记录 status=unavailable，不伪造结果",
+      "assessment": "code path only"
+    },
+    {
+      "mode": "SQLite 打不开或表为空",
+      "impact": "跳过该表并保留路径，最终 no_tabular_input 时 status=failed",
+      "assessment": "code path only"
+    },
+    {
+      "mode": "配对/重复测量设计",
+      "impact": "自动计划不启用；内核有 paired_t/wilcoxon 需显式调用",
+      "assessment": "documented"
+    }
+  ],
+  "empirical_envelope": {
+    "tested_on": [
+      "examples/demo_case/sites_demo.csv（合成 demo，50 行，含重复/缺失码/分隔符/极端值）",
+      "合成的 150x5 与 178x14 数据（模拟 iris / wine 结构，仅用于稳健性与耗时测试）",
+      "临时 SQLite 表（数值列以 TEXT 存储）用于验证数据库路径"
+    ],
+    "python": "3.12",
+    "dependencies": "numpy, pandas, scipy (matplotlib optional)",
+    "runtime_seconds": {
+      "demo_50x5": 1.6,
+      "proxy_150x5": 4.9,
+      "proxy_178x14": 14.1
+    },
+    "demo_results": {
+      "rows_in": 50,
+      "duplicates_removed": 1,
+      "rows_after_dedup": 49,
+      "missing_cells": 3,
+      "imputed_cells": 0,
+      "comparisons": 3,
+      "correlation_pairs": 3,
+      "tests": {
+        "pH": "oneway_anova",
+        "hardness_mg_L": "kruskal_wallis",
+        "nitrate_mg_L": "oneway_anova"
+      },
+      "selfcheck": "PASS",
+      "verify_contract": "ok (26 checks)",
+      "figures": 2,
+      "contract_missing": 0
+    },
+    "baseline_comparison_demo_only": {
+      "nitrate_p": {
+        "naive": 0.452,
+        "skill": 2.5e-16
+      },
+      "imputed_cells": {
+        "naive": 4,
+        "skill": 0
+      },
+      "duplicates_removed": {
+        "naive": 0,
+        "skill": 1
+      },
+      "assumption_checks": {
+        "naive": "none",
+        "skill": "Shapiro per group + Levene"
+      },
+      "effect_size_and_ci": {
+        "naive": "none",
+        "skill": "eta^2/epsilon^2 + bootstrap CI"
+      },
+      "multiple_comparison_correction": {
+        "naive": "none",
+        "skill": "Holm (post-hoc, family, correlations)"
+      }
+    },
+    "notes": "demo is synthetic and labelled as an example; the three formal fixed cases are supplied by the evaluation platform."
+  },
+  "honesty_policy": [
+    "不填补缺失、不把未检出当 0",
+    "异常值只标注不删除，并给出剔除后的敏感性结果",
+    "每个 p 值旁边必须有检验名、统计量、df、效应量、CI 与 n",
+    "统计显著不等于实际意义；观测数据只报关联，不报因果",
+    "读不出的、算不了的、没验证的，写进 uncertainty / characterization，不装成已完成"
+  ],
+  "verification": {
+    "unit_tests": [
+      {
+        "file": "tests/test_stats_core.py",
+        "assertions": 48,
+        "status": "pass"
+      },
+      {
+        "file": "tests/test_analysis_extra.py",
+        "assertions": 26,
+        "status": "pass"
+      },
+      {
+        "file": "tests/test_v2_blocks.py",
+        "assertions": 46,
+        "status": "pass"
+      }
+    ],
+    "demo_a_grouped": {
+      "kind": "synthetic (official cases not downloadable)",
+      "input": {
+        "sites_demo.csv": 51,
+        "data_dictionary.csv": 5
+      },
+      "rows": {
+        "in": 51,
+        "duplicates_dropped": 1,
+        "after": 50
+      },
+      "dictionary": {
+        "available": true,
+        "documented": 5,
+        "undocumented": 0,
+        "missing_codes": [
+          "-999",
+          "NA"
+        ]
+      },
+      "dictionary_check": {
+        "n_violations": 1,
+        "rule": "out_of_range",
+        "column": "pH",
+        "value": 15.4,
+        "mutated_data": false
+      },
+      "inference": {
+        "pH": {
+          "test": "kruskal_wallis",
+          "p": 3.27e-06,
+          "eps2": 0.506
+        },
+        "hardness_mg_L": {
+          "test": "kruskal_wallis",
+          "p": 5.67e-07,
+          "eps2": 0.582
+        },
+        "nitrate_mg_L": {
+          "test": "oneway_anova",
+          "p": 1.26e-15,
+          "eta2": 0.775
+        }
+      },
+      "consistency_ci_vs_test": {
+        "checked": 3,
+        "ok": true
+      },
+      "paired_detection": {
+        "detected": false,
+        "reason": "no long-format or pre/post pair found"
+      },
+      "selfcheck": "PASS",
+      "verify_checked": 50,
+      "contract_missing": []
+    },
+    "demo_b_paired": {
+      "kind": "synthetic",
+      "input": {
+        "followup_long.csv": 48,
+        "data_dictionary.csv": 4
+      },
+      "paired_detection": {
+        "detected": true,
+        "mode": "long",
+        "subject": "subject_id",
+        "within": "visit",
+        "levels": [
+          "pre",
+          "post"
+        ],
+        "n_subjects": 24
+      },
+      "biomarker": {
+        "test": "paired_t",
+        "n_pairs": 24,
+        "p": 1.68e-07,
+        "mean_diff_pre_minus_post": -5.4,
+        "ci": [
+          -6.92,
+          -3.89
+        ],
+        "cohen_dz": -1.51,
+        "dz_ci": [
+          -2.48,
+          -0.96
+        ]
+      },
+      "crp": {
+        "test": "paired_t",
+        "n_pairs": 24,
+        "p": 0.53,
+        "cohen_dz": -0.13
+      },
+      "consistency_ci_vs_test": {
+        "checked": 5,
+        "ok": true
+      },
+      "verify_checked": 44
+    },
+    "baseline": {
+      "file": "examples/baseline_naive.py",
+      "result": {
+        "rows": 51,
+        "duplicates_left_in": 1,
+        "imputed_cells": 4,
+        "pH_anova_p": 0.2563,
+        "hardness_anova_p": 5.481e-14,
+        "nitrate_anova_p": 0.4405,
+        "effects_or_ci": "none",
+        "correction": "none",
+        "figures": 0
+      }
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "task download returned datasets: [] and playground data list fails with no SDK Vouch session"
+    },
+    "baseline_agent_comparison": {
+      "status": "not run",
+      "note": "the local baseline is a one-shot script, not the platform whiteboard"
+    },
+    "demo_sqlite": {
+      "kind": "synthetic",
+      "table": "meas2 (5 columns, all declared TEXT, numbers stored as text)",
+      "n_queries": 8,
+      "numeric_stored_as_text": [
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L"
+      ],
+      "rows_after_dedup": 50,
+      "comparisons": 3,
+      "verify_checked": 43,
+      "selfcheck": "PASS"
+    }
+  }
+}

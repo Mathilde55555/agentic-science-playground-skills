@@ -1,0 +1,67 @@
+Nitrate removal from groundwater by iron-modified biochar: a column study of
+three field sites
+
+Abstract
+Groundwater nitrate pollution threatens drinking water in agricultural regions. We tested
+iron-modified biochar (Fe-BC) for nitrate removal in continuous-flow columns fed with
+water from three field sites. Across 48 days of operation Fe-BC removed 87.3% of the
+influent nitrate at a hydraulic residence time of 2 h, compared with 41.2% for the
+unmodified biochar. Effluent nitrate stayed below the 10 mg/L drinking-water limit in
+two of the three sites. The removal capacity declined by 18.6% after regeneration,
+which defines the practical limit of the material in its current form.
+
+1 Introduction
+Nitrate is the most common contaminant of shallow aquifers in intensive farming areas.
+Conventional treatments such as ion exchange produce a concentrated brine that must be
+disposed of. Biochar is cheap and widely available, but its native nitrate adsorption
+capacity is low. Chemical modification with iron oxides adds positively charged sites
+and is expected to increase anion retention. Whether the same material keeps working in
+real groundwater, with competing ions and natural organic matter, is not known.
+
+2 Materials and Methods
+Biochar was produced from rice straw at 600 °C and modified with FeCl3 at a Fe:C mass
+ratio of 0.25. Columns (2.5 cm inner diameter, 30 cm bed height) were packed with 120 g
+of material and fed with groundwater from sites A, B and C at 1.5 mL/min. Influent and
+effluent nitrate was measured by ion chromatography every 24 h. Removal efficiency was
+calculated as the difference between influent and effluent concentration divided by the
+influent concentration. Regeneration was performed with 0.1 M NaCl at pH 11.
+
+3 Results
+3.1 Nitrate removal over 48 days
+Fe-BC removed 87.3% of the influent nitrate over the first 30 days, against 41.2% for
+the unmodified biochar (Fig. 1). Removal fell to 68.7% by day 48 at site B, where the
+sulfate concentration was the highest (Table 1). Effluent nitrate remained below
+10 mg/L for sites A and C, but reached 14.2 mg/L at site B. The breakthrough curve of
+site B is shown in Fig. 2.
+
+Fig. 1. Nitrate removal efficiency of iron-modified biochar (Fe-BC) and unmodified
+biochar over 48 days of column operation. Mean of three replicates, error bars are
+standard deviation.
+
+Fig. 2. Breakthrough curves for site B. Effluent nitrate concentration (mg/L) against
+bed volumes, with the 10 mg/L drinking-water limit shown as a dashed line.
+
+Table 1. Groundwater quality at the three field sites (mean of three sampling days).
+Sulfate 42 mg/L (site A), 96 mg/L (site B), 148 mg/L (site C).
+
+3.2 Regeneration and reuse
+After regeneration with 0.1 M NaCl, the removal efficiency dropped from 87.3% to 71.0%,
+an 18.6% loss. Surface area fell from 312 m2/g to 247 m2/g after regeneration. Two
+further cycles reduced removal to 63.4%, which suggests that reuse is limited to two
+cycles under these conditions.
+
+4 Discussion
+The higher removal of Fe-BC compared with the unmodified biochar is consistent with the
+added iron oxide sites. The lower efficiency at site B coincides with the sulfate
+concentration of 148 mg/L, which competes for the same adsorption sites. Regeneration
+restores only part of the capacity because the surface area itself is lost, not because
+the adsorbed nitrate stays on the surface. A side-by-side comparison of the three sites
+is summarised in Table 1. Our results apply to groundwater with sulfate below
+150 mg/L and pH between 6.5 and 8.2.
+
+5 Conclusion
+Iron-modified biochar removed 87.3% of nitrate from real groundwater in a column
+experiment and kept effluent nitrate below 10 mg/L at two of three sites. Removal
+decreases with sulfate and with each regeneration cycle, so the material is best suited
+to low-sulfate groundwater and should be evaluated over more than two cycles before
+field deployment.

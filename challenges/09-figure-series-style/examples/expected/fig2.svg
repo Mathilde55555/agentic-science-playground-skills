@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1326" height="251" viewBox="0 0 1326 251">
+  <title>图2 · 反应机理两面板</title>
+  <rect class="bg" x="0" y="0" width="1326" height="251" fill="#FFFFFF"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#52606D"/></marker></defs>
+  <rect class="frame" x="0.5" y="0.5" width="1325" height="250" rx="14" fill="none" stroke="#DCE3EA" stroke-width="1"/>
+  <text class="fig-title" x="28" y="48" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2933" text-anchor="start">图2 · 反应机理两面板</text>
+  <text class="panel-letter" x="28" y="77" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="start">a</text>
+  <text class="panel-title" x="44" y="77" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#1F2933" text-anchor="start">表面吸附与电子转移</text>
+  <path class="edge" data-from="a1" data-to="a2" d="M 196 133 L 252 133" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="224" y="195.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">e- transfer</text>
+  <path class="edge" data-from="a2" data-to="a3" d="M 420 133 L 476 133" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="448" y="195.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">reduction</text>
+  <g class="node" data-node="a1" data-role="material" data-asset="catalyst">
+    <rect class="node-box" x="28" y="85" width="168" height="96" rx="12" fill="#E0F3EE" stroke="#009E73" stroke-width="1.4"/>
+  <g class="asset" data-asset="catalyst" transform="translate(92,95) scale(0.4)"><g><circle fill="none" stroke="#009E73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="50" r="32"/><circle fill="#009E73" stroke="none" cx="40" cy="40" r="5"/><circle fill="#009E73" stroke="none" cx="60" cy="44" r="5"/><circle fill="#009E73" stroke="none" cx="46" cy="62" r="5"/><circle fill="#009E73" stroke="none" cx="62" cy="64" r="4"/></g></g>
+    <text class="node-label" x="112" y="173" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="112" dy="0">Fe-BC 表面</tspan></text>
+  </g>
+  <g class="node" data-node="a2" data-role="neutral" data-asset="molecule">
+    <rect class="node-box" x="252" y="85" width="168" height="96" rx="12" fill="#EFF1F2" stroke="#7B8794" stroke-width="1.4"/>
+  <g class="asset" data-asset="molecule" transform="translate(316,95) scale(0.4)"><g><circle fill="none" stroke="#7B8794" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="26" r="12"/><circle fill="none" stroke="#7B8794" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" cx="26" cy="68" r="11"/><circle fill="none" stroke="#7B8794" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" cx="74" cy="68" r="11"/><path fill="none" stroke="#7B8794" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M44 36 L32 58M56 36 L68 58M37 68 h26"/></g></g>
+    <text class="node-label" x="336" y="173" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="336" dy="0">NO3-</tspan></text>
+  </g>
+  <g class="node" data-node="a3" data-role="product" data-asset="drop">
+    <rect class="node-box" x="476" y="85" width="168" height="96" rx="12" fill="#F9EFF4" stroke="#CC79A7" stroke-width="1.4"/>
+  <g class="asset" data-asset="drop" transform="translate(540,95) scale(0.4)"><g><path fill="none" stroke="#CC79A7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M50 12 C 34 40 26 52 26 64 a24 24 0 0 0 48 0 c0 -12 -8 -24 -24 -52 z"/></g></g>
+    <text class="node-label" x="560" y="173" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="560" dy="0">N2 + H2O</tspan></text>
+  </g>
+  <text class="panel-letter" x="682" y="77" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="start">b</text>
+  <text class="panel-title" x="698" y="77" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#1F2933" text-anchor="start">磁分离与回收</text>
+  <path class="edge" data-from="b1" data-to="b2" d="M 850 133 L 906 133" fill="none" stroke="#52606D" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="edge-label" x="878" y="195.5" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" fill="#52606D" text-anchor="middle">reuse 5 cycles</text>
+  <g class="node" data-node="b1" data-role="stage" data-asset="magnet">
+    <rect class="node-box" x="682" y="85" width="168" height="96" rx="12" fill="#E0EEF6" stroke="#0072B2" stroke-width="1.4"/>
+  <g class="asset" data-asset="magnet" transform="translate(746,95) scale(0.4)"><g><path fill="none" stroke="#0072B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M28 16 v34 a22 22 0 0 0 44 0 v-34 h-16 v34 a6 6 0 0 1 -12 0 v-34 z"/></g></g>
+    <text class="node-label" x="766" y="173" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="766" dy="0">磁分离器</tspan></text>
+  </g>
+  <g class="node" data-node="b2" data-role="material" data-asset="catalyst">
+    <rect class="node-box" x="906" y="85" width="168" height="96" rx="12" fill="#E0F3EE" stroke="#009E73" stroke-width="1.4"/>
+  <g class="asset" data-asset="catalyst" transform="translate(970,95) scale(0.4)"><g><circle fill="none" stroke="#009E73" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" cx="50" cy="50" r="32"/><circle fill="#009E73" stroke="none" cx="40" cy="40" r="5"/><circle fill="#009E73" stroke="none" cx="60" cy="44" r="5"/><circle fill="#009E73" stroke="none" cx="46" cy="62" r="5"/><circle fill="#009E73" stroke="none" cx="62" cy="64" r="4"/></g></g>
+    <text class="node-label" x="990" y="173" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#1F2933" text-anchor="middle"><tspan x="990" dy="0">Fe-BC 回收</tspan></text>
+  </g>
+  <g class="legend-item"><rect x="28" y="199" width="14" height="14" rx="3" fill="#E0F3EE" stroke="#009E73" stroke-width="1"/><text x="50" y="210" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">材料</text></g>
+  <g class="legend-item"><rect x="90" y="199" width="14" height="14" rx="3" fill="#E0EEF6" stroke="#0072B2" stroke-width="1"/><text x="112" y="210" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">单元</text></g>
+  <g class="legend-item"><rect x="152" y="199" width="14" height="14" rx="3" fill="#F9EFF4" stroke="#CC79A7" stroke-width="1"/><text x="174" y="210" font-family="'Noto Sans CJK SC', 'Source Sans Pro', 'DejaVu Sans', Arial, sans-serif" font-size="11" fill="#1F2933">产物</text></g>
+</svg>

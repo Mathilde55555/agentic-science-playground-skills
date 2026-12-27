@@ -1,0 +1,5 @@
+id,old,new,zh,en,font_px,n_lines,lines,fits,side
+L1,Temprature (degC),Temperature (°C),温度（°C）,Temperature (°C),16.0,1,Temperature (°C),,bottom axis
+L2,Rate (umol/min),Rate (µmol/min),速率（µmol/min）,Rate (µmol/min),16.0,1,Rate (µmol/min),,left axis
+L3,k = 0.42 +/- 0.03 /min,k = 0.42 ± 0.03 min⁻¹,k = 0.42 ± 0.03 min⁻¹,k = 0.42 ± 0.03 min⁻¹,16.0,1,k = 0.42 ± 0.03 min⁻¹,,inside top-left
+L4,"n=12, p<0.05","n = 12, p < 0.05",n = 12，p < 0.05,"n = 12, p < 0.05",16.0,1,"n = 12, p < 0.05",,inside top-right

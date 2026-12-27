@@ -1,0 +1,4 @@
+site_code,site_name,climate,elevation_m
+N,North,cool,100
+S,South,warm,130
+W,West,dry,160

@@ -1,0 +1,16 @@
+{"from": "v1", "to": "v2", "n_changed_slides": 3, "changed_slides": [2, 4, 5]}
+--- slide 2 ---
+  [title] 74 -> 16 chars
+   - Conventional nitrate treatment produces a brine that is hard to dispose of
+   + 常规脱硝工艺会产生难处置的浓盐水
+--- slide 4 ---
+  [title] 64 -> 29 chars
+   - Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar
+   + Fe-BC: 87.3% vs 41.2% removal
+  [body] 99 -> 88 chars
+   - First 30 days, three replicates / Removal fell to 68.7% by day 48 at site B / Evidence: Fig. 1 · p. 1 / 4
+   + First 30 days, n = 3 / Removal fell to 68.7% by day 48 at site B / Evidence: Fig. 1 · p. 1 / 4
+--- slide 5 ---
+  [notes] 197 -> 137 chars
+   - This is the honest limit of the story: two of three sites pass, one does not. If someone asks why, go back to the sulfate concentration on the next slide rather
+   + Two of three sites pass and one does not; point at the 14.2 mg/L effluent at site B and hand over to the sulfate table on the next slide.

@@ -1,0 +1,6 @@
+column,label,unit,type,range,values,missing_codes,required,description
+sample_id,样品编号,,text,,,NA,是,记录编号
+site,站点,,category,,North;South;West,NA,是,分组因子
+pH,酸碱度,SU,numeric,0-14,,NA;-999,否,现场测定
+hardness_mg_L,总硬度,mg/L,numeric,0-2000,,NA;-999,否,实验室测定
+nitrate_mg_L,硝酸盐,mg/L,numeric,0-500,,NA;-999,否,实验室测定

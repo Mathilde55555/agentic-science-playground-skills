@@ -1,0 +1,6 @@
+field,canonical_unit,valid_min,valid_max,hard_min,hard_max,rule_id,rule_text
+pH,pH,4.0,9.5,0,14,R-pH,"pH 物理上下限 0-14，超出置 invalid；4.0-9.5 为地表水参考范围，超出保留并标 out_of_range"
+NO3_N_mg_L,mg/L,0,50,0,200,R-NO3,"浓度不得为负（hard_min 0）；>50 mg/L 标 out_of_range"
+NH4_N_mg_L,mg/L,0,10,0,100,R-NH4,"hard_min 0；>10 mg/L 标 out_of_range"
+TP_ug_L,ug/L,0,2000,0,10000,R-TP,"hard_min 0；>2000 ug/L 标 out_of_range；单位统一到 ug/L"
+TOC_mg_L,mg/L,0,50,0,200,R-TOC,"hard_min 0；>50 mg/L 标 out_of_range"

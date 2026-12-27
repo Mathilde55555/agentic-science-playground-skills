@@ -1,0 +1,366 @@
+{
+  "case_id": "demo-ppt-001",
+  "status": "success",
+  "language": "en",
+  "summary": "8 editable slides from a 1-page paper; 8 page-level evidence pointers; 27 numbers traced to the paper; rendered to 8 PDF page(s).",
+  "paper": {
+    "path": "examples/demo_case/paper.txt",
+    "pages": 1,
+    "text_layer": true,
+    "figures": [
+      "Fig. 1",
+      "Fig. 2"
+    ],
+    "tables": [
+      "Table 1"
+    ],
+    "sections": [
+      "Abstract",
+      "Introduction",
+      "Materials and Methods",
+      "Results",
+      "Discussion",
+      "Conclusion"
+    ]
+  },
+  "template": {
+    "path": null,
+    "mode": "blank",
+    "note": null
+  },
+  "deck": {
+    "path": "/tmp/ppt2/deck.pptx",
+    "exists": true,
+    "bytes": 29242,
+    "engine": "pptx_min",
+    "mode": "blank",
+    "template": null
+  },
+  "slides": [
+    {
+      "index": 1,
+      "id": "S1",
+      "section": "Title",
+      "type": "title",
+      "claim": "Iron-modified biochar removed 87.3% of nitrate from real groundwater",
+      "bullets": [
+        "Column study, three field sites, 48 days",
+        "A. Author et al. — synthetic demo paper (not a real publication)"
+      ],
+      "evidence": [
+        {
+          "kind": "section",
+          "id": "Title",
+          "page": 1,
+          "caption": "title and abstract"
+        }
+      ],
+      "notes_chars": 198
+    },
+    {
+      "index": 2,
+      "id": "S2",
+      "section": "Introduction",
+      "type": "claim",
+      "claim": "Conventional nitrate treatment produces a brine that is hard to dispose of",
+      "bullets": [
+        "Ion exchange leaves a concentrated waste stream",
+        "Native biochar adsorbs little nitrate",
+        "Iron oxide coating adds positively charged sites"
+      ],
+      "evidence": [
+        {
+          "kind": "section",
+          "id": "Introduction",
+          "page": 1,
+          "caption": "paragraphs 1-2: problem and rationale"
+        }
+      ],
+      "notes_chars": 220
+    },
+    {
+      "index": 3,
+      "id": "S3",
+      "section": "Materials and Methods",
+      "type": "claim",
+      "claim": "Rice-straw biochar was iron-coated and run in columns on site water",
+      "bullets": [
+        "FeCl3 at Fe:C 0.25; 120 g per column",
+        "Three sites, 1.5 mL/min, nitrate by ion chromatography",
+        "Regeneration with 0.1 M NaCl at pH 11"
+      ],
+      "evidence": [
+        {
+          "kind": "section",
+          "id": "Materials and Methods",
+          "page": 1,
+          "caption": "column setup and analytical method"
+        }
+      ],
+      "notes_chars": 255
+    },
+    {
+      "index": 4,
+      "id": "S4",
+      "section": "Results",
+      "type": "figure",
+      "claim": "Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar",
+      "bullets": [
+        "First 30 days, three replicates",
+        "Removal fell to 68.7% by day 48 at site B"
+      ],
+      "evidence": [
+        {
+          "kind": "figure",
+          "id": "Fig. 1",
+          "page": 1,
+          "caption": "Nitrate removal efficiency of Fe-BC and unmodified biochar over 48 days"
+        }
+      ],
+      "notes_chars": 230
+    },
+    {
+      "index": 5,
+      "id": "S5",
+      "section": "Results",
+      "type": "figure",
+      "claim": "At site B the effluent crossed the drinking-water limit by day 48",
+      "bullets": [
+        "Effluent 14.2 mg/L at site B, above 10 mg/L",
+        "Sites A and C stayed below the limit"
+      ],
+      "evidence": [
+        {
+          "kind": "figure",
+          "id": "Fig. 2",
+          "page": 1,
+          "caption": "Breakthrough curves for site B against bed volumes"
+        }
+      ],
+      "notes_chars": 197
+    },
+    {
+      "index": 6,
+      "id": "S6",
+      "section": "Results",
+      "type": "table",
+      "claim": "Site B has the highest sulfate, 148 mg/L, and the worst removal",
+      "bullets": [
+        "Sulfate competes for the same adsorption sites",
+        "Our data cover sulfate below 150 mg/L, pH 6.5-8.2"
+      ],
+      "evidence": [
+        {
+          "kind": "table",
+          "id": "Table 1",
+          "page": 1,
+          "caption": "Groundwater quality at the three field sites"
+        }
+      ],
+      "notes_chars": 186
+    },
+    {
+      "index": 7,
+      "id": "S7",
+      "section": "Results",
+      "type": "claim",
+      "claim": "Regeneration costs 18.6% of the capacity and reuse stops after two cycles",
+      "bullets": [
+        "Removal 87.3% to 71.0% after 0.1 M NaCl",
+        "Surface area 312 m2/g to 247 m2/g",
+        "Third cycle down to 63.4%"
+      ],
+      "evidence": [
+        {
+          "kind": "section",
+          "id": "Results",
+          "page": 1,
+          "caption": "section 3.2 regeneration and reuse"
+        }
+      ],
+      "notes_chars": 183
+    },
+    {
+      "index": 8,
+      "id": "S8",
+      "section": "Conclusion",
+      "type": "summary",
+      "claim": "Fe-BC fits low-sulfate groundwater, but two cycles is the current limit",
+      "bullets": [
+        "Effluent below 10 mg/L at two of three sites",
+        "Field deployment needs more than two cycles of evidence"
+      ],
+      "evidence": [
+        {
+          "kind": "section",
+          "id": "Conclusion",
+          "page": 1,
+          "caption": "conclusion and stated limitation"
+        }
+      ],
+      "notes_chars": 183
+    }
+  ],
+  "evidence_map": [
+    {
+      "slide": 1,
+      "slide_id": "S1",
+      "paper_item": "Title",
+      "page": 1,
+      "kind": "section",
+      "caption": "title and abstract",
+      "used_for": "Iron-modified biochar removed 87.3% of nitrate from real groundwater"
+    },
+    {
+      "slide": 2,
+      "slide_id": "S2",
+      "paper_item": "Introduction",
+      "page": 1,
+      "kind": "section",
+      "caption": "paragraphs 1-2: problem and rationale",
+      "used_for": "Conventional nitrate treatment produces a brine that is hard to dispose of"
+    },
+    {
+      "slide": 3,
+      "slide_id": "S3",
+      "paper_item": "Materials and Methods",
+      "page": 1,
+      "kind": "section",
+      "caption": "column setup and analytical method",
+      "used_for": "Rice-straw biochar was iron-coated and run in columns on site water"
+    },
+    {
+      "slide": 4,
+      "slide_id": "S4",
+      "paper_item": "Fig. 1",
+      "page": 1,
+      "kind": "figure",
+      "caption": "Nitrate removal efficiency of Fe-BC and unmodified biochar over 48 days",
+      "used_for": "Fe-BC removed 87.3% of the nitrate against 41.2% for raw biochar"
+    },
+    {
+      "slide": 5,
+      "slide_id": "S5",
+      "paper_item": "Fig. 2",
+      "page": 1,
+      "kind": "figure",
+      "caption": "Breakthrough curves for site B against bed volumes",
+      "used_for": "At site B the effluent crossed the drinking-water limit by day 48"
+    },
+    {
+      "slide": 6,
+      "slide_id": "S6",
+      "paper_item": "Table 1",
+      "page": 1,
+      "kind": "table",
+      "caption": "Groundwater quality at the three field sites",
+      "used_for": "Site B has the highest sulfate, 148 mg/L, and the worst removal"
+    },
+    {
+      "slide": 7,
+      "slide_id": "S7",
+      "paper_item": "Results",
+      "page": 1,
+      "kind": "section",
+      "caption": "section 3.2 regeneration and reuse",
+      "used_for": "Regeneration costs 18.6% of the capacity and reuse stops after two cycles"
+    },
+    {
+      "slide": 8,
+      "slide_id": "S8",
+      "paper_item": "Conclusion",
+      "page": 1,
+      "kind": "section",
+      "caption": "conclusion and stated limitation",
+      "used_for": "Fe-BC fits low-sulfate groundwater, but two cycles is the current limit"
+    }
+  ],
+  "renders": {
+    "pdf": "/tmp/ppt2/renders/deck.pdf",
+    "pages": 8,
+    "png": [
+      "slide-1.png",
+      "slide-2.png",
+      "slide-3.png",
+      "slide-4.png",
+      "slide-5.png",
+      "slide-6.png",
+      "slide-7.png",
+      "slide-8.png"
+    ],
+    "fonts": [
+      "BAAAAA+Carlito-Bold",
+      "CAAAAA+ArialMT",
+      "DAAAAA+Carlito-Regular"
+    ]
+  },
+  "checks": {
+    "outline": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "detail": []
+    },
+    "numbers": {
+      "ok": true,
+      "verified": 27,
+      "rounded": 0,
+      "unverified": 0,
+      "bad_refs": 0
+    },
+    "render": {
+      "ok": true,
+      "pages": 8,
+      "png_count": 8,
+      "fonts_not_embedded": [],
+      "warnings": []
+    },
+    "figures": {
+      "extracted": null,
+      "not_extracted": null,
+      "detail": null
+    }
+  },
+  "change_log": [
+    {
+      "step": "extract_paper",
+      "detail": "1 page(s), 2 figure caption(s), 1 table caption(s)"
+    },
+    {
+      "step": "outline",
+      "detail": "8 slide(s), outline lint ok=True"
+    },
+    {
+      "step": "build",
+      "detail": "engine=pptx_min, mode=blank, bytes=29242"
+    },
+    {
+      "step": "render",
+      "detail": "pages=8, png=8"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "visual_quality",
+      "reason": "overlap, cropping and legibility are checked by looking at the PNG previews, not automatically"
+    },
+    {
+      "item": "scientific_summary",
+      "reason": "the main-line narrative was written by the agent from the paper text; claim wording is not machine-verified, only the numbers and the figure/table pointers are"
+    }
+  ],
+  "output_contract": {
+    "case_id": "demo-ppt-001",
+    "status": "success",
+    "contract_keys": [
+      "case_id",
+      "deck",
+      "slides",
+      "evidence_map",
+      "renders",
+      "status"
+    ],
+    "contract_mapping": {},
+    "contract_missing": []
+  }
+}

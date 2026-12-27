@@ -1,0 +1,3 @@
+id,old,new,zh,en,font_px,n_lines,lines,fits,side
+L1,Temprature (degC),Temperature (°C),温度（°C）,Temperature (°C),16,1,Temperature (°C),true,bottom axis
+L2,Rate (umol/min),Rate (µmol/min),速率（µmol/min）,Rate (µmol/min),16,1,Rate (µmol/min),true,left axis

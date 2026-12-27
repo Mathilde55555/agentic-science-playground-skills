@@ -1,0 +1,6 @@
+field,unit,dtype,description,valid_min,valid_max,missing_codes,nd_codes,is_key,notes
+sample_id,,string,Sample identifier,,,,,yes,"primary key; compare case-insensitively, trim whitespace"
+site,,categorical,Sampling site,,,,,no,
+sampling_date,,date,Sampling date (ISO 8601 preferred),,,,,no,"day-first when ambiguous"
+pH,pH,float,pH value (unitless),4.0,9.5,"-999,NA,未检测","ND,未检出,n.d.",no,
+analyte_mg_L,mg/L,float,Analyte concentration,0,50,"-999,NA,未检测","ND,未检出,n.d.",no,

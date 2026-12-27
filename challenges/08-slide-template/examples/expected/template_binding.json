@@ -1,0 +1,402 @@
+{
+  "template": "/tmp/t8/template.pptx",
+  "n_slides": 8,
+  "layouts_used": {
+    "Title Slide": 1,
+    "Title and Content": 7
+  },
+  "theme": {
+    "colors": {
+      "dk2": "1F497D",
+      "lt2": "EEECE1",
+      "accent1": "4F81BD",
+      "accent2": "C0504D",
+      "accent3": "9BBB59",
+      "accent4": "8064A2",
+      "accent5": "4BACC6",
+      "accent6": "F79646",
+      "hlink": "0000FF"
+    },
+    "fonts": {
+      "major_latin": "Calibri",
+      "major_ea": "",
+      "minor_latin": "Calibri",
+      "minor_ea": ""
+    }
+  },
+  "bindings": [
+    {
+      "slide": 1,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "CENTER_TITLE (3)",
+      "layout": "Title Slide",
+      "content": "claim",
+      "chars": 68
+    },
+    {
+      "slide": 1,
+      "shape": "Subtitle 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "SUBTITLE (4)",
+      "layout": "Title Slide",
+      "content": "bullets",
+      "n_bullets": 2
+    },
+    {
+      "slide": 1,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title Slide",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 1,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title Slide",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 1,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title Slide",
+      "content": "notes",
+      "chars": 198
+    },
+    {
+      "slide": 2,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 74
+    },
+    {
+      "slide": 2,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 3
+    },
+    {
+      "slide": 2,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 2,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 2,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 220
+    },
+    {
+      "slide": 3,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 67
+    },
+    {
+      "slide": 3,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 3
+    },
+    {
+      "slide": 3,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 3,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 3,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 255
+    },
+    {
+      "slide": 4,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 64
+    },
+    {
+      "slide": 4,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 2
+    },
+    {
+      "slide": 4,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 4,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 4,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 230
+    },
+    {
+      "slide": 5,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 65
+    },
+    {
+      "slide": 5,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 2
+    },
+    {
+      "slide": 5,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 5,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 5,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 197
+    },
+    {
+      "slide": 6,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 63
+    },
+    {
+      "slide": 6,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 2
+    },
+    {
+      "slide": 6,
+      "shape": "chart_table1.png",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "picture",
+      "file": "chart_table1.png",
+      "native_placeholder": false
+    },
+    {
+      "slide": 6,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 6,
+      "shape": "TextBox 5",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 6,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 186
+    },
+    {
+      "slide": 7,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 73
+    },
+    {
+      "slide": 7,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 3
+    },
+    {
+      "slide": 7,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 7,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 7,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 183
+    },
+    {
+      "slide": 8,
+      "shape": "Title 1",
+      "placeholder_idx": 0,
+      "placeholder_type": "TITLE (1)",
+      "layout": "Title and Content",
+      "content": "claim",
+      "chars": 71
+    },
+    {
+      "slide": 8,
+      "shape": "Content Placeholder 2",
+      "placeholder_idx": 1,
+      "placeholder_type": "OBJECT (7)",
+      "layout": "Title and Content",
+      "content": "bullets",
+      "n_bullets": 2
+    },
+    {
+      "slide": 8,
+      "shape": "TextBox 3",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "footer",
+      "created_textbox": true
+    },
+    {
+      "slide": 8,
+      "shape": "TextBox 4",
+      "placeholder_idx": null,
+      "placeholder_type": null,
+      "layout": "Title and Content",
+      "content": "slide_number",
+      "created_textbox": true
+    },
+    {
+      "slide": 8,
+      "shape": "(notes)",
+      "placeholder_idx": null,
+      "placeholder_type": "NOTES",
+      "layout": "Title and Content",
+      "content": "notes",
+      "chars": 183
+    }
+  ],
+  "warnings": [
+    "slide 6: body placeholder narrowed to 5.87 in to leave a column for the figure"
+  ]
+}

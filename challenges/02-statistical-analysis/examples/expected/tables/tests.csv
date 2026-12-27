@@ -1,0 +1,4 @@
+outcome,group,test,why,F,H,df,df1,df2,p,t,statistic,eta_squared,omega_squared,epsilon_squared,ci_low,ci_high,p_after_family_correction
+pH,site,kruskal_wallis,non-normal with a small group -> Kruskal-Wallis,,25.2608,2.0,,,3.27103e-06,,,,,0.5057,,,3.27103e-06
+hardness_mg_L,site,kruskal_wallis,non-normal with a small group -> Kruskal-Wallis,,28.7644,2.0,,,5.67394e-07,,,,,0.5818,,,1.13479e-06
+nitrate_mg_L,site,oneway_anova,all groups normal and equal variance,79.2096,,,2.0,46.0,1.26308e-15,,,0.775,0.7615,,0.699661,0.865397,3.78924e-15

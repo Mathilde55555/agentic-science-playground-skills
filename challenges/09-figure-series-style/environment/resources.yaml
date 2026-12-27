@@ -1,0 +1,30 @@
+name: figure-series-consistency
+version: "1.0"
+runtime:
+  python: ">=3.9"
+  packages:
+    - {name: cairosvg, required: false, note: "preferred SVG -> PNG rasteriser; the chain falls back to rsvg-convert, inkscape, imagemagick"}
+    - {name: Pillow, required: false, note: "only to read the PNG pixel size for the deliverable check"}
+  system:
+    - {name: "fonts: Noto Sans CJK SC / DejaVu Sans", note: "font stack of the default style; check with fc-list :lang=zh"}
+    - {name: "rsvg-convert | inkscape | imagemagick", required: false, note: "fallback rasterisers"}
+pipeline:
+  - scripts/style.py
+  - scripts/assets.py
+  - scripts/render_figure.py
+  - scripts/render_series.py
+  - scripts/to_png.py
+  - scripts/style_check.py
+  - scripts/make_asset_map.py
+  - scripts/make_result.py
+inputs:
+  - /input/case.json
+  - /input/task.md
+  - reference figures, assets and style requirements described by the case
+outputs:
+  - /app/output/figures/<figure_id>.svg
+  - /app/output/figures/<figure_id>.png
+  - /app/output/asset_map.json
+  - /app/output/style_check.json
+  - /app/output/result.json
+  - /app/work/style.json, /app/work/figures/*.json, /app/work/series.json

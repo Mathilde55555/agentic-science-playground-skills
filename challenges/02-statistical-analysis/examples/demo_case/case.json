@@ -1,0 +1,20 @@
+{
+  "case_id": "demo-stats-001",
+  "title": "站点水质汇总（合成 demo，非正式案例）",
+  "is_demo": true,
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "descriptive_statistics",
+    "inference",
+    "effect_sizes",
+    "confidence_intervals",
+    "interpretation",
+    "conclusions",
+    "dictionary",
+    "consistency",
+    "paired_structure"
+  ],
+  "data_dictionary": "data_dictionary.csv"
+}

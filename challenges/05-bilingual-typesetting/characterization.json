@@ -1,0 +1,50 @@
+{
+  "name": "figure-text-fix-bilingual",
+  "version": "1.0",
+  "challenge": "challenge-f2630d48 (G04 文字修正与中英双语排版)",
+  "language_versions": [
+    "zh",
+    "en",
+    "zh-en"
+  ],
+  "capabilities": [
+    "从 case.json / 手写 plan.json 抽取标签替换表（old -> new 或 zh/en 对照）",
+    "符号与单位 lint：u->µ、degC->°C、mg/l->mg/L、+/- ->±、3 x 4 -> 3×4、m/s2 -> m/s²、R2 -> R²、P<0.05 -> p < 0.05、双空格",
+    "限定语丢失检测：± ≈ ≤ ≥ × °C % n = SD SEM 95% CI P< log kDa rpm",
+    "排版规划：em 字宽估算、按宽换行（英文按词 / 中文按字 / 禁则）、字号适配与最小字号、 与保护区域的重叠检查",
+    "语言合规检查：zh 需汉字、en 不得含汉字、zh-en 需中英两行（符号型标签语言中性）",
+    "生成 prompt.md：逐条替换、保留约束、语言规则、输出规格",
+    "回读比对：NFKC 归一、µ/μ 等价、全半角等价、首字符差异、extra labels",
+    "result.json 组装与 output_contract 同义映射，未验证项写入 uncertainty"
+  ],
+  "not_in_scope": [
+    "重画图形或修改数据",
+    "案例未给出译文时自行翻译专业术语",
+    "改配色、坐标范围、图例顺序、误差棒含义",
+    "多子图版式重排"
+  ],
+  "verification": {
+    "unit_tests": {
+      "file": "tests/test_text_tools.py",
+      "assertions": 57,
+      "status": "pass"
+    },
+    "demo_case": {
+      "path": "examples/demo_case",
+      "kind": "synthetic (self-made), not an official test case",
+      "labels": 4,
+      "language": "zh-en",
+      "lint_warnings": 0,
+      "label_check_correct_readback": "4/4 ok",
+      "label_check_wrong_readback": "failed_ids [L2, L4], first diff reported"
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "dataset download requires a bohr vouch session that is not available in this environment"
+    },
+    "image_generation": {
+      "status": "not executed locally",
+      "note": "the prompt.md is produced and lint-checked; actual image generation happens in the platform harness"
+    }
+  }
+}

@@ -1,0 +1,526 @@
+[
+  {
+    "id": "fig1",
+    "kind": "line",
+    "spec": {
+      "kind": "line",
+      "x": "sampling_date",
+      "y": "pH",
+      "group": "site",
+      "n": {
+        "all": 35
+      },
+      "x_label": "sampling_date",
+      "y_label": "pH",
+      "title": "pH over sampling_date",
+      "error_bar": null,
+      "stats_sentence": null,
+      "data_summary": {
+        "n": 35
+      },
+      "panel": "A"
+    },
+    "files": [
+      {
+        "format": "pdf",
+        "file": "fig1.pdf",
+        "bytes": 13248,
+        "dpi": null,
+        "vector": true
+      },
+      {
+        "format": "png",
+        "file": "fig1.png",
+        "bytes": 75885,
+        "dpi": 300,
+        "vector": false
+      }
+    ],
+    "caption": "**pH over sampling_date** x 轴为 sampling_date，y 轴为 pH；all: n=35。",
+    "caption_check": {
+      "ok": true,
+      "problems": [],
+      "length": 63,
+      "requires_error_bar": false
+    },
+    "palette": [
+      "#0072B2"
+    ],
+    "palette_check": {
+      "colorblind_safe": "Okabe-Ito",
+      "grayscale": {
+        "min_gap": null,
+        "needs_secondary_channel": false,
+        "pairs": []
+      },
+      "secondary_channel": "marker / hatch / linestyle per series"
+    },
+    "canvas": {
+      "width_mm": 89.0,
+      "height_mm": 65.0,
+      "actual_width_mm": 83.9,
+      "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "axis_labels": {
+      "x": "sampling_date",
+      "y": "pH"
+    },
+    "n": {
+      "all": 35
+    }
+  },
+  {
+    "id": "fig2",
+    "kind": "panel",
+    "spec": {
+      "kind": "box",
+      "x": "site",
+      "y": "pH",
+      "n": {
+        "North": 12,
+        "South": 12,
+        "West": 11
+      },
+      "x_label": "site",
+      "y_label": "pH",
+      "title": "pH by site",
+      "error_bar": "均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR",
+      "stats_sentence": "3 组比较（单因素 ANOVA，F(2,32)=38.6524，p=2.91e-09；η²=0.7072）。",
+      "data_summary": {
+        "North": {
+          "n": 12,
+          "median": 7.23,
+          "q1": 7.0025,
+          "q3": 7.3525,
+          "mean": 7.166667
+        },
+        "South": {
+          "n": 12,
+          "median": 7.83,
+          "q1": 7.6,
+          "q3": 8.0425,
+          "mean": 7.9025
+        },
+        "West": {
+          "n": 11,
+          "median": 6.68,
+          "q1": 6.5,
+          "q3": 6.925,
+          "mean": 6.706364
+        }
+      },
+      "posthoc": [
+        {
+          "a": "North",
+          "b": "South",
+          "test": "welch_t",
+          "p": 6.61287e-05,
+          "t": -5.1899,
+          "df": 17.6,
+          "mean_diff": -0.735833,
+          "ci_low": -3.228027,
+          "ci_high": -1.629815,
+          "cohen_d": -2.1188,
+          "hedges_g": -2.0457,
+          "p_holm": 0.000132,
+          "significant_after_correction": true
+        },
+        {
+          "a": "North",
+          "b": "West",
+          "test": "welch_t",
+          "p": 0.000567763,
+          "t": 4.1005,
+          "df": 19.77,
+          "mean_diff": 0.460303,
+          "ci_low": 0.97803,
+          "ci_high": 2.959545,
+          "cohen_d": 1.7242,
+          "hedges_g": 1.6619,
+          "p_holm": 0.000568,
+          "significant_after_correction": true
+        },
+        {
+          "a": "South",
+          "b": "West",
+          "test": "welch_t",
+          "p": 1.57619e-07,
+          "t": 7.9482,
+          "df": 19.43,
+          "mean_diff": 1.196136,
+          "ci_low": 2.580708,
+          "ci_high": 4.917521,
+          "cohen_d": 3.2625,
+          "hedges_g": 3.1445,
+          "p_holm": 0.0,
+          "significant_after_correction": true
+        }
+      ],
+      "significance_marker": "* p<0.05, ** p<0.01, *** p<0.001 (Holm 校正后)",
+      "panel": "A"
+    },
+    "files": [
+      {
+        "format": "pdf",
+        "file": "fig2.pdf",
+        "bytes": 19323,
+        "dpi": null,
+        "vector": true
+      },
+      {
+        "format": "png",
+        "file": "fig2.png",
+        "bytes": 89235,
+        "dpi": 300,
+        "vector": false
+      }
+    ],
+    "caption": "**pH 等 3 个结果按 site 的比较** x 轴为 site，y 轴为 pH；North: n=12，South: n=12，West: n=11。 (A) pH by site：pH 按 site 分组，n=12/12/11；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（单因素 ANOVA，F(2,32)=38.6524，p=2.91e-09；η²=0.7072）。 (B) hardness_mg_L by site：hardness_mg_L (mg/L) 按 site 分组，n=12/11/12；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（Kruskal–Wallis，H=19.6657，df=2，p=5.37e-05；ε²=0.5521）。 (C) nitrate_mg_L by site：nitrate_mg_L (mg/L) 按 site 分组，n=11/12/12；误差线表示均值 ± 95% 置信区间（t 区间，菱形标记）；箱体为四分位距，须为 1.5×IQR。 3 组比较（单因素 ANOVA，F(2,32)=119.6003，p=1.41e-15；η²=0.882）。",
+    "caption_check": {
+      "ok": true,
+      "problems": [],
+      "length": 570,
+      "requires_error_bar": true
+    },
+    "palette": [
+      "#0072B2",
+      "#D55E00",
+      "#009E73"
+    ],
+    "palette_check": {
+      "colorblind_safe": "Okabe-Ito",
+      "grayscale": {
+        "min_gap": 0.0354,
+        "worst_pair": [
+          "#D55E00",
+          "#009E73"
+        ],
+        "needs_secondary_channel": true,
+        "pairs": [
+          {
+            "a": "#0072B2",
+            "b": "#D55E00",
+            "gap": 0.069
+          },
+          {
+            "a": "#0072B2",
+            "b": "#009E73",
+            "gap": 0.1044
+          },
+          {
+            "a": "#D55E00",
+            "b": "#009E73",
+            "gap": 0.0354
+          }
+        ]
+      },
+      "secondary_channel": "marker / hatch / linestyle per series"
+    },
+    "canvas": {
+      "width_mm": 180.0,
+      "height_mm": 62.0,
+      "actual_width_mm": 172.6,
+      "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "axis_labels": {
+      "x": "site",
+      "y": "pH"
+    },
+    "n": {
+      "North": 12,
+      "South": 12,
+      "West": 11
+    }
+  },
+  {
+    "id": "fig3",
+    "kind": "scatter",
+    "spec": {
+      "kind": "scatter",
+      "x": "pH",
+      "y": "hardness_mg_L",
+      "group": "site",
+      "n": {
+        "all": 34
+      },
+      "x_label": "pH",
+      "y_label": "hardness_mg_L (mg/L)",
+      "title": "hardness_mg_L vs pH",
+      "error_bar": null,
+      "stats_sentence": "Pearson r=0.1168（p=0.511，n=34），Spearman ρ=-0.6124。",
+      "data_summary": {
+        "n": 34,
+        "x_min": 6.3,
+        "x_max": 8.89,
+        "y_min": 79.8,
+        "y_max": 1480.0
+      },
+      "panel": "A"
+    },
+    "files": [
+      {
+        "format": "pdf",
+        "file": "fig3.pdf",
+        "bytes": 14388,
+        "dpi": null,
+        "vector": true
+      },
+      {
+        "format": "png",
+        "file": "fig3.png",
+        "bytes": 65562,
+        "dpi": 300,
+        "vector": false
+      }
+    ],
+    "caption": "**hardness_mg_L vs pH** x 轴为 pH，y 轴为 hardness_mg_L (mg/L)；all: n=34。 Pearson r=0.1168（p=0.511，n=34），Spearman ρ=-0.6124。",
+    "caption_check": {
+      "ok": true,
+      "problems": [],
+      "length": 119,
+      "requires_error_bar": false
+    },
+    "palette": [
+      "#0072B2"
+    ],
+    "palette_check": {
+      "colorblind_safe": "Okabe-Ito",
+      "grayscale": {
+        "min_gap": null,
+        "needs_secondary_channel": false,
+        "pairs": []
+      },
+      "secondary_channel": "marker / hatch / linestyle per series"
+    },
+    "canvas": {
+      "width_mm": 89.0,
+      "height_mm": 65.0,
+      "actual_width_mm": 84.0,
+      "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "axis_labels": {
+      "x": "pH",
+      "y": "hardness_mg_L (mg/L)"
+    },
+    "n": {
+      "all": 34
+    }
+  },
+  {
+    "id": "fig4",
+    "kind": "heatmap",
+    "spec": {
+      "kind": "heatmap",
+      "cols": [
+        "pH",
+        "hardness_mg_L",
+        "nitrate_mg_L"
+      ],
+      "n": {
+        "columns": 3,
+        "rows": 33
+      },
+      "x_label": "variable",
+      "y_label": "variable",
+      "title": "Correlation matrix",
+      "error_bar": null,
+      "stats_sentence": null,
+      "data_summary": {
+        "n_pairs": 3,
+        "r_min": 0.11681797050755119,
+        "r_max": 1.0
+      },
+      "color_scale": {
+        "vmin": -1,
+        "vmax": 1,
+        "cmap": "RdBu_r",
+        "note": "fixed [-1,1] so colours are comparable across figures"
+      },
+      "panel": "A"
+    },
+    "files": [
+      {
+        "format": "pdf",
+        "file": "fig4.pdf",
+        "bytes": 11906,
+        "dpi": null,
+        "vector": true
+      },
+      {
+        "format": "png",
+        "file": "fig4.png",
+        "bytes": 63720,
+        "dpi": 300,
+        "vector": false
+      }
+    ],
+    "caption": "**Correlation matrix** x 轴为 variable，y 轴为 variable；columns: n=3，rows: n=33。 颜色之外还使用符号/填充纹理区分类别，灰度打印与色觉障碍下仍可辨。",
+    "caption_check": {
+      "ok": true,
+      "problems": [],
+      "length": 109,
+      "requires_error_bar": false
+    },
+    "palette": [
+      "#0072B2",
+      "#D55E00"
+    ],
+    "palette_check": {
+      "colorblind_safe": "Okabe-Ito",
+      "grayscale": {
+        "min_gap": 0.069,
+        "worst_pair": [
+          "#0072B2",
+          "#D55E00"
+        ],
+        "needs_secondary_channel": false,
+        "pairs": [
+          {
+            "a": "#0072B2",
+            "b": "#D55E00",
+            "gap": 0.069
+          }
+        ]
+      },
+      "secondary_channel": "marker / hatch / linestyle per series"
+    },
+    "canvas": {
+      "width_mm": 89.0,
+      "height_mm": 65.0,
+      "actual_width_mm": 75.2,
+      "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "axis_labels": {
+      "x": "variable",
+      "y": "variable"
+    },
+    "n": {
+      "columns": 3,
+      "rows": 33
+    }
+  },
+  {
+    "id": "fig5",
+    "kind": "hist",
+    "spec": {
+      "kind": "hist",
+      "x": "pH",
+      "y": null,
+      "group": "site",
+      "n": {
+        "North": 12,
+        "South": 12,
+        "West": 11
+      },
+      "x_label": "pH",
+      "y_label": "Count",
+      "title": "Distribution of pH",
+      "error_bar": null,
+      "stats_sentence": null,
+      "data_summary": {
+        "n_total": 35,
+        "n_North": 12,
+        "n_South": 12,
+        "n_West": 11
+      },
+      "panel": "A"
+    },
+    "files": [
+      {
+        "format": "pdf",
+        "file": "fig5.pdf",
+        "bytes": 24118,
+        "dpi": null,
+        "vector": true
+      },
+      {
+        "format": "png",
+        "file": "fig5.png",
+        "bytes": 52132,
+        "dpi": 300,
+        "vector": false
+      }
+    ],
+    "caption": "**Distribution of pH** x 轴为 pH，y 轴为 Count；North: n=12，South: n=12，West: n=11。 颜色之外还使用符号/填充纹理区分类别，灰度打印与色觉障碍下仍可辨。",
+    "caption_check": {
+      "ok": true,
+      "problems": [],
+      "length": 111,
+      "requires_error_bar": false
+    },
+    "palette": [
+      "#0072B2",
+      "#D55E00",
+      "#009E73"
+    ],
+    "palette_check": {
+      "colorblind_safe": "Okabe-Ito",
+      "grayscale": {
+        "min_gap": 0.0354,
+        "worst_pair": [
+          "#D55E00",
+          "#009E73"
+        ],
+        "needs_secondary_channel": true,
+        "pairs": [
+          {
+            "a": "#0072B2",
+            "b": "#D55E00",
+            "gap": 0.069
+          },
+          {
+            "a": "#0072B2",
+            "b": "#009E73",
+            "gap": 0.1044
+          },
+          {
+            "a": "#D55E00",
+            "b": "#009E73",
+            "gap": 0.0354
+          }
+        ]
+      },
+      "secondary_channel": "marker / hatch / linestyle per series"
+    },
+    "canvas": {
+      "width_mm": 89.0,
+      "height_mm": 65.0,
+      "actual_width_mm": 83.8,
+      "note": "bbox trimmed to content; actual_width_mm is the saved canvas",
+      "dpi": 300,
+      "formats": [
+        "pdf",
+        "png"
+      ]
+    },
+    "axis_labels": {
+      "x": "pH",
+      "y": "Count"
+    },
+    "n": {
+      "North": 12,
+      "South": 12,
+      "West": 11
+    }
+  }
+]

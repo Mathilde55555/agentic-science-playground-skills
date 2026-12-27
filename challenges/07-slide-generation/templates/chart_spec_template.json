@@ -1,0 +1,12 @@
+{
+  "_comment": "Redraw a chart ONLY from numbers that the paper actually prints (a table or a data file). Never estimate values from a picture.",
+  "chart": "bar",
+  "x": "column with the categories or x values",
+  "y": "numeric column, or a list of columns",
+  "yerr": "optional error column or null",
+  "xlabel": "axis label with the unit when applicable",
+  "ylabel": "axis label with the unit",
+  "title": "short chart title (the slide claim stays on the slide)",
+  "source": "Table 1, p. 2",
+  "out": "chart_table1.png"
+}

@@ -1,0 +1,18 @@
+{
+  "figure_id": "fig1",
+  "title": "图1 · Fe-BC 除硝酸盐工艺流程",
+  "orientation": "left-to-right",
+  "nodes": [
+    {"id": "n1", "label": "进水\nInfluent", "asset": "tank", "role": "water", "col": 0, "row": 0},
+    {"id": "n2", "label": "Fe-BC 反应器", "asset": "reactor", "role": "stage", "col": 1, "row": 0},
+    {"id": "n3", "label": "膜过滤单元", "asset": "membrane", "role": "stage", "col": 2, "row": 0},
+    {"id": "n4", "label": "出水", "asset": "storage", "role": "product", "col": 3, "row": 0}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "label": "Q = 2 L/h"},
+    {"from": "n2", "to": "n3", "label": "HRT 48 d"},
+    {"from": "n3", "to": "n4", "label": "87.3% removal"}
+  ],
+  "legend": [{"role": "water", "label": "进水单元"}, {"role": "stage", "label": "处理单元"},
+             {"role": "product", "label": "出水/产品"}]
+}

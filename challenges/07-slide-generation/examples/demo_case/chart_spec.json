@@ -1,0 +1,4 @@
+{"chart": "bar", "x": "Site", "y": "Nitrate_removal_pct",
+ "xlabel": "Field site", "ylabel": "Nitrate removal (%)",
+ "title": "Removal at the three sites (Table 1)", "source": "Table 1, p. 1",
+ "out": "chart_table1.png"}

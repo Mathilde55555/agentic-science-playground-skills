@@ -1,0 +1,17 @@
+{
+  "case_id": "demo-ppt-001",
+  "is_demo": true,
+  "paper": "paper.txt",
+  "slide_budget": 8,
+  "audience": "conference talk, 10 min",
+  "language": "en",
+  "template": null,
+  "output_contract": [
+    "case_id",
+    "deck",
+    "slides",
+    "evidence_map",
+    "renders",
+    "status"
+  ]
+}

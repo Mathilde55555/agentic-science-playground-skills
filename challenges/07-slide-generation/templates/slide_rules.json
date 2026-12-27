@@ -1,0 +1,13 @@
+{
+  "slide_budget": 14,
+  "min_slides": 6,
+  "claim_max_chars": 95,
+  "bullets_max": 5,
+  "bullet_max_chars": 70,
+  "slide_text_max_chars": 420,
+  "notes_min_chars": 80,
+  "notes_max_chars": 900,
+  "notes_overlap_max": 0.60,
+  "results_sections": ["results", "result", "results and discussion"],
+  "evidence_kinds": ["figure", "table", "equation", "section", "text"]
+}

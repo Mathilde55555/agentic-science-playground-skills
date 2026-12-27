@@ -1,0 +1,12 @@
+{
+  "case_id": "demo-fig-001",
+  "is_demo": true,
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "figures",
+    "chart_selection",
+    "uncertainty"
+  ]
+}

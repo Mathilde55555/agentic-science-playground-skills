@@ -1,0 +1,29 @@
+{
+  "_comment": "Slide outline. One claim per slide, every claim carries an evidence pointer that exists in paper_text.json (id + page).",
+  "deck_title": "one line",
+  "audience": "who listens, how long",
+  "time_minutes": 10,
+  "slide_budget": 8,
+  "language": "en",
+  "slides": [
+    {
+      "id": "S1",
+      "type": "title",
+      "section": "Title",
+      "claim": "the paper's main claim or deliverable, one sentence, <= 95 chars",
+      "bullets": ["setup in 3-6 words", "authors / venue / year"],
+      "evidence": [{"kind": "section", "id": "Title", "page": 1, "caption": "title and abstract"}],
+      "notes": "transition + what to look at + the backup answer. Do not repeat the bullets.",
+      "figure_file": null
+    },
+    {
+      "id": "S4",
+      "type": "figure",
+      "section": "Results",
+      "claim": "what THIS figure supports, no more",
+      "bullets": ["key number with unit", "comparison or condition"],
+      "evidence": [{"kind": "figure", "id": "Fig. 1", "page": 2, "caption": "as printed in the paper"}],
+      "notes": "point at the panel; say what the error bar is; hand over to the next slide"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: figure-text-fix-bilingual
+version: "1.0"
+runtime:
+  python: ">=3.9"
+  packages: []
+  stdlib: [json, csv, re, unicodedata, difflib, argparse, pathlib]
+  external: image-generation/editing model provided by the platform harness
+network: none
+entrypoint: scripts/plan_labels.py
+verify: scripts/check_labels.py
+assemble: scripts/make_result.py
+tests: tests/test_text_tools.py
+inputs:
+  - /input/case.json
+  - /input/task.md
+  - source figure (png/jpg/pdf/svg as given by the case)
+  - optional label table (csv) or bilingual glossary inside case.json
+outputs:
+  - /app/output/<figure>_<language>.png
+  - /app/output/label_check.json
+  - /app/output/result.json
+  - /app/output/label_table.csv
+  - /app/work/label_plan/{plan.json,prompt.md,label_table.csv,lint.json}
+limits:
+  files: 50
+  file_size_kb: 500
+  total_size_mb: 2
+  encoding: utf-8
+  budget: {requests: 64, seconds: 900, tokens: 16384}

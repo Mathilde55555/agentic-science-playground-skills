@@ -1,0 +1,50 @@
+# Resource entry point for research-data-clean.
+# Declares the tools and bundled files the Skill uses. Bundled files are
+# relative to this file's directory.
+name: research-data-clean
+description: 科研数据清洗（缺失值/异常值/重复记录/格式与单位转换/质量报告），规则驱动、可复跑、可核对
+
+runtime: python3
+python: ">=3.8"
+dependencies: none (Python standard library only)
+
+tools:
+  - name: scientific-python
+    purpose: fallback for a pandas/numpy-based analysis if a case needs it
+    required: false
+
+bundled:
+  - path: SKILL.md
+    purpose: skill instructions (this is the file the evaluator installs)
+  - path: scripts/clean_table.py
+    purpose: main cleaning pipeline (reads dictionary + rules + workorder)
+  - path: scripts/verify_consistency.py
+    purpose: independent report-vs-table consistency check
+  - path: templates/data_dictionary_template.csv
+    purpose: data dictionary template (field/unit/dtype/valid range/missing+ND codes/is_key)
+  - path: templates/qc_rules_template.csv
+    purpose: per-metric unit/QC rule template (hard bounds vs reference range, rule_id)
+  - path: templates/result.schema.json
+    purpose: result.json output contract template
+  - path: tests/test_clean_table.py
+    purpose: unit tests (number parsing, decimal comma, units, mojibake, cell states)
+  - path: examples/demo_case/
+    purpose: synthetic demo case with injected storage/encoding faults (NOT a formal case)
+  - path: examples/expected/
+    purpose: demo outputs, labeled as illustrative example
+
+inputs:
+  - /input/case.json  (case_id, output_contract)
+  - /input/task.md    (task statement)
+  - data files: an aggregate table + data dictionary + per-metric unit/QC rules + cleaning workorder
+
+outputs:
+  - /app/output/result.json
+  - /app/output/cleaned_table.csv
+  - /app/output/quality_report.json
+  - /app/output/conversion_map.csv
+  - /app/output/selfcheck.json
+
+notes: >
+  No imputation and no population statistics are performed. Every changed cell is
+  recorded in conversion_map.csv with its rule_id; the original raw value is kept.

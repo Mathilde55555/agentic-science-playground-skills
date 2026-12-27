@@ -1,0 +1,99 @@
+{
+  "name": "template-faithful-slides",
+  "version": "1.0",
+  "challenge": "ppt-710fbc72 学术 PPT 模板与格式适配",
+  "capabilities": [
+    "读模板：版式清单、每个占位符（idx/type/几何）、主题字体（latin+ea）、主题色、页面尺寸",
+    "按角色选版式并实例化模板版式；title/body 写进占位符（继承主题字号配色）",
+    "图片优先塞进 PICTURE 占位符，否则收窄 body 占位符给图留列，保持等比",
+    "页脚与页码：占位符优先，没有则统一几何新建（第 1 页定稿，后续照抄）",
+    "template_binding.json：slide → layout → placeholder(idx/type) → 内容类型，新建文本框会标记",
+    "layout_audit：文本溢出、越界、字号阶梯、图片拉伸、文字压图、WCAG 对比度、整册一致性",
+    "export_parity：PDF 页数、逐页文字词召回、嵌入字体、每页图片数",
+    "论文证据索引、按图注裁图、按数据表重绘、大纲规则、数字与图号溯源",
+    "起始稿：读稿、锚定编辑、版本/diff/回滚（母版主题字节不变）",
+    "result.json：template_binding、layout_audit、export_parity、versions、evidence_map、contract 映射"
+  ],
+  "not_in_scope": [
+    "设计或修改模板本身",
+    "补做分析改数据",
+    "从图像估读数值",
+    "判断 claim 的学理对错"
+  ],
+  "verification": {
+    "unit_tests": [
+      {
+        "file": "tests/test_template_fit.py",
+        "assertions": 34,
+        "status": "pass"
+      },
+      {
+        "file": "tests/test_paper_to_ppt.py",
+        "assertions": 48,
+        "status": "pass"
+      },
+      {
+        "file": "tests/test_edit_and_chart.py",
+        "assertions": 39,
+        "status": "pass"
+      }
+    ],
+    "demo": {
+      "kind": "synthetic (official cases not provided)",
+      "template": {
+        "source": "examples/make_demo_template.py",
+        "layouts": 11,
+        "placeholders": 58,
+        "slot": "16:9 13.333x7.5 in",
+        "theme_font": "Calibri",
+        "theme_colors": 9
+      },
+      "fill": {
+        "slides": 8,
+        "template_mode": "layouts",
+        "layouts_used": {
+          "Title Slide": 1,
+          "Title and Content": 7
+        },
+        "warnings": 0
+      },
+      "layout_audit": {
+        "ok": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "export_parity": {
+        "pdf_pages": 8,
+        "min_recall": 1.0,
+        "fonts_not_embedded": 0
+      },
+      "outline": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "numbers": {
+        "verified": 27,
+        "unverified": 0,
+        "bad_refs": 0
+      }
+    },
+    "baseline": {
+      "file": "examples/baseline_naive.py",
+      "result": {
+        "slides": 8,
+        "with_evidence": 0,
+        "with_notes": 0,
+        "lint_errors": 41,
+        "lint_warnings": 3
+      }
+    },
+    "official_cases": {
+      "status": "not run",
+      "reason": "datasets were not included in this environment"
+    },
+    "baseline_agent_comparison": {
+      "status": "not run",
+      "note": "the baseline is a local paragraph-to-slides script, not the platform whiteboard"
+    }
+  }
+}

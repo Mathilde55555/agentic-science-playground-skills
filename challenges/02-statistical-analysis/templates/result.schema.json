@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "research-stats result.json",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "summary",
+    "descriptive_statistics",
+    "inference",
+    "effect_sizes",
+    "confidence_intervals",
+    "interpretation",
+    "uncertainty",
+    "sources",
+    "selfcheck",
+    "data_dictionary",
+    "dictionary_check",
+    "paired_detection",
+    "consistency_ci_vs_test"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object"
+    },
+    "cleaning": {
+      "type": "object",
+      "properties": {
+        "n_rows_in": {
+          "type": "integer"
+        },
+        "n_duplicate_rows": {
+          "type": "integer"
+        },
+        "n_rows_after_dedup": {
+          "type": "integer"
+        },
+        "per_column": {
+          "type": "object"
+        }
+      }
+    },
+    "plan": {
+      "type": "object"
+    },
+    "descriptive_statistics": {
+      "type": "object",
+      "properties": {
+        "overall": {
+          "type": "object"
+        },
+        "by_group": {
+          "type": "object"
+        }
+      }
+    },
+    "inference": {
+      "type": "object",
+      "properties": {
+        "group_comparisons": {
+          "type": "array"
+        },
+        "correlations": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "categorical_associations": {
+          "type": "array"
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "multiple_comparison_correction": {
+          "type": "string"
+        }
+      }
+    },
+    "effect_sizes": {
+      "type": "array"
+    },
+    "confidence_intervals": {
+      "type": "object"
+    },
+    "interpretation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "figures": {
+      "type": "array"
+    },
+    "units": {
+      "type": "object"
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "selfcheck": {
+      "type": "object"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "data_dictionary": {
+      "type": "object",
+      "description": "source, format, n_fields, documented, undocumented, units, missing_codes"
+    },
+    "dictionary_check": {
+      "type": "object",
+      "description": "per-column range/domain/required/unit checks; violations[]; mutated_data=false"
+    },
+    "paired_detection": {
+      "type": "object",
+      "description": "detected, mode (long|wide|explicit), subject, within, levels, n_subjects, evidence|reason"
+    },
+    "paired_auto": {
+      "type": "array",
+      "description": "paired t / Wilcoxon results with mean_difference CI and d_z"
+    },
+    "consistency_ci_vs_test": {
+      "type": "object",
+      "description": "checked, mismatches[], ok"
+    },
+    "effect_size_caliber": {
+      "type": "object",
+      "description": "bands and source for each effect-size family"
+    },
+    "status_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

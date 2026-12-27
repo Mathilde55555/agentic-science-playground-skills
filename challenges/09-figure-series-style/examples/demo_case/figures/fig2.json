@@ -1,0 +1,23 @@
+{
+  "figure_id": "fig2",
+  "title": "图2 · 反应机理两面板",
+  "panel_cols": 2,
+  "panels": [
+    {"letter": "a", "title": "表面吸附与电子转移",
+     "nodes": [
+       {"id": "a1", "label": "Fe-BC 表面", "asset": "catalyst", "role": "material", "col": 0, "row": 0},
+       {"id": "a2", "label": "NO3-", "asset": "molecule", "role": "neutral", "col": 1, "row": 0},
+       {"id": "a3", "label": "N2 + H2O", "asset": "drop", "role": "product", "col": 2, "row": 0}
+     ],
+     "edges": [{"from": "a1", "to": "a2", "label": "e- transfer"},
+               {"from": "a2", "to": "a3", "label": "reduction"}]},
+    {"letter": "b", "title": "磁分离与回收",
+     "nodes": [
+       {"id": "b1", "label": "磁分离器", "asset": "magnet", "role": "stage", "col": 0, "row": 0},
+       {"id": "b2", "label": "Fe-BC 回收", "asset": "catalyst", "role": "material", "col": 1, "row": 0}
+     ],
+     "edges": [{"from": "b1", "to": "b2", "label": "reuse 5 cycles"}]}
+  ],
+  "legend": [{"role": "material", "label": "材料"}, {"role": "stage", "label": "单元"},
+             {"role": "product", "label": "产物"}]
+}
