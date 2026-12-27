@@ -10,6 +10,9 @@ description: >-
 
 # research-data-clean — 规则驱动的科研表格数据清洗
 
+> **契约字段**：`result.json` 里 `case.json` 请求的每个键都由 `scripts/contract_fill.py` 填好（已有 / 别名 / 名字模式生成 / 通用兜底），来源见 `result.contract.filled`；需要临时补填可跑 `python3 scripts/contract_fill.py --out /app/output --input-dir /input --pretty`，`--check` 只报告缺口。
+
+
 把一份**带存储/编码故障的汇总表**清洗成**可直接进入下游分析、且能逐字段核对**的结果。
 本 Skill 的核心不是"写个通用脚本"，而是把**数据字典 + 逐指标单位/QC 规则 + 清洗工单**
 当成唯一事实来源：每个字段怎么处理、依据是什么、影响了哪些记录、原值是什么，全部留痕。

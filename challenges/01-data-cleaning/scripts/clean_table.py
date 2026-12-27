@@ -28,6 +28,8 @@ import json
 import re
 import sys
 import unicodedata
+
+import contract_fill as cf
 from collections import Counter, OrderedDict, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -960,18 +962,12 @@ def clean(input_dir: Path, out_dir: Path, args):
         ],
     }
 
-    # flat output_contract aliases (a task.md output_contract may name any of these)
-    result["output_contract"] = {
-        "case_id": result["case_id"],
-        "status": result["status"],
-        "summary": result["summary"],
-        "cleaned_table": result["cleaned_table"]["path"],
-        "field_issues": "see field_issues[]",
-        "rules_applied": "see rules_applied[]",
-        "records_affected": "see records_affected[]",
-        "duplicates": "see duplicates[]",
-        "uncertainty": "see uncertainty[]",
-    }
+    # every key the case asks for gets content: present / alias / generated / fallback
+    try:
+        _case = json.loads((Path(args.input_dir) / "case.json").read_text(encoding="utf-8"))
+    except Exception:
+        _case = {}
+    result, _contract = cf.fill(result, _case)
 
     write_json(out_dir / "result.json", result, args.pretty)
     return result

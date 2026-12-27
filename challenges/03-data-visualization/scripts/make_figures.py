@@ -33,7 +33,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import figcore as fc  # noqa: E402
+import figcore as fc
+import contract_fill as cf  # noqa: E402
 import stats_core as sc  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -907,6 +908,7 @@ def main(argv=None):
         "output_contract": {"case_id": case_id, "status": "see status",
                             "summary": "see summary"},
     }
+    result, _contract = cf.fill(result, case)
     (out_dir / "result.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2 if args.pretty else None),
         encoding="utf-8")

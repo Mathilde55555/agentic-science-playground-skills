@@ -7,6 +7,10 @@
     "summary",
     "figures",
     "chart_selection",
-    "uncertainty"
+    "uncertainty",
+    "answer",
+    "questions",
+    "methods",
+    "artifacts"
   ]
 }

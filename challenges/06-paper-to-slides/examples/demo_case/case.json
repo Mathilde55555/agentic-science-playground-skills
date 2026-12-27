@@ -12,6 +12,9 @@
     "slides",
     "evidence_map",
     "renders",
-    "status"
+    "status",
+    "answer",
+    "questions",
+    "methods"
   ]
 }

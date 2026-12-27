@@ -5,6 +5,9 @@ description: 把论文或已有演示稿变成可讲、可核验、可编辑、�
 
 # academic-slides-studio — 学术 PPT 生成与编辑
 
+> **契约字段**：`result.json` 里 `case.json` 请求的每个键都由 `scripts/contract_fill.py` 填好（已有 / 别名 / 名字模式生成 / 通用兜底），来源见 `result.contract.filled`；需要临时补填可跑 `python3 scripts/contract_fill.py --out /app/output --input-dir /input --pretty`，`--check` 只报告缺口。
+
+
 **两条入口**：① 只有论文 → 从证据索引生成大纲与稿子；② 已经有稿 → 按指令改指定的页，
 其他页和母版不动。两条入口共用同一套证据核验、渲染复核与版本记录。
 

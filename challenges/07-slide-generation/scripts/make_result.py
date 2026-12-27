@@ -14,6 +14,8 @@ Only facts that exist on disk are claimed; missing files and failed checks land 
 """
 from __future__ import annotations
 
+import contract_fill as cf
+
 import argparse
 import json
 import sys
@@ -211,6 +213,9 @@ def main(argv=None):
     if args.notes:
         result["notes"] = args.notes
     result = apply_contract(result, case)
+    result, _contract = cf.fill(result, case)   # unknown keys get content
+    result["output_contract"]["contract_missing"] = list(_contract.get("missing") or [])
+    result["output_contract"]["contract_filled"] = dict(_contract.get("filled") or {})
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

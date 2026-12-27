@@ -11,7 +11,11 @@
     "rules_applied",
     "records_affected",
     "duplicates",
-    "uncertainty"
+    "uncertainty",
+    "answer",
+    "conclusions",
+    "questions",
+    "methods"
   ],
   "files": [
     "aggregate_table.csv",

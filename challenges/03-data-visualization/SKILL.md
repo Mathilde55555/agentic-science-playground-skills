@@ -5,6 +5,9 @@ description: 把一份科研数据表做成可发表的图件：按数据类型�
 
 # research-figures — 科研数据可视化与发表级导出
 
+> **契约字段**：`result.json` 里 `case.json` 请求的每个键都由 `scripts/contract_fill.py` 填好（已有 / 别名 / 名字模式生成 / 通用兜底），来源见 `result.contract.filled`；需要临时补填可跑 `python3 scripts/contract_fill.py --out /app/output --input-dir /input --pretty`，`--check` 只报告缺口。
+
+
 出图由 `scripts/make_figures.py` 一次完成，模型负责读题、必要时写 `plan.json`
 补充图型要求、核对 `output_contract` 并解释结果。**不要手画示意图代替真实出图，
 不要在图注里写图上没有的数字。**

@@ -5,6 +5,9 @@ description: 把一篇论文（PDF/文本）变成可讲、可核验、可编辑
 
 # paper-to-academic-slides — 论文转学术 PPT
 
+> **契约字段**：`result.json` 里 `case.json` 请求的每个键都由 `scripts/contract_fill.py` 填好（已有 / 别名 / 名字模式生成 / 通用兜底），来源见 `result.contract.filled`；需要临时补填可跑 `python3 scripts/contract_fill.py --out /app/output --input-dir /input --pretty`，`--check` 只报告缺口。
+
+
 论文是连续叙述，PPT 是页级主张。本 Skill 只做一件事：**把主线、证据、页面绑在一起**，
 并保证页面上每个数字、每个"Fig. x"都能在论文里找到。写不出证据的页面不要写。
 

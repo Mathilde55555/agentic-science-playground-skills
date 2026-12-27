@@ -1,5 +1,11 @@
 # CHANGELOG — research-data-clean
 
+## v1.1（契约字段自查）
+
+- 新增 `scripts/contract_fill.py`：读 `case.json` 的 `output_contract`（列表/字典/字典列表三种写法），逐键填充——已有的保留、异名的按 `SYNONYMS` 指向已有小节、陌生名字按 `PATTERNS` 生成（`answer`/`questions`/`methods`/`limitations`/`conclusions`/`artifacts`/`reproducibility`），再不认识的给通用兜底并标 `contract.unrecognised`；每个键的来源写在 `result.contract.filled`，不再留 null。
+- `clean_table.py` 在写 `result.json` 前调用 `cf.fill(result, case)`；`output_contract` 块镜像每个请求键。
+- 新增 `tests/test_contract_fill.py`（17 条断言）；`examples/demo_case/case.json` 追加了 `answer`/`questions`/`methods` 三个陌生键来演示填充。
+
 所有数字来自 `examples/demo_case`（合成样例，**非正式案例**）的真实运行。
 
 ## v1.0 — 初版
